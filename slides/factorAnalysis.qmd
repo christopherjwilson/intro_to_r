@@ -8,7 +8,8 @@ format:
         slide-number: c/t
         mermaid:
           theme: neutral
-        width: 100%
+        width: 1920
+        height: 1080
         code-tools: true
         code-overflow: scroll
         code-fold: true
@@ -50,7 +51,7 @@ raq <- read_table("Datasets/raq.csv")
 
 - It can be used in an exploratory or confirmatory manner.
 
-- Factor analysis is also used as part of structural equation modelling (not covered here).
+- Confirmatory factor analysis is also used as part of structural equation modelling (not covered here).
 
 ## Which research questions can factor analysis answer?
 
@@ -71,12 +72,14 @@ raq <- read_table("Datasets/raq.csv")
 
 - They then use factor analysis to identify the latent variables (i.e. dimensions of wellbeing) that explain the relationships between the observed behaviours.
 
-## Scenario 2: Research questions involving latent variables {.smaller}
+## Scenario 2: Research questions involving latent variables
 
 - A researcher wants to understand the factors that motivate people to seek help for mental health problems.
 
 - Through researching the literature, they identify a number of observed variables that are associated with help-seeking behaviour.
 
+:::{.callout-box}
+  
 - They develop a set of questions to capture these variables, such as:
 
   - "I would feel ashamed if I had a mental health problem."
@@ -85,30 +88,30 @@ raq <- read_table("Datasets/raq.csv")
   - "I would feel comfortable talking to a mental health professional about my mental health problems."
   - "I have the skills to manage my mental health problems."
   - "My symptoms are severe."
-
-## Example 2: Research questions involving latent variables {.smaller}
+  
+:::
 
 - The researcher then uses factor analysis to identify the latent variables that explain the relationships between the observed variables.
 
-- The analysis indicates two groups of questions that are highly correlated. The researcher labels these groups as "stigma" and "self-efficacy", based on which observed variables that are included in each group.
+- The analysis indicates two groups of questions that are highly correlated. The researcher labels these groups as "stigma" and "self-efficacy", based on which observed variables are included in each group.
 
 # Exploratory factor analysis
 
-## Exploratory Factor analysis
+## Exploratory Factor Analysis
 
 - Identify the relational structure between a set of variables in order to reduce them to a smaller set of factors
-  - The process of **dimension reduction** (identify new variables) or **data summarisation** (summarise what is already there)
+  - The process of **dimension reduction** (identify underlying latent variables) or **data summarisation** (summarise what is already there)
 - The researcher does not have a pre-specified model
 
-## Dimension reduction (factor analysis)
+## Dimension reduction (Common Factor Analysis)
 
 - **Latent Variables**: Not directly observable. Rather they are inferred from other responses
   - Many psychological constructs (e.g. anxiety) are latent variables that we cannot directly measure.
   - Rather, we can measure behaviours, cognitions and other variables that are related to the construct.
 
-> We might concptualise this as: "Responses to the questions are indicative of levels of underlying anxiety"
+> We might conceptualise this as: "Responses to the questions are indicative of levels of underlying anxiety"
 
-## Data summarisation (principal component analysis)
+## Data summarisation (Principal Component Analysis)
 
 - **Index Variables** or **Components**: A weighted summary of measured variables that contribute to the component variable
 
@@ -118,54 +121,67 @@ raq <- read_table("Datasets/raq.csv")
 
 ## Latent versus index variables
 
-**Latent Variables** are causes of their indicators: changes in Anxiety (indicator) leads to increased frequency of negative cognitions (measure).
+**Latent Variables** are causes of their indicators: changes in Anxiety (latent variable) lead to increased frequency of negative cognitions (indicator/measure).
 
 **Index Variables** are effects of their indicators: change in cholesterol level (indicator) will change QRISK score (index measure).
 
 > Altering the indicators of an index changes the definition of the variable being indexed (because the index is a calculation of the indicators). This is not the case with a latent variable.
 
-## Types of exploratory factor analysis
+## Note on acronyms:
 
-There are two common methods of exploratory factor analysis: **Common Factor analysis** and **Principal Component Analysis**
+- **EFA** and **CFA** are often used to refer to Exploratory and Confirmatory Factor Analysis, respectively.
 
-- CFA looks for latent variables that explain the correlations between observed variables
+- **CFA** can also refer to Common Factor Analysis, as opposed to **PCA** Principal Components Analysis
 
-- PCA looks for index variables that explain the correlations between observed variables
+- Today we are focused on Exploratory Factor Analysis and will look at the **Common Factor Analysis (CFA)** and **Principal Component Analysis (PCA)** approaches.
+
+## Methods of exploratory factor analysis
+
+There are two common approaches used for exploratory dimension reduction: **Common Factor Analysis (CFA)** and **Principal Component Analysis (PCA)**
+
+- **Common Factor Analysis (CFA)** looks for latent variables that explain the shared correlations between observed variables.
+
+- **Principal Component Analysis (PCA)** looks for composite index variables that account for the maximum total variance across observed variables.
 
 ## Variance in exploratory factor analysis
 
-- CFA assumes that there are two types of variance: common and unique
+- Common Factor Analysis partitions variance into two types: **common variance** ($h^2$) and **unique variance** ($u^2$)
 
-```{r  out.width = "90%", echo=F}
-
+```{r  out.width = "75%", fig.align = "center", echo=F}
 knitr::include_graphics("img/cfavariance.png") 
 ```
 
 ## Variance in exploratory factor analysis
 
-- PCA only assumes common variance
+- PCA analyzes **total variance** (treating all item variance as common, with communalities fixed at 1.0)
 
-```{r  out.width = "100%", echo=F}
-
+```{r  out.width = "75%", fig.align = "center", echo=F}
 knitr::include_graphics("img/pcavariance.png") 
 ```
 
 ## Variance in exploratory factor analysis
 
-```{r  out.width = "200%", echo=F}
-
+```{r  out.width = "85%", fig.align = "center", echo=F}
 knitr::include_graphics("img/pcafa1.png") 
 ```
 
-## Which type of exploratory factor analysis?
+## Which approach should we choose?
 
-- Due to these different approaches, PCA is considered to be reflective of the current sample but not generalisable to the wider population
+- Because Principal Component Analysis summarises observed variance in the sample without separating measurement error, it is best suited for **data reduction** of composite scores.
 
-- Whereas, CFA is considered appropriate for hypothesis testing and making inferences to the population
+- Common Factor Analysis models underlying latent constructs while accounting for measurement error, making it the preferred choice in psychology when:
 
-# What is factor analysis?
+  -  developing scales
 
-## What is factor analysis?
+  - theorising about latent variables
+
+::: {.callout-note}
+Full hypothesis testing of a factor structure requires additional Confirmatory Factor Analysis.
+:::
+
+# Assumptions and data screening
+
+## Examining the correlation matrix
 
 - If we measure several variables (or questions), we can examine the correlation between sets of these variables
   - Such a correlation matrix is known as an **R Matrix** (*r* because correlation)
@@ -174,71 +190,60 @@ knitr::include_graphics("img/pcafa1.png")
 
 ## 
 
-```{r  out.height = "100%", echo=F}
-
+```{r  out.width = "75%", fig.align = "center", echo=F}
 knitr::include_graphics("img/rmatrix.png") 
 ```
 
-An r matrix example
+An R-matrix example
 
-## Considerations with factor analysis {.smaller}
+## Considerations with factor analysis 
 
 - Sample size:
   - Must be more data points than variables being measured
-  - A common rule of thumb is at least 10 per variable
-  - There are tests to assess sample size adequacy (e.g. Kaiser-Meyer test should be greater than 0.5)
+  - A common rule of thumb is at least 10 participants per variable (or $N \ge 300$ for stable solutions)
+  - Sampling adequacy is assessed using the **Kaiser-Meyer-Olkin (KMO)** test (overall and individual item values should be $> 0.5$, ideally $> 0.7$)
 - Inter-correlation:
   - There must be sufficient correlation between the variables being measured
-  - A high number of correlations over 0.3
-  - Can be tested using Bartlett test of sphericity (sig. result means factor analysis can be used)
+  - Several correlations should exceed $r = 0.30$
+  - Tested using **Bartlett's test of sphericity** ($p < .05$ indicates correlations differ significantly from zero; note that it is almost always significant in large samples)
 
 ## Other things to check (see Field, 2018)
 
-- The quality of analysis depends upon the quality of the data (GI=GO).
+- The quality of analysis depends upon the quality of the data (GIGO).
 - Avoid multicollinearity:
-  - several variables highly correlated, r \> .80.
-  - Determinent: should be greater than 0.00001
+  - several variables very highly correlated, $r > .80$.
+  - Determinant of the R-matrix: should be greater than $0.00001$.
 - Avoid singularity:
-  - some variables perfectly correlated, r = 1.
-- Screen the correlation matrix, eliminate any variables that obviously cause concern.
+  - some variables perfectly correlated, $r = 1$.
+- Screen the correlation matrix and eliminate any variables that obviously cause concern.
 
-## Representing factor analysis {.smaller}
+## Representing factor analysis
 
-> We can represent factors visually based on the strength of their inter-correlations - Here, the axis of the graph represents a factor or latent variable
+> We can represent factors visually based on the strength of their loadings — here, the axes of the graph represent factors or latent variables
 
-```{r  out.width = "100%", echo=F}
-#| layout-ncol: 2
-
+```{r  out.width = "50%", fig.align = "center", echo=F}
 knitr::include_graphics("img/efaplot.png") 
 ```
 
 ## Representing factor analysis
 
-> We can also represent factor analysis using a regression equation - Here the beta values represent the extent to which the variable "loads onto" a particular factor
+> We can also represent factor analysis as linear equations — here, the factor loadings ($\lambda$) represent the extent to which each observed variable is influenced by a particular factor (equivalent to standardised $\beta$ weights when factors are uncorrelated)
 
-```{r  out.width = "100%", echo=F}
-#| layout-ncol: 2
-#| column: screen-inset
-
+```{r  out.width = "65%", fig.align = "center", echo=F}
 knitr::include_graphics("img/efaeq1.png") 
-
-
 ```
 
-```{r  out.width = "100%", echo=F}
-#| layout-ncol: 2
-#| column: screen-inset
-
+```{r  out.width = "65%", fig.align = "center", echo=F}
 knitr::include_graphics("img/efaeq2.png") 
-
-
 ```
+
+# Worked Example: Statistics Anxiety
 
 ## Factor Analysis Example: Statistics anxiety
 
 - Many people get anxious about statistics
 
-- We can ask them about their experience in a number of ways (e.g. questions compiled by students in a stats class)
+- We can ask them about their experience in a number of ways (e.g., the 23-item RAQ questionnaire compiled by students in a stats class; Field, 2018)
 
 - Their responses might indicate that stats anxiety has a number of dimensions
 
@@ -246,260 +251,258 @@ knitr::include_graphics("img/efaeq2.png")
 
 ## Factor Analysis Example: Statistics anxiety
 
-```{r  out.height = "100%", echo=F}
-
+```{r  out.width = "60%", fig.align = "center", echo=F}
 knitr::include_graphics("img/raq.png") 
 ```
 
-## Step 1: Create a correlation matrix
+## Step 1: Create a correlation matrix {.smaller .scrollable}
 
 ```{r}
+# Compute bivariate Pearson correlation matrix (R-matrix) across all 23 RAQ items
 raq.matrix <- cor(raq)
 
-raq.matrix
-
+# Round correlation coefficients to 2 decimal places for easier visual inspection
+round(raq.matrix, 2)
 ```
 
-## Step 2: Let's check for Inter-correlation <good>
+## Step 2: Check for inter-correlation
 
-```{r}
-
+```{r fig.width=10, fig.height=6, fig.align="center"}
 library(corrplot)
-corrplot(raq.matrix, method = "number")
+
+corrplot(
+  raq.matrix,        # Pass the correlation matrix object (not raw data)
+  method = "number", # Display exact correlation coefficients in each cell (or "circle" / "color")
+  number.cex = 0.6,  # Shrink number font size so values don't overlap across the 23x23 grid
+  tl.cex = 0.7       # Shrink variable label size along the top and left axes
+)
 ```
 
-## Step 2: Let's check for Inter-correlation <good>
+## Step 2: Check for inter-correlation
 
-- We can use bartlett's test from the psych package
+- We can also run Bartlett's test of sphericity (should be significant) and check the determinant of the R-matrix (should be > 0.00001):
 
 ```{r}
 library(psych)
 
-cortest.bartlett(raq.matrix, n=2571)
+# Tests whether the correlation matrix differs significantly from an identity matrix
+# (i.e. checks that variables are correlated enough for factor analysis; requires n)
+cortest.bartlett(raq.matrix, n = 2571)
+
+# Checks for extreme multicollinearity or singularity across the matrix
+# (values must be > 0.00001; Field, 2018)
+det(raq.matrix)
 ```
 
-## Step 3: Check sampling adequacy
+## Step 3: Check sampling adequacy 
 
-- Overall should be \> 0.5
+- Overall KMO and individual Measure of Sampling Adequacy (MSA) values should be $> 0.50$:
 
 ```{r}
+# Compute overall Kaiser-Meyer-Olkin statistic and individual item MSA values from raw data
 KMO(raq)
 ```
 
 ## Step 4: Identify number of factors
 
 - Based on Eigenvalues:
-  - Kaiser (1960) – retain factors with eigen values \> 1.
-  - Joliffe (1972) – retain factors with eigen values \> .70.
-- Use a scree plot: Cattell (1966): use ‘point of inflexion’.
+  - Kaiser (1960) – retain factors with eigenvalues $> 1$.
+  - Jolliffe (1972) – retain factors with eigenvalues $> .70$.
+- Use a scree plot (Cattell, 1966): look for the ‘point of inflexion’.
 
 ## Which rule?
 
-- Use Kaiser’s extraction when
-  - Less than 30 variables, communalities after extraction \> 0.7
-  - Sample size \> 250 and mean communality ≥ 0.6
-- Scree plot is good if sample size is \> 200
+- Use Kaiser’s criterion when:
+  - Less than 30 variables and communalities after extraction $> 0.70$, **or**
+  - Sample size $> 250$ and mean communality $\ge 0.60$
+- Scree plot is reliable if sample size is $> 200$
+- **Parallel analysis** is generally recommended as the most accurate empirical benchmark
 
-## Scree plot {.smaller}
+## Scree plot 
 
-```{r}
+```{r fig.width=9, fig.height=4.5, fig.align="center"}
+# Plot eigenvalues in descending order for both PCA (PC) and Common Factor Analysis (FA)
 scree(raq)
 ```
 
-- We are looking for the point of inflection
-- Where there is a drop-off
+- We are looking for the point of inflexion (where the slope levels off)
+- Note: `scree()` displays eigenvalues for both PCA (`PC`) and Common Factor Analysis (`FA`)
 
-> One approach: See how many factors we can draw a line through
-
-## Step 4: Identify number of factors
+## Step 4: Parallel analysis
 
 > How many dimensions of stats anxiety are captured in the questionnaire?
 
 - We can run a **parallel analysis** to get an indication of the number of factors contained within the data
 - Parallel Analysis:
-  - Simulates data within the same range of values as our data set
-  - Suggests that we retain, at maximum, the factors with eigenvalues larger than those extracted from simulated data.
+  - Simulates random datasets with the same sample size and number of variables as our dataset
+  - Suggests retaining factors whose actual eigenvalues are larger than the eigenvalues extracted from simulated random data.
 
-## 
+## Step 4: Parallel analysis
 
-```{r  out.height = "100%", echo=F}
-
-knitr::include_graphics("img/raq.png") 
-
-```
-
-## Step 4: Identify number of factors
-
-```{r}
+```{r fig.width=9, fig.height=5, fig.align="center"}
 library(psych)
 
- parallel_analysis <- fa.parallel(raq)
+# Compare observed eigenvalues against simulated random data (fa = "fa" focuses on Common Factor Analysis). 
+# If this is not specified, both CFA and PCA will be run.
+parallel_analysis <- fa.parallel(raq, fa = "fa")
 
- parallel_analysis
-
+# Print suggested number of factors alongside actual and simulated eigenvalues
+parallel_analysis
 ```
 
-## Step 5: Perform factor analysis (with initial recommended \# factors) {.smaller .scrollable}
+## Step 5: Perform factor analysis (with initial suggested factors) {.smaller .scrollable}
+
+- Parallel analysis suggests up to 6 factors (though eigenvalues drop sharply after factor 4 and scree plot suggests 4 might fit better). Let's inspect the 6-factor Principal Axis Factoring (`fm = "pa"`) solution first:
 
 ```{r}
-paf <- fa(raq,
-nfactors = 6,
-fm="pa",
-max.iter = 100,
-rotate = "none")
+paf <- fa(
+  raq,             # Raw dataset containing the 23 RAQ items
+  nfactors = 6,    # Extract 6 factors based on the parallel analysis upper bound
+  fm = "pa",       # Extraction method: Principal Axis Factoring (alternatives: "ml", "minres")
+  max.iter = 100,  # Maximum iterations allowed for communality estimation to converge
+  rotate = "none"  # Leave unrotated initially to inspect raw variance explained
+)
 
 paf
-
 ```
 
-## What does the output tell us?: Loadings {.smaller}
+## What does the output tell us?: Loadings 
 
-- MR, ML and PC are different methods of fitting factor analysis
+- `PA`, `MR`, `ML`, and `PC` indicate different extraction methods (Principal Axis, Minimum Residual, Maximum Likelihood, Principal Components)
 
-- h2 is the communality of each variable (i.e. the proportion of variance in each variable that is explained by the factors)
+- `h2` is the **communality** of each variable (the proportion of variance in each variable explained by the extracted factors)
 
-- u2 is the uniqueness of each variable (i.e. the proportion of variance in each variable that is not explained by the factors)
+- `u2` is the **uniqueness** of each variable ($1 - h^2$; the proportion of variance not explained by the factors)
 
-- The higher the h2, the better the variable is represented by the factors
+- The higher the `h2`, the better the variable is represented by the factors
 
-- com is the item complexity (i.e. the number of factors that each variable loads onto)
+- `com` is **item complexity** (the number of factors each variable loads onto)
 
-##  {.smaller .scrollable}
+## What does the output tell us?: Variance explained
 
-```{r}
-paf <- fa(raq,
-nfactors = 6,
-fm="pa",
-max.iter = 100,
-rotate = "none")
+- `SS loadings` is the **eigenvalue** for each factor (the sum of squared loadings across all variables—i.e., total variance across the item set explained by that factor)
 
-paf
+- `Proportion Var` is the proportion of total variance across all variables that the factor explains
 
-```
+- `Cumulative Var` is the cumulative proportion of total variance explained by the factors
 
-## What does the output tell us?: variance explained {.smaller}
+- `Proportion Explained` is the relative proportion of variance explained by the factor (out of the common variance explained by all extracted factors)
 
-- SS loadings is the Eigenvalue (i.e. the proportion of variance in each variable that is explained by the factors)
+- `Cumulative Proportion` is the cumulative relative proportion of explained variance
 
-- Proportion Var is the proportion of variance the factor explains
+## What does the output tell us?: Model fit
 
-- Cumulative Var is the cumulative proportion of variance explained by the factor
+- `Chi.sq` is the likelihood chi-square statistic for the model:
+  - *The total n.obs was 2571 with Likelihood Chi Square = 578.65 with prob \< 7.6e-58*
+  - Unlike regression, a significant $\chi^2$ here indicates **statistical misfit** between the model and observed correlations (and is almost always significant when $N$ is large).
 
-- Proportion Explained is the relative proportion of variance explained by the factor (of the total variance explained by all factors)
+## Evaluating a model 
 
-- Cumulative Proportion is the cumulative proportion of variance explained by the factor (of the total variance explained by all factors)
+- Because $\chi^2$ is overly sensitive to large sample sizes, we evaluate overall model fit using multiple indices:
+  - **RMSEA** (Root Mean Square Error of Approximation): values $< .06$ indicate good fit (and $< .08$ acceptable fit).
+  - **TLI** (Tucker-Lewis Index): values $\ge .95$ indicate good fit.
+  - **AIC and BIC**: used to compare competing models (lower values are better).
+  - **Factor interpretability**: each factor should have at least 3 items with strong loadings ($\ge .40$) and minimal cross-loadings.
 
-##  {.smaller .scrollable}
+> [Schmitt et al. (2018)](https://www.tandfonline.com/doi/full/10.1080/00223891.2018.1449116) outline their approach to evaluating factor analysis models.
 
-```{r}
-paf <- fa(raq,
-nfactors = 6,
-fm="pa",
-max.iter = 100,
-rotate = "none")
+## Step 6: Refining the number of factors { .scrollable}
 
-paf
-
-```
-
-## What does the output tell us?: Model Significance {.smaller}
-
-- Chi.sq is the chi-square statistic for the model
-
-- It is displayed in the line: *The total n.obs was 2571 with Likelihood Chi Square = 578.65 with prob \< 7.6e-58*
-
-## Evaluating a model {.smaller}
-
-- The overall model significance is assessed using the chi-square statistic
-
-- The eigenvalues indicate the amount of variance explained by each factor
-
-- The AIC and BIC are used to compare different models (lower values are better)
-
-- The RMSEA is a measure of model fit (lower values are better)
-
-> [Schmitt et al. (2018)](https://www.tandfonline.com/doi/full/10.1080/00223891.2018.1449116?casa_token=wtgPcqX86mwAAAAA%3A1VHAAqT58ok56Z5yfx_KpYH4O__uw3RSqwZ1daNDuc7GrYtL1bkpLuw2mWzYWIRjCmIAn5TmAmn9sg) outline their approach to evaluating factor analysis models
-
-## Testing a model model with reduced number of factors {.smaller .scrollable}
+- In the 6-factor model (`paf`), factors `PA5` and `PA6` explain very little variance (`Proportion Var` = 2% each) and lack multiple strong primary loadings.
+- Let's test a more parsimonious **4-factor** model (`nfactors = 4`):
 
 ```{r}
-paf1 <- fa(raq,
-nfactors = 4,
-fm="pa",
-max.iter = 100,
-rotate = "none")
+paf1 <- fa(
+  raq,
+  nfactors = 4,    # Reduce to 4 factors after dropping the weak 5th and 6th factors
+  fm = "pa",
+  max.iter = 100,
+  rotate = "none"  # Keep unrotated to compare fit indices directly with the 6-factor model
+)
 
 paf1
-
-
-
 ```
 
-## 
+## Unrotated 4-factor diagram
 
-```{r}
-plot(paf1)
+```{r fig.width=9, fig.height=5.5, fig.align="center"}
+# Draw path diagram of each item's strongest loading (note how items cluster on PA1 before rotation)
+fa.diagram(paf1)
 ```
 
 # Factor analysis rotation
 
 ## What is rotation?
 
-- It is possible that variables load "highly" onto one factor and "medium" onto another
-- By rotating the factor axes, the variables are aligned with the factors that they load onto most
-- This helps us discriminate between factors
+- In an unrotated solution, variables often load "highly" onto the first general factor and "moderately" onto others, making interpretation difficult.
+- By rotating the factor axes, we achieve **simple structure**: variables align clearly with the primary factor they load onto most.
+- Rotation does **not** change model fit or communalities (`h2`); it redistributes variance across factors to aid interpretation.
 
-## There are different methods of rotation
+## Methods of rotation
 
-- **Orthogonal rotation:** Assumes that factors are unrelated and keeps them that way
-- **Oblique rotation:** Assumes that factors might be related and allows them to be correlated after rotation
+- **Orthogonal rotation (e.g., `varimax`):** Forces factors to remain uncorrelated ($r = 0$).
+- **Oblique rotation (e.g., `oblimin`, `promax`):** Allows factors to correlate with one another after rotation.
 
-> ### Are factors related?
+> ### Which rotation should we use?
 >
-> -Theoretical: Do we have logical reason for thinking they could be connected?
-
-> -Based on data: Does the factor plot suggest independence or relatedness?
+> - **Theoretical:** In psychology, sub-dimensions of a construct (like dimensions of anxiety) are almost always correlated.
+> - **Empirical:** Run an **oblique rotation first** and check the factor correlation matrix (`Phi`). If factor correlations exceed $\approx .32$ (\>10% shared variance), retain the oblique solution.
 
 ## Step 7: Rotation {.smaller .scrollable}
 
-- Perform factor analysis (with rotation)
+- Perform 4-factor Principal Axis Factoring with **oblique rotation** (`rotate = "oblimin"`):
 
 ```{r}
-paf2 <- fa(raq,
-nfactors = 4,
-fm="pa",
-max.iter = 100,
-rotate = "oblimin") ## oblimin is oblique rotation
+paf2 <- fa(
+  raq,
+  nfactors = 4,
+  fm = "pa",
+  max.iter = 100,
+  rotate = "oblimin" # Direct oblimin oblique rotation: allows factors to correlate (outputs Phi matrix)
+)
 
 paf2
-
 ```
 
-## Step 7: Rotation
+## Step 7: Inspecting rotated loadings {.smaller .scrollable}
+
+- Suppressing small loadings (`cut = 0.30`) makes the underlying dimensions much clearer:
 
 ```{r}
-plot(paf1)
-
-
+print(
+  paf2$loadings, # Extract just the pattern loading matrix from the rotated fa object
+  cut = 0.30,    # Suppress loadings below 0.30 so primary clusters and cross-loadings stand out
+  sort = TRUE    # Sort items by primary factor and loading size rather than questionnaire order
+)
 ```
 
-## Step 7: Rotation
+## Step 7: Visualising the rotated model
 
-```{r}
-plot(paf2)
+```{r fig.width=9, fig.height=5.5, fig.align="center"}
+# Plot rotated solution: items separate across PA1-PA4 and curved arrows show factor correlations
+fa.diagram(paf2)
 ```
+
+## Translation: Interpreting the 4 RAQ factors 
+
+Inspecting the items clustering onto each rotated factor reveals four correlated dimensions of statistics anxiety:
+
+- **PA1 – Fear of Computers:** Items about computers crashing, software errors, and technical failure (e.g., Q5, Q6, Q7, Q10, Q13, Q18).
+- **PA2 – Fear of Peer/Social Evaluation:** Items about looking foolish in front of peers or struggling compared to classmates (e.g., Q2, Q9, Q19, Q22, Q23).
+- **PA3 – Fear of Statistics:** Items about statistical terminology, concepts, and lectures (e.g., Q1, Q3, Q4, Q12, Q16, Q20, Q21).
+- **PA4 – Fear of Mathematics:** Items specifically referencing mathematical equations and calculations (e.g., Q8, Q11, Q17).
+- **Factor correlations:** Substantial positive correlations among factors ($r = .31$ to $.53$) confirm that **oblique rotation** was appropriate.
 
 # Reporting factor analysis
 
 ## Reporting factor analysis
 
-The researcher should report:
+In an APA-style results section, the researcher should report:
 
-- the number of factors that were extracted
-
-- the method of extraction and rotation
-
-- A table of factor loadings
+- **Suitability checks:** Sample size, KMO statistic, and Bartlett's test of sphericity.
+- **Extraction & rotation methods:** e.g., Principal Axis Factoring with direct oblimin rotation, plus criteria used to determine the number of factors (scree plot, parallel analysis).
+- **Model summary:** Number of factors extracted, eigenvalues, percentage of variance explained, model fit indices (RMSEA, TLI), and factor inter-correlations.
+- **Factor loadings table:** All item loadings (noting any suppression threshold, e.g., $< .30$) alongside communalities ($h^2$) and subscale internal consistency (Cronbach's $\alpha$ or McDonald's $\omega$).
 
 [APA factor analysis table example](https://apastyle.apa.org/style-grammar-guidelines/tables-figures/sample-tables#factor)
 
@@ -516,3 +519,15 @@ The researcher should report:
 - How do we interpret factor analysis?
 
 - How do we report factor analysis?
+
+## References 
+
+Cattell, R. B. (1966). The scree test for the number of factors. *Multivariate Behavioral Research*, *1*(2), 245–276.
+
+Field, A. (2018). *Discovering statistics using IBM SPSS statistics* (5th ed.). Sage.
+
+Jolliffe, I. T. (1972). Discarding variables in a principal component analysis. I: Artificial data. *Journal of the Royal Statistical Society: Series C (Applied Statistics)*, *21*(2), 160–173.
+
+Kaiser, H. F. (1960). The application of electronic computers to factor analysis. *Educational and Psychological Measurement*, *20*(1), 141–151.
+
+Schmitt, T. A., Sass, D. A., Chappelle, W., & Thompson, W. (2018). Selecting the "best" factor structure and moving measurement validation forward: An illustration. *Journal of Personality Assessment*, *100*(4), 345–362.

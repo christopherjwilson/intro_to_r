@@ -233,7 +233,7 @@ Dr Christopher Wilson
 <ul>
 <li><p>Factor analysis is a statistical technique that is used to reduce a large number of variables to a smaller number of factors.</p></li>
 <li><p>It can be used in an exploratory or confirmatory manner.</p></li>
-<li><p>Factor analysis is also used as part of structural equation modelling (not covered here).</p></li>
+<li><p>Confirmatory factor analysis is also used as part of structural equation modelling (not covered here).</p></li>
 </ul>
 </section>
 <section id="which-research-questions-can-factor-analysis-answer" class="slide level2">
@@ -256,11 +256,14 @@ Dr Christopher Wilson
 <li><p>They then use factor analysis to identify the latent variables (i.e.&nbsp;dimensions of wellbeing) that explain the relationships between the observed behaviours.</p></li>
 </ul>
 </section>
-<section id="scenario-2-research-questions-involving-latent-variables" class="slide level2 smaller">
+<section id="scenario-2-research-questions-involving-latent-variables" class="slide level2">
 <h2>Scenario 2: Research questions involving latent variables</h2>
 <ul>
 <li><p>A researcher wants to understand the factors that motivate people to seek help for mental health problems.</p></li>
 <li><p>Through researching the literature, they identify a number of observed variables that are associated with help-seeking behaviour.</p></li>
+</ul>
+<div class="callout-box">
+<ul>
 <li><p>They develop a set of questions to capture these variables, such as:</p>
 <ul>
 <li>“I would feel ashamed if I had a mental health problem.”</li>
@@ -271,12 +274,10 @@ Dr Christopher Wilson
 <li>“My symptoms are severe.”</li>
 </ul></li>
 </ul>
-</section>
-<section id="example-2-research-questions-involving-latent-variables" class="slide level2 smaller">
-<h2>Example 2: Research questions involving latent variables</h2>
+</div>
 <ul>
 <li><p>The researcher then uses factor analysis to identify the latent variables that explain the relationships between the observed variables.</p></li>
-<li><p>The analysis indicates two groups of questions that are highly correlated. The researcher labels these groups as “stigma” and “self-efficacy”, based on which observed variables that are included in each group.</p></li>
+<li><p>The analysis indicates two groups of questions that are highly correlated. The researcher labels these groups as “stigma” and “self-efficacy”, based on which observed variables are included in each group.</p></li>
 </ul>
 </section>
 <section>
@@ -285,17 +286,17 @@ Dr Christopher Wilson
 
 </section>
 <section id="exploratory-factor-analysis-1" class="slide level2">
-<h2>Exploratory Factor analysis</h2>
+<h2>Exploratory Factor Analysis</h2>
 <ul>
 <li>Identify the relational structure between a set of variables in order to reduce them to a smaller set of factors
 <ul>
-<li>The process of <strong>dimension reduction</strong> (identify new variables) or <strong>data summarisation</strong> (summarise what is already there)</li>
+<li>The process of <strong>dimension reduction</strong> (identify underlying latent variables) or <strong>data summarisation</strong> (summarise what is already there)</li>
 </ul></li>
 <li>The researcher does not have a pre-specified model</li>
 </ul>
 </section>
-<section id="dimension-reduction-factor-analysis" class="slide level2">
-<h2>Dimension reduction (factor analysis)</h2>
+<section id="dimension-reduction-common-factor-analysis" class="slide level2">
+<h2>Dimension reduction (Common Factor Analysis)</h2>
 <ul>
 <li><strong>Latent Variables</strong>: Not directly observable. Rather they are inferred from other responses
 <ul>
@@ -304,11 +305,11 @@ Dr Christopher Wilson
 </ul></li>
 </ul>
 <blockquote>
-<p>We might concptualise this as: “Responses to the questions are indicative of levels of underlying anxiety”</p>
+<p>We might conceptualise this as: “Responses to the questions are indicative of levels of underlying anxiety”</p>
 </blockquote>
 </section>
 <section id="data-summarisation-principal-component-analysis" class="slide level2">
-<h2>Data summarisation (principal component analysis)</h2>
+<h2>Data summarisation (Principal Component Analysis)</h2>
 <ul>
 <li><p><strong>Index Variables</strong> or <strong>Components</strong>: A weighted summary of measured variables that contribute to the component variable</p></li>
 <li><p>“Principal components are variables of maximal variance constructed from linear combinations of the input features”</p></li>
@@ -319,30 +320,38 @@ Dr Christopher Wilson
 </section>
 <section id="latent-versus-index-variables" class="slide level2">
 <h2>Latent versus index variables</h2>
-<p><strong>Latent Variables</strong> are causes of their indicators: changes in Anxiety (indicator) leads to increased frequency of negative cognitions (measure).</p>
+<p><strong>Latent Variables</strong> are causes of their indicators: changes in Anxiety (latent variable) lead to increased frequency of negative cognitions (indicator/measure).</p>
 <p><strong>Index Variables</strong> are effects of their indicators: change in cholesterol level (indicator) will change QRISK score (index measure).</p>
 <blockquote>
 <p>Altering the indicators of an index changes the definition of the variable being indexed (because the index is a calculation of the indicators). This is not the case with a latent variable.</p>
 </blockquote>
 </section>
-<section id="types-of-exploratory-factor-analysis" class="slide level2">
-<h2>Types of exploratory factor analysis</h2>
-<p>There are two common methods of exploratory factor analysis: <strong>Common Factor analysis</strong> and <strong>Principal Component Analysis</strong></p>
+<section id="note-on-acronyms" class="slide level2">
+<h2>Note on acronyms:</h2>
 <ul>
-<li><p>CFA looks for latent variables that explain the correlations between observed variables</p></li>
-<li><p>PCA looks for index variables that explain the correlations between observed variables</p></li>
+<li><p><strong>EFA</strong> and <strong>CFA</strong> are often used to refer to Exploratory and Confirmatory Factor Analysis, respectively.</p></li>
+<li><p><strong>CFA</strong> can also refer to Common Factor Analysis, as opposed to <strong>PCA</strong> Principal Components Analysis</p></li>
+<li><p>Today we are focused on Exploratory Factor Analysis and will look at the <strong>Common Factor Analysis (CFA)</strong> and <strong>Principal Component Analysis (PCA)</strong> approaches.</p></li>
+</ul>
+</section>
+<section id="methods-of-exploratory-factor-analysis" class="slide level2">
+<h2>Methods of exploratory factor analysis</h2>
+<p>There are two common approaches used for exploratory dimension reduction: <strong>Common Factor Analysis (CFA)</strong> and <strong>Principal Component Analysis (PCA)</strong></p>
+<ul>
+<li><p><strong>Common Factor Analysis (CFA)</strong> looks for latent variables that explain the shared correlations between observed variables.</p></li>
+<li><p><strong>Principal Component Analysis (PCA)</strong> looks for composite index variables that account for the maximum total variance across observed variables.</p></li>
 </ul>
 </section>
 <section id="variance-in-exploratory-factor-analysis" class="slide level2">
 <h2>Variance in exploratory factor analysis</h2>
 <ul>
-<li>CFA assumes that there are two types of variance: common and unique</li>
+<li>Common Factor Analysis partitions variance into two types: <strong>common variance</strong> (<span class="math inline">\(h^2\)</span>) and <strong>unique variance</strong> (<span class="math inline">\(u^2\)</span>)</li>
 </ul>
-<div class="cell">
+<div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="img/cfavariance.png" style="width:90.0%"></p>
+<p><img data-src="img/cfavariance.png" class="quarto-figure quarto-figure-center" style="width:75.0%"></p>
 </figure>
 </div>
 </div>
@@ -351,13 +360,13 @@ Dr Christopher Wilson
 <section id="variance-in-exploratory-factor-analysis-1" class="slide level2">
 <h2>Variance in exploratory factor analysis</h2>
 <ul>
-<li>PCA only assumes common variance</li>
+<li>PCA analyzes <strong>total variance</strong> (treating all item variance as common, with communalities fixed at 1.0)</li>
 </ul>
-<div class="cell">
+<div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="img/pcavariance.png" style="width:100.0%"></p>
+<p><img data-src="img/pcavariance.png" class="quarto-figure quarto-figure-center" style="width:75.0%"></p>
 </figure>
 </div>
 </div>
@@ -365,30 +374,47 @@ Dr Christopher Wilson
 </section>
 <section id="variance-in-exploratory-factor-analysis-2" class="slide level2">
 <h2>Variance in exploratory factor analysis</h2>
-<div class="cell">
+<div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="img/pcafa1.png" style="width:200.0%"></p>
+<p><img data-src="img/pcafa1.png" class="quarto-figure quarto-figure-center" style="width:85.0%"></p>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="which-type-of-exploratory-factor-analysis" class="slide level2">
-<h2>Which type of exploratory factor analysis?</h2>
+<section id="which-approach-should-we-choose" class="slide level2">
+<h2>Which approach should we choose?</h2>
 <ul>
-<li><p>Due to these different approaches, PCA is considered to be reflective of the current sample but not generalisable to the wider population</p></li>
-<li><p>Whereas, CFA is considered appropriate for hypothesis testing and making inferences to the population</p></li>
+<li><p>Because Principal Component Analysis summarises observed variance in the sample without separating measurement error, it is best suited for <strong>data reduction</strong> of composite scores.</p></li>
+<li><p>Common Factor Analysis models underlying latent constructs while accounting for measurement error, making it the preferred choice in psychology when:</p>
+<ul>
+<li><p>developing scales</p></li>
+<li><p>theorising about latent variables</p></li>
+</ul></li>
 </ul>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Note</strong></p>
+</div>
+<div class="callout-content">
+<p>Full hypothesis testing of a factor structure requires additional Confirmatory Factor Analysis.</p>
+</div>
+</div>
+</div>
 </section></section>
 <section>
-<section id="what-is-factor-analysis-1" class="title-slide slide level1 center">
-<h1>What is factor analysis?</h1>
+<section id="assumptions-and-data-screening" class="title-slide slide level1 center">
+<h1>Assumptions and data screening</h1>
 
 </section>
-<section id="what-is-factor-analysis-2" class="slide level2">
-<h2>What is factor analysis?</h2>
+<section id="examining-the-correlation-matrix" class="slide level2">
+<h2>Examining the correlation matrix</h2>
 <ul>
 <li>If we measure several variables (or questions), we can examine the correlation between sets of these variables
 <ul>
@@ -400,59 +426,61 @@ Dr Christopher Wilson
 </section>
 <section id="section" class="slide level2">
 <h2></h2>
-<div class="cell">
+<div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="img/rmatrix.png" style="height:100.0%"></p>
+<p><img data-src="img/rmatrix.png" class="quarto-figure quarto-figure-center" style="width:75.0%"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>An r matrix example</p>
+<p>An R-matrix example</p>
 </section>
-<section id="considerations-with-factor-analysis" class="slide level2 smaller">
+<section id="considerations-with-factor-analysis" class="slide level2">
 <h2>Considerations with factor analysis</h2>
 <ul>
 <li>Sample size:
 <ul>
 <li>Must be more data points than variables being measured</li>
-<li>A common rule of thumb is at least 10 per variable</li>
-<li>There are tests to assess sample size adequacy (e.g.&nbsp;Kaiser-Meyer test should be greater than 0.5)</li>
+<li>A common rule of thumb is at least 10 participants per variable (or <span class="math inline">\(N \ge 300\)</span> for stable solutions)</li>
+<li>Sampling adequacy is assessed using the <strong>Kaiser-Meyer-Olkin (KMO)</strong> test (overall and individual item values should be <span class="math inline">\(&gt; 0.5\)</span>, ideally <span class="math inline">\(&gt; 0.7\)</span>)</li>
 </ul></li>
 <li>Inter-correlation:
 <ul>
 <li>There must be sufficient correlation between the variables being measured</li>
-<li>A high number of correlations over 0.3</li>
-<li>Can be tested using Bartlett test of sphericity (sig. result means factor analysis can be used)</li>
+<li>Several correlations should exceed <span class="math inline">\(r = 0.30\)</span></li>
+<li>Tested using <strong>Bartlett’s test of sphericity</strong> (<span class="math inline">\(p &lt; .05\)</span> indicates correlations differ significantly from zero; note that it is almost always significant in large samples)</li>
 </ul></li>
 </ul>
 </section>
 <section id="other-things-to-check-see-field-2018" class="slide level2">
 <h2>Other things to check (see Field, 2018)</h2>
 <ul>
-<li>The quality of analysis depends upon the quality of the data (GI=GO).</li>
+<li>The quality of analysis depends upon the quality of the data (GIGO).</li>
 <li>Avoid multicollinearity:
 <ul>
-<li>several variables highly correlated, r &gt; .80.</li>
-<li>Determinent: should be greater than 0.00001</li>
+<li>several variables very highly correlated, <span class="math inline">\(r &gt; .80\)</span>.</li>
+<li>Determinant of the R-matrix: should be greater than <span class="math inline">\(0.00001\)</span>.</li>
 </ul></li>
 <li>Avoid singularity:
 <ul>
-<li>some variables perfectly correlated, r = 1.</li>
+<li>some variables perfectly correlated, <span class="math inline">\(r = 1\)</span>.</li>
 </ul></li>
-<li>Screen the correlation matrix, eliminate any variables that obviously cause concern.</li>
+<li>Screen the correlation matrix and eliminate any variables that obviously cause concern.</li>
 </ul>
 </section>
-<section id="representing-factor-analysis" class="slide level2 smaller">
+<section id="representing-factor-analysis" class="slide level2">
 <h2>Representing factor analysis</h2>
 <blockquote>
-<p>We can represent factors visually based on the strength of their inter-correlations - Here, the axis of the graph represents a factor or latent variable</p>
+<p>We can represent factors visually based on the strength of their loadings — here, the axes of the graph represent factors or latent variables</p>
 </blockquote>
-<div class="cell quarto-layout-panel" data-layout-ncol="2">
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<p><img data-src="img/efaplot.png"></p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="img/efaplot.png" class="quarto-figure quarto-figure-center" style="width:50.0%"></p>
+</figure>
 </div>
 </div>
 </div>
@@ -460,28 +488,37 @@ Dr Christopher Wilson
 <section id="representing-factor-analysis-1" class="slide level2">
 <h2>Representing factor analysis</h2>
 <blockquote>
-<p>We can also represent factor analysis using a regression equation - Here the beta values represent the extent to which the variable “loads onto” a particular factor</p>
+<p>We can also represent factor analysis as linear equations — here, the factor loadings (<span class="math inline">\(\lambda\)</span>) represent the extent to which each observed variable is influenced by a particular factor (equivalent to standardised <span class="math inline">\(\beta\)</span> weights when factors are uncorrelated)</p>
 </blockquote>
-<div class="cell column-screen-inset quarto-layout-panel" data-layout-ncol="2">
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<p><img data-src="img/efaeq1.png"></p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="img/efaeq1.png" class="quarto-figure quarto-figure-center" style="width:65.0%"></p>
+</figure>
 </div>
 </div>
 </div>
-<div class="cell column-screen-inset quarto-layout-panel" data-layout-ncol="2">
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<p><img data-src="img/efaeq2.png"></p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="img/efaeq2.png" class="quarto-figure quarto-figure-center" style="width:65.0%"></p>
+</figure>
 </div>
 </div>
 </div>
+</section></section>
+<section>
+<section id="worked-example-statistics-anxiety" class="title-slide slide level1 center">
+<h1>Worked Example: Statistics Anxiety</h1>
+
 </section>
 <section id="factor-analysis-example-statistics-anxiety" class="slide level2">
 <h2>Factor Analysis Example: Statistics anxiety</h2>
 <ul>
 <li><p>Many people get anxious about statistics</p></li>
-<li><p>We can ask them about their experience in a number of ways (e.g.&nbsp;questions compiled by students in a stats class)</p></li>
+<li><p>We can ask them about their experience in a number of ways (e.g., the 23-item RAQ questionnaire compiled by students in a stats class; Field, 2018)</p></li>
 <li><p>Their responses might indicate that stats anxiety has a number of dimensions</p>
 <ul>
 <li>i.e.&nbsp;it is a multi-dimensional construct, as opposed to a unitary construct</li>
@@ -490,153 +527,115 @@ Dr Christopher Wilson
 </section>
 <section id="factor-analysis-example-statistics-anxiety-1" class="slide level2">
 <h2>Factor Analysis Example: Statistics anxiety</h2>
-<div class="cell">
+<div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="img/raq.png" style="height:100.0%"></p>
+<p><img data-src="img/raq.png" class="quarto-figure quarto-figure-center" style="width:60.0%"></p>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="step-1-create-a-correlation-matrix" class="slide level2">
+<section id="step-1-create-a-correlation-matrix" class="slide level2 smaller scrollable">
 <h2>Step 1: Create a correlation matrix</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="" aria-label="1"></a>raq.matrix <span class="ot">&lt;-</span> <span class="fu">cor</span>(raq)</span>
-<span id="cb1-2"><a href="" aria-label="2"></a></span>
-<span id="cb1-3"><a href="" aria-label="3"></a>raq.matrix</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="" aria-label="1"></a><span class="co"># Compute bivariate Pearson correlation matrix (R-matrix) across all 23 RAQ items</span></span>
+<span id="cb1-2"><a href="" aria-label="2"></a>raq.matrix <span class="ot">&lt;-</span> <span class="fu">cor</span>(raq)</span>
+<span id="cb1-3"><a href="" aria-label="3"></a></span>
+<span id="cb1-4"><a href="" aria-label="4"></a><span class="co"># Round correlation coefficients to 2 decimal places for easier visual inspection</span></span>
+<span id="cb1-5"><a href="" aria-label="5"></a><span class="fu">round</span>(raq.matrix, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>             Q01         Q02        Q03         Q04         Q05         Q06
-Q01  1.000000000 -0.09872403 -0.3366489  0.43586018  0.40243992  0.21673399
-Q02 -0.098724032  1.00000000  0.3183902 -0.11185965 -0.11934658 -0.07420968
-Q03 -0.336648879  0.31839020  1.0000000 -0.38046016 -0.31030879 -0.22674048
-Q04  0.435860179 -0.11185965 -0.3804602  1.00000000  0.40067225  0.27820154
-Q05  0.402439917 -0.11934658 -0.3103088  0.40067225  1.00000000  0.25746014
-Q06  0.216733985 -0.07420968 -0.2267405  0.27820154  0.25746014  1.00000000
-Q07  0.305365139 -0.15917448 -0.3819533  0.40861502  0.33939179  0.51358048
-Q08  0.330737608 -0.04962257 -0.2586342  0.34942939  0.26862697  0.22283175
-Q09 -0.092339458  0.31464054  0.2998036 -0.12454637 -0.09570151 -0.11264384
-Q10  0.213681706 -0.08400316 -0.1933887  0.21581010  0.25820925  0.32223023
-Q11  0.356786290 -0.14382984 -0.3506397  0.36865655  0.29782882  0.32807072
-Q12  0.345381133 -0.19486946 -0.4099513  0.44164706  0.34674325  0.31250937
-Q13  0.354646283 -0.14274026 -0.3179193  0.34429168  0.30182159  0.46640487
-Q14  0.337879655 -0.16469991 -0.3707551  0.35080964  0.31533810  0.40224407
-Q15  0.245752635 -0.16499581 -0.3123968  0.33423089  0.26137190  0.35989309
-Q16  0.498618057 -0.16755228 -0.4186478  0.41586725  0.39491795  0.24433888
-Q17  0.370550512 -0.08699527 -0.3273715  0.38273945  0.31041722  0.28226121
-Q18  0.347118037 -0.16389415 -0.3752329  0.38200149  0.32209148  0.51332164
-Q19 -0.189011027  0.20329748  0.3415737 -0.18597751 -0.16532210 -0.16675017
-Q20  0.213897945 -0.20159437 -0.3248338  0.24291796  0.19966945  0.10092489
-Q21  0.329153138 -0.20461730 -0.4171878  0.41029317  0.33461494  0.27233273
-Q22 -0.104408664  0.23087487  0.2036569 -0.09838349 -0.13253593 -0.16513541
-Q23 -0.004480593  0.09967828  0.1502065 -0.03381815 -0.04165684 -0.06868743
-            Q07         Q08         Q09         Q10         Q11         Q12
-Q01  0.30536514  0.33073761 -0.09233946  0.21368171  0.35678629  0.34538113
-Q02 -0.15917448 -0.04962257  0.31464054 -0.08400316 -0.14382984 -0.19486946
-Q03 -0.38195325 -0.25863421  0.29980362 -0.19338871 -0.35063969 -0.40995127
-Q04  0.40861502  0.34942939 -0.12454637  0.21581010  0.36865655  0.44164706
-Q05  0.33939179  0.26862697 -0.09570151  0.25820925  0.29782882  0.34674325
-Q06  0.51358048  0.22283175 -0.11264384  0.32223023  0.32807072  0.31250937
-Q07  1.00000000  0.29749696 -0.12829828  0.28372299  0.34474770  0.42298591
-Q08  0.29749696  1.00000000  0.01573316  0.15860850  0.62929768  0.25198582
-Q09 -0.12829828  0.01573316  1.00000000 -0.13418658 -0.11552479 -0.16739436
-Q10  0.28372299  0.15860850 -0.13418658  1.00000000  0.27143657  0.24582591
-Q11  0.34474770  0.62929768 -0.11552479  0.27143657  1.00000000  0.33529466
-Q12  0.42298591  0.25198582 -0.16739436  0.24582591  0.33529466  1.00000000
-Q13  0.44211926  0.31424716 -0.16743882  0.30196707  0.42316548  0.48871303
-Q14  0.44070276  0.28058958 -0.12150197  0.25468730  0.32532025  0.43270398
-Q15  0.39136675  0.29968600 -0.18657099  0.29523438  0.36482687  0.33179910
-Q16  0.38854534  0.32149420 -0.18886556  0.29058576  0.36907763  0.40805908
-Q17  0.39074283  0.59014022 -0.03681556  0.21832214  0.58683495  0.33269383
-Q18  0.50086685  0.27974433 -0.14957782  0.29250304  0.37341373  0.49296482
-Q19 -0.26912031 -0.15947671  0.24931170 -0.12723487 -0.19965203 -0.26665953
-Q20  0.22095420  0.17515089 -0.15864747  0.08406520  0.25533736  0.29802585
-Q21  0.48300388  0.29571756 -0.13594310  0.19313633  0.34643407  0.44063832
-Q22 -0.16820488 -0.07917265  0.25684622 -0.13090831 -0.16198921 -0.16728557
-Q23 -0.07029016 -0.05023839  0.17077441 -0.06191796 -0.08637256 -0.04642506
-            Q13         Q14         Q15         Q16         Q17         Q18
-Q01  0.35464628  0.33787966  0.24575263  0.49861806  0.37055051  0.34711804
-Q02 -0.14274026 -0.16469991 -0.16499581 -0.16755228 -0.08699527 -0.16389415
-Q03 -0.31791928 -0.37075510 -0.31239678 -0.41864780 -0.32737145 -0.37523290
-Q04  0.34429168  0.35080964  0.33423089  0.41586725  0.38273945  0.38200149
-Q05  0.30182159  0.31533810  0.26137190  0.39491795  0.31041722  0.32209148
-Q06  0.46640487  0.40224407  0.35989309  0.24433888  0.28226121  0.51332164
-Q07  0.44211926  0.44070276  0.39136675  0.38854534  0.39074283  0.50086685
-Q08  0.31424716  0.28058958  0.29968600  0.32149420  0.59014022  0.27974433
-Q09 -0.16743882 -0.12150197 -0.18657099 -0.18886556 -0.03681556 -0.14957782
-Q10  0.30196707  0.25468730  0.29523438  0.29058576  0.21832214  0.29250304
-Q11  0.42316548  0.32532025  0.36482687  0.36907763  0.58683495  0.37341373
-Q12  0.48871303  0.43270398  0.33179910  0.40805908  0.33269383  0.49296482
-Q13  1.00000000  0.44978632  0.34219704  0.35837775  0.40837657  0.53293713
-Q14  0.44978632  1.00000000  0.38011484  0.41841820  0.35374183  0.49830615
-Q15  0.34219704  0.38011484  1.00000000  0.45427861  0.37310235  0.34287045
-Q16  0.35837775  0.41841820  0.45427861  1.00000000  0.40976309  0.42197911
-Q17  0.40837657  0.35374183  0.37310235  0.40976309  1.00000000  0.37560681
-Q18  0.53293713  0.49830615  0.34287045  0.42197911  0.37560681  1.00000000
-Q19 -0.22697105 -0.25405813 -0.20980230 -0.26704702 -0.16288096 -0.25663183
-Q20  0.20396327  0.22592173  0.20625622  0.26514025  0.20523013  0.23518040
-Q21  0.37443078  0.39938896  0.29971557  0.42054273  0.36349147  0.43010427
-Q22 -0.19535632 -0.16983754 -0.16790617 -0.15579385 -0.12629066 -0.15982631
-Q23 -0.05298304 -0.04847418 -0.06200665 -0.08152195 -0.09167243 -0.08041698
-           Q19         Q20         Q21         Q22          Q23
-Q01 -0.1890110  0.21389794  0.32915314 -0.10440866 -0.004480593
-Q02  0.2032975 -0.20159437 -0.20461730  0.23087487  0.099678285
-Q03  0.3415737 -0.32483385 -0.41718781  0.20365686  0.150206522
-Q04 -0.1859775  0.24291796  0.41029317 -0.09838349 -0.033818152
-Q05 -0.1653221  0.19966945  0.33461494 -0.13253593 -0.041656841
-Q06 -0.1667502  0.10092489  0.27233273 -0.16513541 -0.068687430
-Q07 -0.2691203  0.22095420  0.48300388 -0.16820488 -0.070290157
-Q08 -0.1594767  0.17515089  0.29571756 -0.07917265 -0.050238392
-Q09  0.2493117 -0.15864747 -0.13594310  0.25684622  0.170774410
-Q10 -0.1272349  0.08406520  0.19313633 -0.13090831 -0.061917956
-Q11 -0.1996520  0.25533736  0.34643407 -0.16198921 -0.086372565
-Q12 -0.2666595  0.29802585  0.44063832 -0.16728557 -0.046425059
-Q13 -0.2269710  0.20396327  0.37443078 -0.19535632 -0.052983042
-Q14 -0.2540581  0.22592173  0.39938896 -0.16983754 -0.048474181
-Q15 -0.2098023  0.20625622  0.29971557 -0.16790617 -0.062006650
-Q16 -0.2670470  0.26514025  0.42054273 -0.15579385 -0.081521950
-Q17 -0.1628810  0.20523013  0.36349147 -0.12629066 -0.091672426
-Q18 -0.2566318  0.23518040  0.43010427 -0.15982631 -0.080416984
-Q19  1.0000000 -0.24859386 -0.27489793  0.23392259  0.122434401
-Q20 -0.2485939  1.00000000  0.46770448 -0.09970186 -0.034665293
-Q21 -0.2748979  0.46770448  1.00000000 -0.12902148 -0.067664367
-Q22  0.2339226 -0.09970186 -0.12902148  1.00000000  0.230369402
-Q23  0.1224344 -0.03466529 -0.06766437  0.23036940  1.000000000</code></pre>
+<pre><code>      Q01   Q02   Q03   Q04   Q05   Q06   Q07   Q08   Q09   Q10   Q11   Q12
+Q01  1.00 -0.10 -0.34  0.44  0.40  0.22  0.31  0.33 -0.09  0.21  0.36  0.35
+Q02 -0.10  1.00  0.32 -0.11 -0.12 -0.07 -0.16 -0.05  0.31 -0.08 -0.14 -0.19
+Q03 -0.34  0.32  1.00 -0.38 -0.31 -0.23 -0.38 -0.26  0.30 -0.19 -0.35 -0.41
+Q04  0.44 -0.11 -0.38  1.00  0.40  0.28  0.41  0.35 -0.12  0.22  0.37  0.44
+Q05  0.40 -0.12 -0.31  0.40  1.00  0.26  0.34  0.27 -0.10  0.26  0.30  0.35
+Q06  0.22 -0.07 -0.23  0.28  0.26  1.00  0.51  0.22 -0.11  0.32  0.33  0.31
+Q07  0.31 -0.16 -0.38  0.41  0.34  0.51  1.00  0.30 -0.13  0.28  0.34  0.42
+Q08  0.33 -0.05 -0.26  0.35  0.27  0.22  0.30  1.00  0.02  0.16  0.63  0.25
+Q09 -0.09  0.31  0.30 -0.12 -0.10 -0.11 -0.13  0.02  1.00 -0.13 -0.12 -0.17
+Q10  0.21 -0.08 -0.19  0.22  0.26  0.32  0.28  0.16 -0.13  1.00  0.27  0.25
+Q11  0.36 -0.14 -0.35  0.37  0.30  0.33  0.34  0.63 -0.12  0.27  1.00  0.34
+Q12  0.35 -0.19 -0.41  0.44  0.35  0.31  0.42  0.25 -0.17  0.25  0.34  1.00
+Q13  0.35 -0.14 -0.32  0.34  0.30  0.47  0.44  0.31 -0.17  0.30  0.42  0.49
+Q14  0.34 -0.16 -0.37  0.35  0.32  0.40  0.44  0.28 -0.12  0.25  0.33  0.43
+Q15  0.25 -0.16 -0.31  0.33  0.26  0.36  0.39  0.30 -0.19  0.30  0.36  0.33
+Q16  0.50 -0.17 -0.42  0.42  0.39  0.24  0.39  0.32 -0.19  0.29  0.37  0.41
+Q17  0.37 -0.09 -0.33  0.38  0.31  0.28  0.39  0.59 -0.04  0.22  0.59  0.33
+Q18  0.35 -0.16 -0.38  0.38  0.32  0.51  0.50  0.28 -0.15  0.29  0.37  0.49
+Q19 -0.19  0.20  0.34 -0.19 -0.17 -0.17 -0.27 -0.16  0.25 -0.13 -0.20 -0.27
+Q20  0.21 -0.20 -0.32  0.24  0.20  0.10  0.22  0.18 -0.16  0.08  0.26  0.30
+Q21  0.33 -0.20 -0.42  0.41  0.33  0.27  0.48  0.30 -0.14  0.19  0.35  0.44
+Q22 -0.10  0.23  0.20 -0.10 -0.13 -0.17 -0.17 -0.08  0.26 -0.13 -0.16 -0.17
+Q23  0.00  0.10  0.15 -0.03 -0.04 -0.07 -0.07 -0.05  0.17 -0.06 -0.09 -0.05
+      Q13   Q14   Q15   Q16   Q17   Q18   Q19   Q20   Q21   Q22   Q23
+Q01  0.35  0.34  0.25  0.50  0.37  0.35 -0.19  0.21  0.33 -0.10  0.00
+Q02 -0.14 -0.16 -0.16 -0.17 -0.09 -0.16  0.20 -0.20 -0.20  0.23  0.10
+Q03 -0.32 -0.37 -0.31 -0.42 -0.33 -0.38  0.34 -0.32 -0.42  0.20  0.15
+Q04  0.34  0.35  0.33  0.42  0.38  0.38 -0.19  0.24  0.41 -0.10 -0.03
+Q05  0.30  0.32  0.26  0.39  0.31  0.32 -0.17  0.20  0.33 -0.13 -0.04
+Q06  0.47  0.40  0.36  0.24  0.28  0.51 -0.17  0.10  0.27 -0.17 -0.07
+Q07  0.44  0.44  0.39  0.39  0.39  0.50 -0.27  0.22  0.48 -0.17 -0.07
+Q08  0.31  0.28  0.30  0.32  0.59  0.28 -0.16  0.18  0.30 -0.08 -0.05
+Q09 -0.17 -0.12 -0.19 -0.19 -0.04 -0.15  0.25 -0.16 -0.14  0.26  0.17
+Q10  0.30  0.25  0.30  0.29  0.22  0.29 -0.13  0.08  0.19 -0.13 -0.06
+Q11  0.42  0.33  0.36  0.37  0.59  0.37 -0.20  0.26  0.35 -0.16 -0.09
+Q12  0.49  0.43  0.33  0.41  0.33  0.49 -0.27  0.30  0.44 -0.17 -0.05
+Q13  1.00  0.45  0.34  0.36  0.41  0.53 -0.23  0.20  0.37 -0.20 -0.05
+Q14  0.45  1.00  0.38  0.42  0.35  0.50 -0.25  0.23  0.40 -0.17 -0.05
+Q15  0.34  0.38  1.00  0.45  0.37  0.34 -0.21  0.21  0.30 -0.17 -0.06
+Q16  0.36  0.42  0.45  1.00  0.41  0.42 -0.27  0.27  0.42 -0.16 -0.08
+Q17  0.41  0.35  0.37  0.41  1.00  0.38 -0.16  0.21  0.36 -0.13 -0.09
+Q18  0.53  0.50  0.34  0.42  0.38  1.00 -0.26  0.24  0.43 -0.16 -0.08
+Q19 -0.23 -0.25 -0.21 -0.27 -0.16 -0.26  1.00 -0.25 -0.27  0.23  0.12
+Q20  0.20  0.23  0.21  0.27  0.21  0.24 -0.25  1.00  0.47 -0.10 -0.03
+Q21  0.37  0.40  0.30  0.42  0.36  0.43 -0.27  0.47  1.00 -0.13 -0.07
+Q22 -0.20 -0.17 -0.17 -0.16 -0.13 -0.16  0.23 -0.10 -0.13  1.00  0.23
+Q23 -0.05 -0.05 -0.06 -0.08 -0.09 -0.08  0.12 -0.03 -0.07  0.23  1.00</code></pre>
 </div>
 </div>
 </section>
-<section id="step-2-lets-check-for-inter-correlation" class="slide level2">
-<h2>Step 2: Let’s check for Inter-correlation <good></good></h2>
-<div class="cell">
+<section id="step-2-check-for-inter-correlation" class="slide level2">
+<h2>Step 2: Check for inter-correlation</h2>
+<div class="cell" data-layout-align="center">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="" aria-label="1"></a><span class="fu">library</span>(corrplot)</span>
-<span id="cb3-2"><a href="" aria-label="2"></a><span class="fu">corrplot</span>(raq.matrix, <span class="at">method =</span> <span class="st">"number"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-2"><a href="" aria-label="2"></a></span>
+<span id="cb3-3"><a href="" aria-label="3"></a><span class="fu">corrplot</span>(</span>
+<span id="cb3-4"><a href="" aria-label="4"></a>  raq.matrix,        <span class="co"># Pass the correlation matrix object (not raw data)</span></span>
+<span id="cb3-5"><a href="" aria-label="5"></a>  <span class="at">method =</span> <span class="st">"number"</span>, <span class="co"># Display exact correlation coefficients in each cell (or "circle" / "color")</span></span>
+<span id="cb3-6"><a href="" aria-label="6"></a>  <span class="at">number.cex =</span> <span class="fl">0.6</span>,  <span class="co"># Shrink number font size so values don't overlap across the 23x23 grid</span></span>
+<span id="cb3-7"><a href="" aria-label="7"></a>  <span class="at">tl.cex =</span> <span class="fl">0.7</span>       <span class="co"># Shrink variable label size along the top and left axes</span></span>
+<span id="cb3-8"><a href="" aria-label="8"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="factorAnalysis_files/figure-revealjs/unnamed-chunk-11-1.png" width="960"></p>
+<p><img data-src="factorAnalysis_files/figure-revealjs/unnamed-chunk-11-1.png" class="quarto-figure quarto-figure-center" width="960"></p>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="step-2-lets-check-for-inter-correlation-1" class="slide level2">
-<h2>Step 2: Let’s check for Inter-correlation <good></good></h2>
+<section id="step-2-check-for-inter-correlation-1" class="slide level2">
+<h2>Step 2: Check for inter-correlation</h2>
 <ul>
-<li>We can use bartlett’s test from the psych package</li>
+<li>We can also run Bartlett’s test of sphericity (should be significant) and check the determinant of the R-matrix (should be &gt; 0.00001):</li>
 </ul>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-label="1"></a><span class="fu">library</span>(psych)</span>
 <span id="cb4-2"><a href="" aria-label="2"></a></span>
-<span id="cb4-3"><a href="" aria-label="3"></a><span class="fu">cortest.bartlett</span>(raq.matrix, <span class="at">n=</span><span class="dv">2571</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-3"><a href="" aria-label="3"></a><span class="co"># Tests whether the correlation matrix differs significantly from an identity matrix</span></span>
+<span id="cb4-4"><a href="" aria-label="4"></a><span class="co"># (i.e. checks that variables are correlated enough for factor analysis; requires n)</span></span>
+<span id="cb4-5"><a href="" aria-label="5"></a><span class="fu">cortest.bartlett</span>(raq.matrix, <span class="at">n =</span> <span class="dv">2571</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>$chisq
@@ -648,17 +647,27 @@ $p.value
 $df
 [1] 253</code></pre>
 </div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="" aria-label="1"></a><span class="co"># Checks for extreme multicollinearity or singularity across the matrix</span></span>
+<span id="cb6-2"><a href="" aria-label="2"></a><span class="co"># (values must be &gt; 0.00001; Field, 2018)</span></span>
+<span id="cb6-3"><a href="" aria-label="3"></a><span class="fu">det</span>(raq.matrix)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.0005271037</code></pre>
+</div>
 </div>
 </section>
 <section id="step-3-check-sampling-adequacy" class="slide level2">
 <h2>Step 3: Check sampling adequacy</h2>
 <ul>
-<li>Overall should be &gt; 0.5</li>
+<li>Overall KMO and individual Measure of Sampling Adequacy (MSA) values should be <span class="math inline">\(&gt; 0.50\)</span>:</li>
 </ul>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="" aria-label="1"></a><span class="fu">KMO</span>(raq)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="" aria-label="1"></a><span class="co"># Compute overall Kaiser-Meyer-Olkin statistic and individual item MSA values from raw data</span></span>
+<span id="cb8-2"><a href="" aria-label="2"></a><span class="fu">KMO</span>(raq)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Kaiser-Meyer-Olkin factor adequacy
@@ -677,48 +686,47 @@ MSA for each item =
 <ul>
 <li>Based on Eigenvalues:
 <ul>
-<li>Kaiser (1960) – retain factors with eigen values &gt; 1.</li>
-<li>Joliffe (1972) – retain factors with eigen values &gt; .70.</li>
+<li>Kaiser (1960) – retain factors with eigenvalues <span class="math inline">\(&gt; 1\)</span>.</li>
+<li>Jolliffe (1972) – retain factors with eigenvalues <span class="math inline">\(&gt; .70\)</span>.</li>
 </ul></li>
-<li>Use a scree plot: Cattell (1966): use ‘point of inflexion’.</li>
+<li>Use a scree plot (Cattell, 1966): look for the ‘point of inflexion’.</li>
 </ul>
 </section>
 <section id="which-rule" class="slide level2">
 <h2>Which rule?</h2>
 <ul>
-<li>Use Kaiser’s extraction when
+<li>Use Kaiser’s criterion when:
 <ul>
-<li>Less than 30 variables, communalities after extraction &gt; 0.7</li>
-<li>Sample size &gt; 250 and mean communality ≥ 0.6</li>
+<li>Less than 30 variables and communalities after extraction <span class="math inline">\(&gt; 0.70\)</span>, <strong>or</strong></li>
+<li>Sample size <span class="math inline">\(&gt; 250\)</span> and mean communality <span class="math inline">\(\ge 0.60\)</span></li>
 </ul></li>
-<li>Scree plot is good if sample size is &gt; 200</li>
+<li>Scree plot is reliable if sample size is <span class="math inline">\(&gt; 200\)</span></li>
+<li><strong>Parallel analysis</strong> is generally recommended as the most accurate empirical benchmark</li>
 </ul>
 </section>
-<section id="scree-plot" class="slide level2 smaller">
+<section id="scree-plot" class="slide level2">
 <h2>Scree plot</h2>
-<div class="cell">
+<div class="cell" data-layout-align="center">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="" aria-label="1"></a><span class="fu">scree</span>(raq)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="" aria-label="1"></a><span class="co"># Plot eigenvalues in descending order for both PCA (PC) and Common Factor Analysis (FA)</span></span>
+<span id="cb10-2"><a href="" aria-label="2"></a><span class="fu">scree</span>(raq)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="factorAnalysis_files/figure-revealjs/unnamed-chunk-14-1.png" width="960"></p>
+<p><img data-src="factorAnalysis_files/figure-revealjs/unnamed-chunk-14-1.png" class="quarto-figure quarto-figure-center" width="864"></p>
 </figure>
 </div>
 </div>
 </div>
 <ul>
-<li>We are looking for the point of inflection</li>
-<li>Where there is a drop-off</li>
+<li>We are looking for the point of inflexion (where the slope levels off)</li>
+<li>Note: <code>scree()</code> displays eigenvalues for both PCA (<code>PC</code>) and Common Factor Analysis (<code>FA</code>)</li>
 </ul>
-<blockquote>
-<p>One approach: See how many factors we can draw a line through</p>
-</blockquote>
 </section>
-<section id="step-4-identify-number-of-factors-1" class="slide level2">
-<h2>Step 4: Identify number of factors</h2>
+<section id="step-4-parallel-analysis" class="slide level2">
+<h2>Step 4: Parallel analysis</h2>
 <blockquote>
 <p>How many dimensions of stats anxiety are captured in the questionnaire?</p>
 </blockquote>
@@ -726,80 +734,77 @@ MSA for each item =
 <li>We can run a <strong>parallel analysis</strong> to get an indication of the number of factors contained within the data</li>
 <li>Parallel Analysis:
 <ul>
-<li>Simulates data within the same range of values as our data set</li>
-<li>Suggests that we retain, at maximum, the factors with eigenvalues larger than those extracted from simulated data.</li>
+<li>Simulates random datasets with the same sample size and number of variables as our dataset</li>
+<li>Suggests retaining factors whose actual eigenvalues are larger than the eigenvalues extracted from simulated random data.</li>
 </ul></li>
 </ul>
 </section>
-<section id="section-1" class="slide level2">
-<h2></h2>
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure>
-<p><img data-src="img/raq.png" style="height:100.0%"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="step-4-identify-number-of-factors-2" class="slide level2">
-<h2>Step 4: Identify number of factors</h2>
-<div class="cell">
+<section id="step-4-parallel-analysis-1" class="slide level2">
+<h2>Step 4: Parallel analysis</h2>
+<div class="cell" data-layout-align="center">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="" aria-label="1"></a><span class="fu">library</span>(psych)</span>
-<span id="cb9-2"><a href="" aria-label="2"></a></span>
-<span id="cb9-3"><a href="" aria-label="3"></a> parallel_analysis <span class="ot">&lt;-</span> <span class="fu">fa.parallel</span>(raq)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="" aria-label="1"></a><span class="fu">library</span>(psych)</span>
+<span id="cb11-2"><a href="" aria-label="2"></a></span>
+<span id="cb11-3"><a href="" aria-label="3"></a><span class="co"># Compare observed eigenvalues against simulated random data (fa = "fa" focuses on Common Factor Analysis). </span></span>
+<span id="cb11-4"><a href="" aria-label="4"></a><span class="co"># If this is not specified, both CFA and PCA will be run.</span></span>
+<span id="cb11-5"><a href="" aria-label="5"></a>parallel_analysis <span class="ot">&lt;-</span> <span class="fu">fa.parallel</span>(raq, <span class="at">fa =</span> <span class="st">"fa"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="factorAnalysis_files/figure-revealjs/unnamed-chunk-16-1.png" width="960"></p>
+<p><img data-src="factorAnalysis_files/figure-revealjs/unnamed-chunk-15-1.png" class="quarto-figure quarto-figure-center" width="864"></p>
 </figure>
 </div>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Parallel analysis suggests that the number of factors =  6  and the number of components =  4 </code></pre>
+<pre><code>Parallel analysis suggests that the number of factors =  6  and the number of components =  NA </code></pre>
 </div>
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="" aria-label="1"></a> parallel_analysis</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="" aria-label="1"></a><span class="co"># Print suggested number of factors alongside actual and simulated eigenvalues</span></span>
+<span id="cb13-2"><a href="" aria-label="2"></a>parallel_analysis</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>Call: fa.parallel(x = raq)
-Parallel analysis suggests that the number of factors =  6  and the number of components =  4 
+<pre><code>Call: fa.parallel(x = raq, fa = "fa")
+Parallel analysis suggests that the number of factors =  6  and the number of components =  NA 
 
  Eigen Values of 
-  Original factors Resampled data Simulated data Original components
-1             6.64           0.20           0.24                7.29
-2             0.91           0.15           0.15                1.74
-3             0.63           0.13           0.14                1.32
-4             0.48           0.11           0.11                1.23
-5             0.29           0.10           0.10                0.99
-6             0.13           0.08           0.08                0.90
-  Resampled components Simulated components
-1                 1.18                 1.17
-2                 1.15                 1.15
-3                 1.12                 1.13
-4                 1.11                 1.11
-5                 1.09                 1.09
-6                 1.08                 1.07</code></pre>
+
+ eigen values of factors
+ [1]  6.64  0.91  0.63  0.48  0.29  0.13  0.08  0.03  0.00 -0.05 -0.06 -0.07
+[13] -0.10 -0.11 -0.13 -0.16 -0.20 -0.23 -0.25 -0.26 -0.28 -0.30 -0.35
+
+ eigen values of simulated factors
+ [1]  0.21  0.15  0.14  0.12  0.10  0.09  0.07  0.05  0.04  0.03  0.02  0.00
+[13] -0.01 -0.02 -0.03 -0.05 -0.05 -0.07 -0.08 -0.10 -0.11 -0.13 -0.15
+
+ eigen values of components 
+ [1] 7.29 1.74 1.32 1.23 0.99 0.90 0.81 0.78 0.75 0.72 0.68 0.67 0.61 0.58 0.55
+[16] 0.52 0.51 0.46 0.42 0.41 0.38 0.36 0.33
+
+ eigen values of simulated components
+[1] NA</code></pre>
 </div>
 </div>
 </section>
-<section id="step-5-perform-factor-analysis-with-initial-recommended-factors" class="slide level2 smaller scrollable">
-<h2>Step 5: Perform factor analysis (with initial recommended # factors)</h2>
+<section id="step-5-perform-factor-analysis-with-initial-suggested-factors" class="slide level2 smaller scrollable">
+<h2>Step 5: Perform factor analysis (with initial suggested factors)</h2>
+<ul>
+<li>Parallel analysis suggests up to 6 factors (though eigenvalues drop sharply after factor 4 and scree plot suggests 4 might fit better). Let’s inspect the 6-factor Principal Axis Factoring (<code>fm = "pa"</code>) solution first:</li>
+</ul>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="" aria-label="1"></a>paf <span class="ot">&lt;-</span> <span class="fu">fa</span>(raq,</span>
-<span id="cb13-2"><a href="" aria-label="2"></a><span class="at">nfactors =</span> <span class="dv">6</span>,</span>
-<span id="cb13-3"><a href="" aria-label="3"></a><span class="at">fm=</span><span class="st">"pa"</span>,</span>
-<span id="cb13-4"><a href="" aria-label="4"></a><span class="at">max.iter =</span> <span class="dv">100</span>,</span>
-<span id="cb13-5"><a href="" aria-label="5"></a><span class="at">rotate =</span> <span class="st">"none"</span>)</span>
-<span id="cb13-6"><a href="" aria-label="6"></a></span>
-<span id="cb13-7"><a href="" aria-label="7"></a>paf</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="" aria-label="1"></a>paf <span class="ot">&lt;-</span> <span class="fu">fa</span>(</span>
+<span id="cb15-2"><a href="" aria-label="2"></a>  raq,             <span class="co"># Raw dataset containing the 23 RAQ items</span></span>
+<span id="cb15-3"><a href="" aria-label="3"></a>  <span class="at">nfactors =</span> <span class="dv">6</span>,    <span class="co"># Extract 6 factors based on the parallel analysis upper bound</span></span>
+<span id="cb15-4"><a href="" aria-label="4"></a>  <span class="at">fm =</span> <span class="st">"pa"</span>,       <span class="co"># Extraction method: Principal Axis Factoring (alternatives: "ml", "minres")</span></span>
+<span id="cb15-5"><a href="" aria-label="5"></a>  <span class="at">max.iter =</span> <span class="dv">100</span>,  <span class="co"># Maximum iterations allowed for communality estimation to converge</span></span>
+<span id="cb15-6"><a href="" aria-label="6"></a>  <span class="at">rotate =</span> <span class="st">"none"</span>  <span class="co"># Leave unrotated initially to inspect raw variance explained</span></span>
+<span id="cb15-7"><a href="" aria-label="7"></a>)</span>
+<span id="cb15-8"><a href="" aria-label="8"></a></span>
+<span id="cb15-9"><a href="" aria-label="9"></a>paf</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Factor Analysis using method =  pa
@@ -865,211 +870,69 @@ Minimum correlation of possible factor scores     -0.17</code></pre>
 </div>
 </div>
 </section>
-<section id="what-does-the-output-tell-us-loadings" class="slide level2 smaller">
+<section id="what-does-the-output-tell-us-loadings" class="slide level2">
 <h2>What does the output tell us?: Loadings</h2>
 <ul>
-<li><p>MR, ML and PC are different methods of fitting factor analysis</p></li>
-<li><p>h2 is the communality of each variable (i.e.&nbsp;the proportion of variance in each variable that is explained by the factors)</p></li>
-<li><p>u2 is the uniqueness of each variable (i.e.&nbsp;the proportion of variance in each variable that is not explained by the factors)</p></li>
-<li><p>The higher the h2, the better the variable is represented by the factors</p></li>
-<li><p>com is the item complexity (i.e.&nbsp;the number of factors that each variable loads onto)</p></li>
+<li><p><code>PA</code>, <code>MR</code>, <code>ML</code>, and <code>PC</code> indicate different extraction methods (Principal Axis, Minimum Residual, Maximum Likelihood, Principal Components)</p></li>
+<li><p><code>h2</code> is the <strong>communality</strong> of each variable (the proportion of variance in each variable explained by the extracted factors)</p></li>
+<li><p><code>u2</code> is the <strong>uniqueness</strong> of each variable (<span class="math inline">\(1 - h^2\)</span>; the proportion of variance not explained by the factors)</p></li>
+<li><p>The higher the <code>h2</code>, the better the variable is represented by the factors</p></li>
+<li><p><code>com</code> is <strong>item complexity</strong> (the number of factors each variable loads onto)</p></li>
 </ul>
 </section>
-<section id="section-2" class="slide level2 smaller scrollable">
-<h2></h2>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="" aria-label="1"></a>paf <span class="ot">&lt;-</span> <span class="fu">fa</span>(raq,</span>
-<span id="cb15-2"><a href="" aria-label="2"></a><span class="at">nfactors =</span> <span class="dv">6</span>,</span>
-<span id="cb15-3"><a href="" aria-label="3"></a><span class="at">fm=</span><span class="st">"pa"</span>,</span>
-<span id="cb15-4"><a href="" aria-label="4"></a><span class="at">max.iter =</span> <span class="dv">100</span>,</span>
-<span id="cb15-5"><a href="" aria-label="5"></a><span class="at">rotate =</span> <span class="st">"none"</span>)</span>
-<span id="cb15-6"><a href="" aria-label="6"></a></span>
-<span id="cb15-7"><a href="" aria-label="7"></a>paf</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>Factor Analysis using method =  pa
-Call: fa(r = raq, nfactors = 6, rotate = "none", max.iter = 100, fm = "pa")
-Standardized loadings (pattern matrix) based upon correlation matrix
-      PA1   PA2   PA3   PA4   PA5   PA6   h2   u2 com
-Q01  0.57  0.13 -0.12  0.23 -0.28 -0.19 0.52 0.48 2.3
-Q02 -0.28  0.37  0.17  0.12 -0.03  0.01 0.26 0.74 2.6
-Q03 -0.60  0.25  0.20 -0.02 -0.01  0.03 0.46 0.54 1.6
-Q04  0.61  0.08 -0.06  0.18 -0.09 -0.03 0.42 0.58 1.3
-Q05  0.52  0.04 -0.02  0.15 -0.17 -0.08 0.33 0.67 1.5
-Q06  0.55  0.02  0.49 -0.17  0.07 -0.01 0.57 0.43 2.2
-Q07  0.66 -0.03  0.22  0.03  0.11  0.06 0.50 0.50 1.3
-Q08  0.55  0.49 -0.27 -0.21  0.10 -0.02 0.66 0.34 2.9
-Q09 -0.27  0.46  0.12  0.21  0.10  0.03 0.35 0.65 2.4
-Q10  0.40 -0.01  0.17 -0.09 -0.15  0.02 0.22 0.78 1.8
-Q11  0.64  0.31 -0.20 -0.27  0.08 -0.04 0.63 0.37 2.1
-Q12  0.64 -0.10  0.06  0.15  0.05 -0.07 0.45 0.55 1.2
-Q13  0.65  0.02  0.22 -0.06  0.06 -0.13 0.50 0.50 1.4
-Q14  0.63 -0.04  0.16  0.06  0.01  0.01 0.42 0.58 1.2
-Q15  0.58 -0.01  0.07 -0.15 -0.19  0.44 0.59 0.41 2.3
-Q16  0.66 -0.02 -0.11  0.14 -0.28  0.09 0.56 0.44 1.6
-Q17  0.63  0.36 -0.15 -0.15  0.04  0.01 0.57 0.43 1.9
-Q18  0.68 -0.04  0.28  0.04  0.09 -0.10 0.57 0.43 1.4
-Q19 -0.40  0.27  0.11  0.06 -0.05  0.02 0.25 0.75 2.0
-Q20  0.41 -0.17 -0.25  0.19  0.24  0.11 0.37 0.63 3.5
-Q21  0.64 -0.10 -0.11  0.27  0.28  0.10 0.60 0.40 2.0
-Q22 -0.28  0.29  0.05  0.28  0.05  0.11 0.26 0.74 3.4
-Q23 -0.13  0.18  0.08  0.23  0.01  0.08 0.12 0.88 3.1
-
-                       PA1  PA2  PA3  PA4  PA5  PA6
-SS loadings           6.79 1.14 0.83 0.67 0.45 0.32
-Proportion Var        0.30 0.05 0.04 0.03 0.02 0.01
-Cumulative Var        0.30 0.34 0.38 0.41 0.43 0.44
-Proportion Explained  0.67 0.11 0.08 0.07 0.04 0.03
-Cumulative Proportion 0.67 0.78 0.86 0.92 0.97 1.00
-
-Mean item complexity =  2
-Test of the hypothesis that 6 factors are sufficient.
-
-df null model =  253  with the objective function =  7.55 with Chi Square =  19334.49
-df of  the model are 130  and the objective function was  0.23 
-
-The root mean square of the residuals (RMSR) is  0.02 
-The df corrected root mean square of the residuals is  0.02 
-
-The harmonic n.obs is  2571 with the empirical chi square  182.33  with prob &lt;  0.0017 
-The total n.obs was  2571  with Likelihood Chi Square =  578.65  with prob &lt;  7.6e-58 
-
-Tucker Lewis Index of factoring reliability =  0.954
-RMSEA index =  0.037  and the 90 % confidence intervals are  0.034 0.04
-BIC =  -442.12
-Fit based upon off diagonal values = 1
-Measures of factor score adequacy             
-                                                   PA1  PA2  PA3  PA4   PA5
-Correlation of (regression) scores with factors   0.97 0.83 0.80 0.75  0.70
-Multiple R square of scores with factors          0.93 0.68 0.64 0.56  0.48
-Minimum correlation of possible factor scores     0.87 0.37 0.27 0.12 -0.03
-                                                    PA6
-Correlation of (regression) scores with factors    0.65
-Multiple R square of scores with factors           0.42
-Minimum correlation of possible factor scores     -0.17</code></pre>
-</div>
-</div>
-</section>
-<section id="what-does-the-output-tell-us-variance-explained" class="slide level2 smaller">
-<h2>What does the output tell us?: variance explained</h2>
+<section id="what-does-the-output-tell-us-variance-explained" class="slide level2">
+<h2>What does the output tell us?: Variance explained</h2>
 <ul>
-<li><p>SS loadings is the Eigenvalue (i.e.&nbsp;the proportion of variance in each variable that is explained by the factors)</p></li>
-<li><p>Proportion Var is the proportion of variance the factor explains</p></li>
-<li><p>Cumulative Var is the cumulative proportion of variance explained by the factor</p></li>
-<li><p>Proportion Explained is the relative proportion of variance explained by the factor (of the total variance explained by all factors)</p></li>
-<li><p>Cumulative Proportion is the cumulative proportion of variance explained by the factor (of the total variance explained by all factors)</p></li>
+<li><p><code>SS loadings</code> is the <strong>eigenvalue</strong> for each factor (the sum of squared loadings across all variables—i.e., total variance across the item set explained by that factor)</p></li>
+<li><p><code>Proportion Var</code> is the proportion of total variance across all variables that the factor explains</p></li>
+<li><p><code>Cumulative Var</code> is the cumulative proportion of total variance explained by the factors</p></li>
+<li><p><code>Proportion Explained</code> is the relative proportion of variance explained by the factor (out of the common variance explained by all extracted factors)</p></li>
+<li><p><code>Cumulative Proportion</code> is the cumulative relative proportion of explained variance</p></li>
 </ul>
 </section>
-<section id="section-3" class="slide level2 smaller scrollable">
-<h2></h2>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="" aria-label="1"></a>paf <span class="ot">&lt;-</span> <span class="fu">fa</span>(raq,</span>
-<span id="cb17-2"><a href="" aria-label="2"></a><span class="at">nfactors =</span> <span class="dv">6</span>,</span>
-<span id="cb17-3"><a href="" aria-label="3"></a><span class="at">fm=</span><span class="st">"pa"</span>,</span>
-<span id="cb17-4"><a href="" aria-label="4"></a><span class="at">max.iter =</span> <span class="dv">100</span>,</span>
-<span id="cb17-5"><a href="" aria-label="5"></a><span class="at">rotate =</span> <span class="st">"none"</span>)</span>
-<span id="cb17-6"><a href="" aria-label="6"></a></span>
-<span id="cb17-7"><a href="" aria-label="7"></a>paf</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>Factor Analysis using method =  pa
-Call: fa(r = raq, nfactors = 6, rotate = "none", max.iter = 100, fm = "pa")
-Standardized loadings (pattern matrix) based upon correlation matrix
-      PA1   PA2   PA3   PA4   PA5   PA6   h2   u2 com
-Q01  0.57  0.13 -0.12  0.23 -0.28 -0.19 0.52 0.48 2.3
-Q02 -0.28  0.37  0.17  0.12 -0.03  0.01 0.26 0.74 2.6
-Q03 -0.60  0.25  0.20 -0.02 -0.01  0.03 0.46 0.54 1.6
-Q04  0.61  0.08 -0.06  0.18 -0.09 -0.03 0.42 0.58 1.3
-Q05  0.52  0.04 -0.02  0.15 -0.17 -0.08 0.33 0.67 1.5
-Q06  0.55  0.02  0.49 -0.17  0.07 -0.01 0.57 0.43 2.2
-Q07  0.66 -0.03  0.22  0.03  0.11  0.06 0.50 0.50 1.3
-Q08  0.55  0.49 -0.27 -0.21  0.10 -0.02 0.66 0.34 2.9
-Q09 -0.27  0.46  0.12  0.21  0.10  0.03 0.35 0.65 2.4
-Q10  0.40 -0.01  0.17 -0.09 -0.15  0.02 0.22 0.78 1.8
-Q11  0.64  0.31 -0.20 -0.27  0.08 -0.04 0.63 0.37 2.1
-Q12  0.64 -0.10  0.06  0.15  0.05 -0.07 0.45 0.55 1.2
-Q13  0.65  0.02  0.22 -0.06  0.06 -0.13 0.50 0.50 1.4
-Q14  0.63 -0.04  0.16  0.06  0.01  0.01 0.42 0.58 1.2
-Q15  0.58 -0.01  0.07 -0.15 -0.19  0.44 0.59 0.41 2.3
-Q16  0.66 -0.02 -0.11  0.14 -0.28  0.09 0.56 0.44 1.6
-Q17  0.63  0.36 -0.15 -0.15  0.04  0.01 0.57 0.43 1.9
-Q18  0.68 -0.04  0.28  0.04  0.09 -0.10 0.57 0.43 1.4
-Q19 -0.40  0.27  0.11  0.06 -0.05  0.02 0.25 0.75 2.0
-Q20  0.41 -0.17 -0.25  0.19  0.24  0.11 0.37 0.63 3.5
-Q21  0.64 -0.10 -0.11  0.27  0.28  0.10 0.60 0.40 2.0
-Q22 -0.28  0.29  0.05  0.28  0.05  0.11 0.26 0.74 3.4
-Q23 -0.13  0.18  0.08  0.23  0.01  0.08 0.12 0.88 3.1
-
-                       PA1  PA2  PA3  PA4  PA5  PA6
-SS loadings           6.79 1.14 0.83 0.67 0.45 0.32
-Proportion Var        0.30 0.05 0.04 0.03 0.02 0.01
-Cumulative Var        0.30 0.34 0.38 0.41 0.43 0.44
-Proportion Explained  0.67 0.11 0.08 0.07 0.04 0.03
-Cumulative Proportion 0.67 0.78 0.86 0.92 0.97 1.00
-
-Mean item complexity =  2
-Test of the hypothesis that 6 factors are sufficient.
-
-df null model =  253  with the objective function =  7.55 with Chi Square =  19334.49
-df of  the model are 130  and the objective function was  0.23 
-
-The root mean square of the residuals (RMSR) is  0.02 
-The df corrected root mean square of the residuals is  0.02 
-
-The harmonic n.obs is  2571 with the empirical chi square  182.33  with prob &lt;  0.0017 
-The total n.obs was  2571  with Likelihood Chi Square =  578.65  with prob &lt;  7.6e-58 
-
-Tucker Lewis Index of factoring reliability =  0.954
-RMSEA index =  0.037  and the 90 % confidence intervals are  0.034 0.04
-BIC =  -442.12
-Fit based upon off diagonal values = 1
-Measures of factor score adequacy             
-                                                   PA1  PA2  PA3  PA4   PA5
-Correlation of (regression) scores with factors   0.97 0.83 0.80 0.75  0.70
-Multiple R square of scores with factors          0.93 0.68 0.64 0.56  0.48
-Minimum correlation of possible factor scores     0.87 0.37 0.27 0.12 -0.03
-                                                    PA6
-Correlation of (regression) scores with factors    0.65
-Multiple R square of scores with factors           0.42
-Minimum correlation of possible factor scores     -0.17</code></pre>
-</div>
-</div>
-</section>
-<section id="what-does-the-output-tell-us-model-significance" class="slide level2 smaller">
-<h2>What does the output tell us?: Model Significance</h2>
+<section id="what-does-the-output-tell-us-model-fit" class="slide level2">
+<h2>What does the output tell us?: Model fit</h2>
 <ul>
-<li><p>Chi.sq is the chi-square statistic for the model</p></li>
-<li><p>It is displayed in the line: <em>The total n.obs was 2571 with Likelihood Chi Square = 578.65 with prob &lt; 7.6e-58</em></p></li>
+<li><code>Chi.sq</code> is the likelihood chi-square statistic for the model:
+<ul>
+<li><em>The total n.obs was 2571 with Likelihood Chi Square = 578.65 with prob &lt; 7.6e-58</em></li>
+<li>Unlike regression, a significant <span class="math inline">\(\chi^2\)</span> here indicates <strong>statistical misfit</strong> between the model and observed correlations (and is almost always significant when <span class="math inline">\(N\)</span> is large).</li>
+</ul></li>
 </ul>
 </section>
-<section id="evaluating-a-model" class="slide level2 smaller">
+<section id="evaluating-a-model" class="slide level2">
 <h2>Evaluating a model</h2>
 <ul>
-<li><p>The overall model significance is assessed using the chi-square statistic</p></li>
-<li><p>The eigenvalues indicate the amount of variance explained by each factor</p></li>
-<li><p>The AIC and BIC are used to compare different models (lower values are better)</p></li>
-<li><p>The RMSEA is a measure of model fit (lower values are better)</p></li>
+<li>Because <span class="math inline">\(\chi^2\)</span> is overly sensitive to large sample sizes, we evaluate overall model fit using multiple indices:
+<ul>
+<li><strong>RMSEA</strong> (Root Mean Square Error of Approximation): values <span class="math inline">\(&lt; .06\)</span> indicate good fit (and <span class="math inline">\(&lt; .08\)</span> acceptable fit).</li>
+<li><strong>TLI</strong> (Tucker-Lewis Index): values <span class="math inline">\(\ge .95\)</span> indicate good fit.</li>
+<li><strong>AIC and BIC</strong>: used to compare competing models (lower values are better).</li>
+<li><strong>Factor interpretability</strong>: each factor should have at least 3 items with strong loadings (<span class="math inline">\(\ge .40\)</span>) and minimal cross-loadings.</li>
+</ul></li>
 </ul>
 <blockquote>
-<p><a href="https://www.tandfonline.com/doi/full/10.1080/00223891.2018.1449116?casa_token=wtgPcqX86mwAAAAA%3A1VHAAqT58ok56Z5yfx_KpYH4O__uw3RSqwZ1daNDuc7GrYtL1bkpLuw2mWzYWIRjCmIAn5TmAmn9sg">Schmitt et al.&nbsp;(2018)</a> outline their approach to evaluating factor analysis models</p>
+<p><a href="https://www.tandfonline.com/doi/full/10.1080/00223891.2018.1449116">Schmitt et al.&nbsp;(2018)</a> outline their approach to evaluating factor analysis models.</p>
 </blockquote>
 </section>
-<section id="testing-a-model-model-with-reduced-number-of-factors" class="slide level2 smaller scrollable">
-<h2>Testing a model model with reduced number of factors</h2>
+<section id="step-6-refining-the-number-of-factors" class="slide level2 scrollable">
+<h2>Step 6: Refining the number of factors</h2>
+<ul>
+<li>In the 6-factor model (<code>paf</code>), factors <code>PA5</code> and <code>PA6</code> explain very little variance (<code>Proportion Var</code> = 2% each) and lack multiple strong primary loadings.</li>
+<li>Let’s test a more parsimonious <strong>4-factor</strong> model (<code>nfactors = 4</code>):</li>
+</ul>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="" aria-label="1"></a>paf1 <span class="ot">&lt;-</span> <span class="fu">fa</span>(raq,</span>
-<span id="cb19-2"><a href="" aria-label="2"></a><span class="at">nfactors =</span> <span class="dv">4</span>,</span>
-<span id="cb19-3"><a href="" aria-label="3"></a><span class="at">fm=</span><span class="st">"pa"</span>,</span>
-<span id="cb19-4"><a href="" aria-label="4"></a><span class="at">max.iter =</span> <span class="dv">100</span>,</span>
-<span id="cb19-5"><a href="" aria-label="5"></a><span class="at">rotate =</span> <span class="st">"none"</span>)</span>
-<span id="cb19-6"><a href="" aria-label="6"></a></span>
-<span id="cb19-7"><a href="" aria-label="7"></a>paf1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="" aria-label="1"></a>paf1 <span class="ot">&lt;-</span> <span class="fu">fa</span>(</span>
+<span id="cb17-2"><a href="" aria-label="2"></a>  raq,</span>
+<span id="cb17-3"><a href="" aria-label="3"></a>  <span class="at">nfactors =</span> <span class="dv">4</span>,    <span class="co"># Reduce to 4 factors after dropping the weak 5th and 6th factors</span></span>
+<span id="cb17-4"><a href="" aria-label="4"></a>  <span class="at">fm =</span> <span class="st">"pa"</span>,</span>
+<span id="cb17-5"><a href="" aria-label="5"></a>  <span class="at">max.iter =</span> <span class="dv">100</span>,</span>
+<span id="cb17-6"><a href="" aria-label="6"></a>  <span class="at">rotate =</span> <span class="st">"none"</span>  <span class="co"># Keep unrotated to compare fit indices directly with the 6-factor model</span></span>
+<span id="cb17-7"><a href="" aria-label="7"></a>)</span>
+<span id="cb17-8"><a href="" aria-label="8"></a></span>
+<span id="cb17-9"><a href="" aria-label="9"></a>paf1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Factor Analysis using method =  pa
@@ -1131,17 +994,18 @@ Minimum correlation of possible factor scores     0.85 0.35 0.26 0.05</code></pr
 </div>
 </div>
 </section>
-<section id="section-4" class="slide level2">
-<h2></h2>
-<div class="cell">
+<section id="unrotated-4-factor-diagram" class="slide level2">
+<h2>Unrotated 4-factor diagram</h2>
+<div class="cell" data-layout-align="center">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="" aria-label="1"></a><span class="fu">plot</span>(paf1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="" aria-label="1"></a><span class="co"># Draw path diagram of each item's strongest loading (note how items cluster on PA1 before rotation)</span></span>
+<span id="cb19-2"><a href="" aria-label="2"></a><span class="fu">fa.diagram</span>(paf1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="factorAnalysis_files/figure-revealjs/unnamed-chunk-21-1.png" width="960"></p>
+<p><img data-src="factorAnalysis_files/figure-revealjs/unnamed-chunk-18-1.png" class="quarto-figure quarto-figure-center" width="864"></p>
 </figure>
 </div>
 </div>
@@ -1155,47 +1019,49 @@ Minimum correlation of possible factor scores     0.85 0.35 0.26 0.05</code></pr
 <section id="what-is-rotation" class="slide level2">
 <h2>What is rotation?</h2>
 <ul>
-<li>It is possible that variables load “highly” onto one factor and “medium” onto another</li>
-<li>By rotating the factor axes, the variables are aligned with the factors that they load onto most</li>
-<li>This helps us discriminate between factors</li>
+<li>In an unrotated solution, variables often load “highly” onto the first general factor and “moderately” onto others, making interpretation difficult.</li>
+<li>By rotating the factor axes, we achieve <strong>simple structure</strong>: variables align clearly with the primary factor they load onto most.</li>
+<li>Rotation does <strong>not</strong> change model fit or communalities (<code>h2</code>); it redistributes variance across factors to aid interpretation.</li>
 </ul>
 </section>
-<section id="there-are-different-methods-of-rotation" class="slide level2">
-<h2>There are different methods of rotation</h2>
+<section id="methods-of-rotation" class="slide level2">
+<h2>Methods of rotation</h2>
 <ul>
-<li><strong>Orthogonal rotation:</strong> Assumes that factors are unrelated and keeps them that way</li>
-<li><strong>Oblique rotation:</strong> Assumes that factors might be related and allows them to be correlated after rotation</li>
+<li><strong>Orthogonal rotation (e.g., <code>varimax</code>):</strong> Forces factors to remain uncorrelated (<span class="math inline">\(r = 0\)</span>).</li>
+<li><strong>Oblique rotation (e.g., <code>oblimin</code>, <code>promax</code>):</strong> Allows factors to correlate with one another after rotation.</li>
 </ul>
 <blockquote>
-<h3 id="are-factors-related">Are factors related?</h3>
-<p>-Theoretical: Do we have logical reason for thinking they could be connected?</p>
-</blockquote>
-<blockquote>
-<p>-Based on data: Does the factor plot suggest independence or relatedness?</p>
+<h3 id="which-rotation-should-we-use">Which rotation should we use?</h3>
+<ul>
+<li><strong>Theoretical:</strong> In psychology, sub-dimensions of a construct (like dimensions of anxiety) are almost always correlated.</li>
+<li><strong>Empirical:</strong> Run an <strong>oblique rotation first</strong> and check the factor correlation matrix (<code>Phi</code>). If factor correlations exceed <span class="math inline">\(\approx .32\)</span> (&gt;10% shared variance), retain the oblique solution.</li>
+</ul>
 </blockquote>
 </section>
 <section id="step-7-rotation" class="slide level2 smaller scrollable">
 <h2>Step 7: Rotation</h2>
 <ul>
-<li>Perform factor analysis (with rotation)</li>
+<li>Perform 4-factor Principal Axis Factoring with <strong>oblique rotation</strong> (<code>rotate = "oblimin"</code>):</li>
 </ul>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="" aria-label="1"></a>paf2 <span class="ot">&lt;-</span> <span class="fu">fa</span>(raq,</span>
-<span id="cb22-2"><a href="" aria-label="2"></a><span class="at">nfactors =</span> <span class="dv">4</span>,</span>
-<span id="cb22-3"><a href="" aria-label="3"></a><span class="at">fm=</span><span class="st">"pa"</span>,</span>
-<span id="cb22-4"><a href="" aria-label="4"></a><span class="at">max.iter =</span> <span class="dv">100</span>,</span>
-<span id="cb22-5"><a href="" aria-label="5"></a><span class="at">rotate =</span> <span class="st">"oblimin"</span>) <span class="do">## oblimin is oblique rotation</span></span>
-<span id="cb22-6"><a href="" aria-label="6"></a></span>
-<span id="cb22-7"><a href="" aria-label="7"></a>paf2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="" aria-label="1"></a>paf2 <span class="ot">&lt;-</span> <span class="fu">fa</span>(</span>
+<span id="cb20-2"><a href="" aria-label="2"></a>  raq,</span>
+<span id="cb20-3"><a href="" aria-label="3"></a>  <span class="at">nfactors =</span> <span class="dv">4</span>,</span>
+<span id="cb20-4"><a href="" aria-label="4"></a>  <span class="at">fm =</span> <span class="st">"pa"</span>,</span>
+<span id="cb20-5"><a href="" aria-label="5"></a>  <span class="at">max.iter =</span> <span class="dv">100</span>,</span>
+<span id="cb20-6"><a href="" aria-label="6"></a>  <span class="at">rotate =</span> <span class="st">"oblimin"</span> <span class="co"># Direct oblimin oblique rotation: allows factors to correlate (outputs Phi matrix)</span></span>
+<span id="cb20-7"><a href="" aria-label="7"></a>)</span>
+<span id="cb20-8"><a href="" aria-label="8"></a></span>
+<span id="cb20-9"><a href="" aria-label="9"></a>paf2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Factor Analysis using method =  pa
 Call: fa(r = raq, nfactors = 4, rotate = "oblimin", max.iter = 100, 
     fm = "pa")
 Standardized loadings (pattern matrix) based upon correlation matrix
-      PA4   PA1   PA2   PA3   h2   u2 com
+      PA1   PA3   PA4   PA2   h2   u2 com
 Q01  0.51  0.02  0.19  0.08 0.37 0.63 1.3
 Q02 -0.11  0.06  0.03  0.48 0.26 0.74 1.2
 Q03 -0.42  0.03 -0.09  0.36 0.47 0.53 2.1
@@ -1220,7 +1086,7 @@ Q21  0.61  0.05  0.03 -0.07 0.47 0.53 1.0
 Q22  0.15 -0.12 -0.08  0.48 0.25 0.75 1.4
 Q23  0.17 -0.02 -0.11  0.35 0.12 0.88 1.7
 
-                       PA4  PA1  PA2  PA3
+                       PA1  PA3  PA4  PA2
 SS loadings           3.14 2.39 2.29 1.49
 Proportion Var        0.14 0.10 0.10 0.06
 Cumulative Var        0.14 0.24 0.34 0.40
@@ -1228,11 +1094,11 @@ Proportion Explained  0.34 0.26 0.25 0.16
 Cumulative Proportion 0.34 0.59 0.84 1.00
 
  With factor correlations of 
-      PA4   PA1   PA2   PA3
-PA4  1.00  0.51  0.54 -0.39
-PA1  0.51  1.00  0.46 -0.30
-PA2  0.54  0.46  1.00 -0.20
-PA3 -0.39 -0.30 -0.20  1.00
+      PA1   PA3   PA4   PA2
+PA1  1.00  0.51  0.54 -0.39
+PA3  0.51  1.00  0.46 -0.30
+PA4  0.54  0.46  1.00 -0.20
+PA2 -0.39 -0.30 -0.20  1.00
 
 Mean item complexity =  1.4
 Test of the hypothesis that 4 factors are sufficient.
@@ -1251,44 +1117,89 @@ RMSEA index =  0.048  and the 90 % confidence intervals are  0.046 0.051
 BIC =  -144.8
 Fit based upon off diagonal values = 0.99
 Measures of factor score adequacy             
-                                                   PA4  PA1  PA2  PA3
+                                                   PA1  PA3  PA4  PA2
 Correlation of (regression) scores with factors   0.73 0.78 0.82 0.76
 Multiple R square of scores with factors          0.53 0.61 0.67 0.57
 Minimum correlation of possible factor scores     0.06 0.22 0.34 0.14</code></pre>
 </div>
 </div>
 </section>
-<section id="step-7-rotation-1" class="slide level2">
-<h2>Step 7: Rotation</h2>
+<section id="step-7-inspecting-rotated-loadings" class="slide level2 smaller scrollable">
+<h2>Step 7: Inspecting rotated loadings</h2>
+<ul>
+<li>Suppressing small loadings (<code>cut = 0.30</code>) makes the underlying dimensions much clearer:</li>
+</ul>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="" aria-label="1"></a><span class="fu">plot</span>(paf1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="" aria-label="1"></a><span class="fu">print</span>(</span>
+<span id="cb22-2"><a href="" aria-label="2"></a>  paf2<span class="sc">$</span>loadings, <span class="co"># Extract just the pattern loading matrix from the rotated fa object</span></span>
+<span id="cb22-3"><a href="" aria-label="3"></a>  <span class="at">cut =</span> <span class="fl">0.30</span>,    <span class="co"># Suppress loadings below 0.30 so primary clusters and cross-loadings stand out</span></span>
+<span id="cb22-4"><a href="" aria-label="4"></a>  <span class="at">sort =</span> <span class="cn">TRUE</span>    <span class="co"># Sort items by primary factor and loading size rather than questionnaire order</span></span>
+<span id="cb22-5"><a href="" aria-label="5"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Loadings:
+    PA1    PA3    PA4    PA2   
+Q01  0.506                     
+Q04  0.526                     
+Q16  0.506                     
+Q21  0.606                     
+Q06         0.809              
+Q18         0.534              
+Q08                0.844       
+Q11                0.747       
+Q17                0.671       
+Q09                       0.587
+Q02                       0.482
+Q03 -0.424                0.360
+Q05  0.429                     
+Q07         0.469              
+Q10         0.347              
+Q12  0.499                     
+Q13         0.486              
+Q14  0.330  0.379              
+Q15                            
+Q19                       0.362
+Q20  0.479                     
+Q22                       0.479
+Q23                       0.352
+
+                 PA1   PA3   PA4   PA2
+SS loadings    2.450 1.878 1.913 1.292
+Proportion Var 0.107 0.082 0.083 0.056
+Cumulative Var 0.107 0.188 0.271 0.328</code></pre>
+</div>
+</div>
+</section>
+<section id="step-7-visualising-the-rotated-model" class="slide level2">
+<h2>Step 7: Visualising the rotated model</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="" aria-label="1"></a><span class="co"># Plot rotated solution: items separate across PA1-PA4 and curved arrows show factor correlations</span></span>
+<span id="cb24-2"><a href="" aria-label="2"></a><span class="fu">fa.diagram</span>(paf2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="factorAnalysis_files/figure-revealjs/unnamed-chunk-23-1.png" width="960"></p>
+<p><img data-src="factorAnalysis_files/figure-revealjs/unnamed-chunk-21-1.png" class="quarto-figure quarto-figure-center" width="864"></p>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="step-7-rotation-2" class="slide level2">
-<h2>Step 7: Rotation</h2>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="" aria-label="1"></a><span class="fu">plot</span>(paf2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output-display">
-<div>
-<figure>
-<p><img data-src="factorAnalysis_files/figure-revealjs/unnamed-chunk-24-1.png" width="960"></p>
-</figure>
-</div>
-</div>
-</div>
+<section id="translation-interpreting-the-4-raq-factors" class="slide level2">
+<h2>Translation: Interpreting the 4 RAQ factors</h2>
+<p>Inspecting the items clustering onto each rotated factor reveals four correlated dimensions of statistics anxiety:</p>
+<ul>
+<li><strong>PA1 – Fear of Computers:</strong> Items about computers crashing, software errors, and technical failure (e.g., Q5, Q6, Q7, Q10, Q13, Q18).</li>
+<li><strong>PA2 – Fear of Peer/Social Evaluation:</strong> Items about looking foolish in front of peers or struggling compared to classmates (e.g., Q2, Q9, Q19, Q22, Q23).</li>
+<li><strong>PA3 – Fear of Statistics:</strong> Items about statistical terminology, concepts, and lectures (e.g., Q1, Q3, Q4, Q12, Q16, Q20, Q21).</li>
+<li><strong>PA4 – Fear of Mathematics:</strong> Items specifically referencing mathematical equations and calculations (e.g., Q8, Q11, Q17).</li>
+<li><strong>Factor correlations:</strong> Substantial positive correlations among factors (<span class="math inline">\(r = .31\)</span> to <span class="math inline">\(.53\)</span>) confirm that <strong>oblique rotation</strong> was appropriate.</li>
+</ul>
 </section></section>
 <section>
 <section id="reporting-factor-analysis" class="title-slide slide level1 center">
@@ -1297,11 +1208,12 @@ Minimum correlation of possible factor scores     0.06 0.22 0.34 0.14</code></pr
 </section>
 <section id="reporting-factor-analysis-1" class="slide level2">
 <h2>Reporting factor analysis</h2>
-<p>The researcher should report:</p>
+<p>In an APA-style results section, the researcher should report:</p>
 <ul>
-<li><p>the number of factors that were extracted</p></li>
-<li><p>the method of extraction and rotation</p></li>
-<li><p>A table of factor loadings</p></li>
+<li><strong>Suitability checks:</strong> Sample size, KMO statistic, and Bartlett’s test of sphericity.</li>
+<li><strong>Extraction &amp; rotation methods:</strong> e.g., Principal Axis Factoring with direct oblimin rotation, plus criteria used to determine the number of factors (scree plot, parallel analysis).</li>
+<li><strong>Model summary:</strong> Number of factors extracted, eigenvalues, percentage of variance explained, model fit indices (RMSEA, TLI), and factor inter-correlations.</li>
+<li><strong>Factor loadings table:</strong> All item loadings (noting any suppression threshold, e.g., <span class="math inline">\(&lt; .30\)</span>) alongside communalities (<span class="math inline">\(h^2\)</span>) and subscale internal consistency (Cronbach’s <span class="math inline">\(\alpha\)</span> or McDonald’s <span class="math inline">\(\omega\)</span>).</li>
 </ul>
 <p><a href="https://apastyle.apa.org/style-grammar-guidelines/tables-figures/sample-tables#factor">APA factor analysis table example</a></p>
 </section>
@@ -1315,6 +1227,14 @@ Minimum correlation of possible factor scores     0.06 0.22 0.34 0.14</code></pr
 <li><p>How do we interpret factor analysis?</p></li>
 <li><p>How do we report factor analysis?</p></li>
 </ul>
+</section>
+<section id="references" class="slide level2">
+<h2>References</h2>
+<p>Cattell, R. B. (1966). The scree test for the number of factors. <em>Multivariate Behavioral Research</em>, <em>1</em>(2), 245–276.</p>
+<p>Field, A. (2018). <em>Discovering statistics using IBM SPSS statistics</em> (5th ed.). Sage.</p>
+<p>Jolliffe, I. T. (1972). Discarding variables in a principal component analysis. I: Artificial data. <em>Journal of the Royal Statistical Society: Series C (Applied Statistics)</em>, <em>21</em>(2), 160–173.</p>
+<p>Kaiser, H. F. (1960). The application of electronic computers to factor analysis. <em>Educational and Psychological Measurement</em>, <em>20</em>(1), 141–151.</p>
+<p>Schmitt, T. A., Sass, D. A., Chappelle, W., &amp; Thompson, W. (2018). Selecting the “best” factor structure and moving measurement validation forward: An illustration. <em>Journal of Personality Assessment</em>, <em>100</em>(4), 345–362.</p>
 
 </section></section>
     </div>
@@ -1358,7 +1278,7 @@ Minimum correlation of possible factor scores     0.06 0.22 0.34 0.14</code></pr
 'jumpToSlide': true,
 'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\">\u003ckbd>b\u003c/kbd> Toggle Chalkboard\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"6\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\">\u003ckbd>c\u003c/kbd> Toggle Notes Canvas\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"7\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\">\u003ckbd>d\u003c/kbd> Download Drawings\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"8\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
 'chalkboard': {"buttons":true},
-'multiplex': {"secret":null,"id":"63de99958382b80f3533941a59881c5c60fa62223c1f9657afcaa12ce3304313","url":"https://multiplex.up.railway.app/"},
+'multiplex': {"secret":null,"id":"2c4c87046cc50c3379321888cee27a0c00147bb612fe12ee898277259da63c8b","url":"https://multiplex.up.railway.app/"},
 'smaller': false,
  
         // Display controls in the bottom right corner
@@ -1504,9 +1424,9 @@ Minimum correlation of possible factor scores     0.06 0.22 0.34 0.14</code></pr
         // The "normal" size of the presentation, aspect ratio will be preserved
         // when the presentation is scaled to fit different resolutions. Can be
         // specified using percentage units.
-        width: '100%',
+        width: 1920,
 
-        height: 700,
+        height: 1080,
 
         // Factor of the display size that should remain empty around the content
         margin: 0.1,
