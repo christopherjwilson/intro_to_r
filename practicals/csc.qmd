@@ -1,0 +1,244 @@
+---
+title: "Practical: Clinically Significant and Reliable Change"
+author: "Dr. Christopher Wilson"
+subtitle: "PSY4179 Research Methods 1"
+institution: "Teesside University"
+format:
+  html:
+    css: ["../include/style.css","../include/glossary.css","../include/booktem.css", "../include/webex.css"]
+    include-in-header: ["../include/webex.js"]
+---
+
+```{r setup, include=FALSE}
+library(webexercises)
+```
+
+::: {.callout-tip collapse="true"}
+# How to approach this practical session
+
+1.  Have RStudio open and ready to use.
+2.  Be sure to read the contextual information and instructions carefully. This information is necessary to complete the tasks.
+3.  Complete the tasks as you go along - they are labelled "Task".
+4.  Some of the code you need will be completed, some will be partially completed, some you will need to do yourself. You can copy code examples from this page by clicking on the clipboard icon {{< fa clipboard >}} which appears when you hover over the code examples.
+5.  Buttons to press in your keyboard are shown like this: <pc>Ctrl + S</pc> or <mac>Cmd + S</mac>.
+6.  Menu items to click in R Studio are shown like this: <if>File -\> Save</if>. Panes or Tabs in R Studio are also shown like this: <if>Environment</if>.
+7.  On this page, boxes with a drop down arrow {{< fa square-caret-down >}} can be collapsed to hide the information inside them. You can also click on the {{< fa square-caret-right >}} arrow to expand the section.
+:::
+
+::: {.callout-important collapse="false"}
+# Install packages and download the data
+
+For this session, ensure you have the modern clinical significance packages installed. Run this once in your R Console if they are not yet installed:
+
+```{r eval=FALSE}
+install.packages(c("tidyverse", "readxl", "clinicalsignificance", "rciplot"))
+```
+
+Download the datasets for this practical and save them in your project folder:
+
+-   [GAD.xlsx](GAD.xlsx) (Pre/post anxiety scores)
+-   [SFSCS.xlsx](SFSCS.xlsx) (Social functioning scale scores)
+-   [pmp_data.csv](pmp_data.csv) (Pain Management Programme WEMWBS wellbeing scores)
+
+Right click each link and select <if>Save link as...</if> to download the files into the same folder as your script.
+:::
+
+# Part 1: Introductory Concepts
+
+## Task 1: Import and reshape the GAD-7 dataset
+
+Unlike older packages (such as `clinsig`), the <pkg>clinicalsignificance</pkg> package expects data in **long (tidy) format**, where each row represents a single measurement occasion (`pre` or `post`) for a participant.
+
+::: callout-note
+# Task
+
+1.  Load the `tidyverse`, `readxl`, `clinicalsignificance`, and `rciplot` packages.
+2.  Import `GAD.xlsx` into an object called `gad_wide`.
+3.  Check the structure of `gad_wide` and add an `id` column if one is not already present.
+4.  Use `pivot_longer()` to reshape `gad_wide` into a long data frame called `gad_long`.
+:::
+
+```{r eval=FALSE}
+library(tidyverse)
+library(readxl)
+library(clinicalsignificance)
+library(rciplot)
+
+gad_wide <- read_excel("GAD.xlsx") |>
+  mutate(id = row_number())
+
+gad_long <- gad_wide |>
+  pivot_longer(
+    cols      = c(pre, post), # Adjust column names if your file uses Pre/Post
+    names_to  = "time",
+    values_to = "gad7"
+  )
+```
+
+## Task 2: Run the combined CSC and RCI analysis
+
+For the GAD-7, **lower scores indicate lower anxiety** (`better_is = "lower"`). Suppose published normative data indicate a non-clinical mean of $4.8$, standard deviation of $3.2$, and scale reliability of $0.85$.
+
+::: callout-note
+# Task
+
+1.  Use `cs_combined()` to compute both the Reliable Change Index (RCI) and Clinically Significant Change (CSC) using **Criterion C** (`cutoff_type = "c"`).
+2.  Inspect the summary table using `summary()` and generate a Jacobson–Truax plot using `plot()`.
+3.  Compare this plot with `rciplot()` using your original wide dataset (`gad_wide`).
+:::
+
+```{r eval=FALSE}
+gad_cs <- cs_combined(
+  data          = gad_long,
+  id            = id,
+  time          = time,
+  outcome       = gad7,
+  pre           = "pre",
+  post          = "post",
+  reliability   = 0.85,
+  m_functional  = 4.8,
+  sd_functional = 3.2,
+  cutoff_type   = "c",
+  better_is     = "lower"
+)
+
+summary(gad_cs)
+plot(gad_cs)
+
+# Alternative rapid plot directly from wide data using rciplot:
+rciplot(
+  data        = gad_wide,
+  pre         = "pre",
+  post        = "post",
+  reliability = 0.85
+)
+```
+
+## Task 3: Independent practice with `SFSCS.xlsx`
+
+Now apply the same workflow independently to the `SFSCS.xlsx` dataset using the following published parameters:
+
+-   Non-clinical mean = $2.79$
+-   Non-clinical SD = $0.68$
+-   Reliability coefficient ($r_{xx}$) = $0.83$
+
+::: callout-note
+# Task
+
+1.  Import `SFSCS.xlsx`, check the direction of scoring (check whether pre-treatment scores are higher or lower than the non-clinical mean of $2.79$!), and reshape to long format.
+2.  Run `cs_combined()` using Criterion C (setting `better_is = "higher"` if higher scores reflect better social functioning) and inspect `summary()` and `plot()`.
+3.  What proportion of clients fall into the **Recovered** vs. **Improved** categories?
+:::
+
+---
+
+# Part 2: Advanced Concepts
+
+## Task 4: Comparing Criteria A, B, and C
+
+Different clinical and research contexts call for different cutoff standards:
+
+-   **Criterion A (`"a"`):** $> 2\text{ SD}$ from the clinical mean (no non-clinical norms needed).
+-   **Criterion B (`"b"`):** Within $2\text{ SD}$ of the non-clinical mean (strictest).
+-   **Criterion C (`"c"`):** Weighted midpoint between clinical and non-clinical distributions.
+
+::: callout-note
+# Task
+
+1.  Re-run your `gad_long` analysis using `cutoff_type = "a"` and `cutoff_type = "b"`.
+2.  Compare the calculated cutoff scores and the number of clients classified as **Recovered** under each criterion.
+3.  Why does Criterion B classify fewer clients as recovered than Criterion A?
+:::
+
+## Task 5: Evaluating single cases ($N = 1$)
+
+When evaluating individual cases in clinical practice, `cs_combined()` cannot estimate a clinical distribution ($M_{\text{clin}}, SD_{\text{clin}}$) from a single client. Instead, we supply published reference norms from a comparable clinical population and compute RCI and Criterion C directly.
+
+Consider three hypothetical depression (PHQ-9) clients (reference clinical norms: $M_{\text{clin}} = 19.2, SD_{\text{clin}} = 4.5$; non-clinical norms: $M_{\text{func}} = 5.5, SD_{\text{func}} = 3.8$; $r_{xx} = 0.89$):
+
+-   **Patient 1:** Pre = $23$, Post = $13$
+-   **Patient 2:** Pre = $12$, Post = $3$
+-   **Patient 3:** Pre = $15$, Post = $13$
+
+::: callout-note
+# Task
+
+1.  Run the single-case calculation below in R to evaluate each patient's RCI and Criterion C cutoff status.
+2.  Look closely at **Patient 2**—why must we be cautious about labelling Patient 2 as "Recovered"?
+:::
+
+```{r eval=FALSE}
+# Reference parameters
+m_clin  <- 19.2; sd_clin <- 4.5
+m_func  <- 5.5;  sd_func <- 3.8
+r_xx    <- 0.89
+
+# Standard error of difference and Criterion C cutoff
+se_diff  <- sqrt(2 * (sd_clin * sqrt(1 - r_xx))^2)
+cutoff_c <- (sd_clin * m_func + sd_func * m_clin) / (sd_clin + sd_func)
+
+single_cases <- tibble(
+  id   = c("Patient 1", "Patient 2", "Patient 3"),
+  pre  = c(23, 12, 15),
+  post = c(13, 3, 13)
+) |>
+  mutate(
+    rci      = (post - pre) / se_diff,
+    reliable = abs(rci) > 1.96,
+    clinical = post < cutoff_c,
+    status   = case_when(
+      reliable & clinical  ~ "Recovered",
+      reliable & !clinical ~ "Improved",
+      TRUE                 ~ "Unchanged"
+    )
+  )
+
+single_cases
+```
+
+::: {.callout-tip collapse="true"}
+# Quick self-check
+
+-   Which patient started therapy **already inside the non-clinical distribution** (below the Criterion C cutoff of `r round((4.5*5.5 + 3.8*19.2)/(4.5+3.8), 2)`)? `r mcq(c("Patient 1", answer = "Patient 2", "Patient 3"))`
+-   Which patient showed neither reliable nor clinically significant change? `r mcq(c("Patient 1", "Patient 2", answer = "Patient 3"))`
+:::
+
+## Task 6: Long-term conditions & benchmarking a "new normal"
+
+In chronic pain management, complete symptom elimination is rarely realistic. Instead, we can benchmark patient wellbeing scores (WEMWBS, $N = 77$ from a Pain Management Programme) against post-intervention outcomes from a high-quality published PMP trial:
+
+-   Benchmark post-trial Mean = $51.70$
+-   Benchmark post-trial SD = $8.71$
+-   WEMWBS Reliability ($r_{xx}$) = $0.91$
+
+::: {.callout-important collapse="false"}
+# Watch the scoring direction!
+
+Unlike the GAD-7 or PHQ-9, **higher scores on the WEMWBS represent better mental wellbeing**. Be sure to set `better_is = "higher"` in your function call!
+:::
+
+::: callout-note
+# Task
+
+1.  Import `pmp_data.csv` (or `pmp.r.data`) and reshape it to long format.
+2.  Run `cs_combined()` using the trial benchmark values (`m_functional = 51.70`, `sd_functional = 8.71`, `reliability = 0.91`) and `better_is = "higher"`.
+3.  Generate the plot and examine where the "Recovered" quadrant is located compared to your earlier GAD-7 plot.
+4.  **Reflection:** What assumptions are we making when we use a published trial's post-treatment scores as our "functional" benchmark?
+:::
+
+::: callout-note
+# Task
+
+Save your script (<pc>Ctrl + S</pc> or <mac>Cmd + S</mac>).
+:::
+
+# You are done for today {{< fa hands-clapping >}}
+
+::: {.callout-tip collapse="true"}
+# Further resources for clinical significance in R
+
+-   [Claus, B. B., Wager, J., & Bonnet, U. (2024). *clinicalsignificance*: Clinical Significance Analyses of Intervention Studies in R. *Journal of Statistical Software*, 111(1), 1–39.](https://doi.org/10.18637/jss.v111.i01)
+-   [clinicalsignificance Package Vignettes (CRAN)](https://cran.r-project.org/package=clinicalsignificance)
+-   [rciplot Package Documentation (CRAN)](https://cran.r-project.org/package=rciplot)
+-   Morley, S. (2018). *Single-Case Methods in Clinical Psychology: A Practical Guide* (pp. 34–38). Routledge.
+:::

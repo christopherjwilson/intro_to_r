@@ -1,0 +1,349 @@
+---
+format:
+  revealjs:
+    view-distance: 20
+    width: 1920
+    height: 1080
+    css: "include/style.css"
+    chalkboard: true
+    multiplex: true
+    slide-number: c/t
+    gfm:
+      mermaid-format: pdf
+    drop:
+      shortcut: "]"
+      engine: webr
+      webr:
+        packages:
+          - tidyverse
+    mermaid:
+      theme: neutral
+revealjs-plugins:
+  - drop
+title: "Clinically significant and reliable change"
+subtitle: DClin Research Methods 1
+author: Dr Christopher Wilson (based on materials by Dr Alan Bowman)
+institute: Teesside University
+logo: "logo.jpg"
+csl: apa.csl
+---
+
+## Overview
+
+::: {.fragment .fade-in-then-semi-out}
+-   **Part 1 (Pre-break): Introductory concepts**
+    -   Why move beyond *p*-values and group means?
+    -   Reliable Change Index (RCI) vs. Clinically Significant Change (CSC)
+    -   Running CSC/RCI in R with <pkg>clinicalsignificance</pkg> and <pkg>rciplot</pkg>
+:::
+
+::: {.fragment .fade-in-then-semi-out}
+-   **Part 2 (Post-break): Advanced concepts**
+    -   Selecting Criteria A, B, or C
+    -   Choosing and synthesising population norms
+    -   Single-case ($N = 1$) and long-term conditions
+:::
+
+# Part 1: Introductory concepts
+
+## Measuring therapeutic progress 
+
+-   How do we know if an intervention works?
+    -   Qualitative self-report?
+    -   Comparison of group means ($t$-tests, ANOVA, regression)?
+    -   Standardised effect sizes (Cohen's $d$)?
+
+::: {.callout-note icon="false"}
+-   **The limitation:** Group averages can be statistically significant ($p < .05$) while hiding individual variation—some clients recover, some stay unchanged, and some deteriorate.
+-   **The clinical question:** Did *this specific person* experience a change that is both **real** and **meaningful**?
+:::
+
+
+## Two flavours of individual change
+
+::: {.fragment .fade-in-then-semi-out}
+1.  **Reliable Change (RCI)** *(Payne & Jones, 1957; Jacobson & Truax, 1991)*
+    -   Is the observed change in outcome scores **real**, or could it just be **measurement error**?
+:::
+
+::: {.fragment .fade-in-then-semi-out}
+2.  **Clinically Significant Change (CSC)** *(Jacobson & Truax, 1991)*
+    -   Has the person's score moved from a **clinical distribution** into a **non-clinical (functional) distribution**?
+:::
+
+## Reliable change: outside the range of measurement error 
+
+-   Every psychometric measure contains some degree of measurement error (captured by its reliability, $r_{xx}$).
+-   Imagine using a measurement device twice in one minute and seeing a big difference in the readings: that is measurement noise, not a real change.
+
+$$RCI = \frac{x_{\text{post}} - x_{\text{pre}}}{SE_{\text{diff}}}, \quad \text{where } SE_{\text{diff}} = \sqrt{2 \cdot (SD_{\text{pre}}\sqrt{1 - r_{xx}})^2}$$
+
+-   If $\lvert RCI \rvert > 1.96$ ($p < .05$), the change is unlikely to be an artefact of measurement error.
+
+## Clinically significant change: Conceptual assumptions
+
+::: {.fragment .fade-in-then-semi-out}
+1.  Therapy outcomes can be quantified on a continuous psychometric scale.
+:::
+
+::: {.fragment .fade-in-then-semi-out}
+2.  Pre-therapy, clients belong statistically to a **clinical population** distribution.
+:::
+
+::: {.fragment .fade-in-then-semi-out}
+3.  Post-therapy, successful treatment shifts the client into a **non-clinical ("functional") population** distribution.
+:::
+
+## Visualising clinical vs. non-clinical distributions
+
+```{r}
+#| echo: false
+#| fig-align: center
+#| fig-width: 9
+#| fig-height: 4.5
+
+library(ggplot2)
+
+x <- seq(-2, 28, length.out = 500)
+df_dist <- rbind(
+  data.frame(x = x, density = dnorm(x, mean = 5.5, sd = 2.8), group = "Non-clinical population"),
+  data.frame(x = x, density = dnorm(x, mean = 19.5, sd = 2.8), group = "Clinical population")
+)
+
+ggplot(df_dist, aes(x = x, y = density, linetype = group)) +
+  geom_line(linewidth = 1) +
+  geom_vline(xintercept = 12.5, colour = "#2b5c8f", linetype = "dashed", linewidth = 0.9) +
+  annotate("text", x = 5.5, y = 0.152, label = "Non-clinical\n(Mean = 5.5)", fontface = "bold") +
+  annotate("text", x = 19.5, y = 0.152, label = "Clinical\n(Mean = 19.5)", fontface = "bold") +
+  annotate("text", x = 12.5, y = 0.12, label = "Cutoff (C = 12.5)", hjust = -0.1, colour = "#2b5c8f", fontface = "bold") +
+  labs(x = "PHQ-9 Score (Lower = Better)", y = "Density", linetype = NULL) +
+  theme_minimal(base_size = 14) +
+  theme(legend.position = "none")
+```
+
+## Caveats and cautions
+
+-   **"Normal" is statistical, not moral:** Defining recovery as a return to a "non-clinical" distribution can be reductionist and value-laden.
+-   **Norms are culturally loaded:** Many psychometric norms were established on Western, educated, predominantly white samples—applying them uncritically risks universalism.
+-   **Chronic / long-term conditions:** In conditions like chronic pain, psychosis, or brain injury, complete symptom elimination may not be the clinical goal.
+
+## Combining RCI and CSC: Four outcomes 
+
+| | **Clinically Significant** *(Crossed cutoff)* | **Not Clinically Significant** *(Remained in clinical range)* |
+| :--- | :--- | :--- |
+| **Reliable Change** ($\lvert RCI \rvert > 1.96$) | **Recovered** *(Robust & meaningful change)* | **Improved** *(Real change, but still in clinical range)* |
+| **No Reliable Change** ($\lvert RCI \rvert \le 1.96$) | **Unchanged** *(Crossed cutoff, but within measurement error)* | **Unchanged** *(No reliable or meaningful change)* |
+
+-   Reliable change in the worsening direction is classified as **Deteriorated**.
+
+## Modern R packages for CSC & RCI
+
+-   Historically, R users relied on the <pkg>clinsig</pkg> package, which required extracting separate vectors and lacked modern plotting/reporting features.
+-   Two modern CRAN packages streamline this workflow:
+    1.  <pkg>clinicalsignificance</pkg> *(Claus et al., 2024)*: Tidyverse workflow supporting combined, distribution, statistical, percentage, and anchor-based methods.
+    2.  <pkg>rciplot</pkg> *(Hagspiel, 2023)*: Rapid, publication-ready <pkg>ggplot2</pkg> Jacobson–Truax scatterplots directly from wide pre/post data.
+
+## Worked example: GAD-7 anxiety scores 
+
+-   Suppose we have pre- and post-therapy GAD-7 scores ($N = 30$), where **lower scores indicate better outcomes** (`better_is = "lower"`).
+-   Published non-clinical norms: $\text{Mean} = 4.8$, $\text{SD} = 3.2$, reliability $r_{xx} = 0.85$.
+
+```{r}
+#| echo: true
+#| message: false
+#| warning: false
+
+library(tidyverse)
+library(clinicalsignificance)
+
+# Simulate example pre/post GAD-7 data
+set.seed(42)
+gad_wide <- tibble(
+  id   = 1:30,
+  pre  = round(pmin(21, pmax(10, rnorm(30, mean = 16.5, sd = 2.8)))),
+  post = round(pmin(21, pmax(0,  rnorm(30, mean = 9.5,  sd = 4.2))))
+)
+
+# Reshape from wide to long format for clinicalsignificance
+gad_long <- gad_wide |>
+  pivot_longer(cols = c(pre, post), names_to = "time", values_to = "gad7")
+```
+
+## Running `cs_combined()` {.scrollable}
+
+```{r}
+#| echo: true
+#| eval: false
+
+gad_results <- cs_combined(
+  data          = gad_long,
+  id            = id,
+  time          = time,
+  outcome       = gad7,
+  pre           = "pre",
+  post          = "post",
+  reliability   = 0.85,    #<1>
+  m_functional  = 4.8,     #<2>
+  sd_functional = 3.2,
+  cutoff_type   = "c",     #<3>
+  better_is     = "lower"  #<4>
+)
+```
+
+1.  Instrument test–retest or internal consistency reliability ($r_{xx}$).
+2.  Non-clinical ("functional") population mean and standard deviation.
+3.  Jacobson–Truax Criterion C (weighted midpoint between distributions).
+4.  `"lower"` indicates lower scores are better (`"higher"` if higher scores are better).
+
+## {.scrollable}
+
+```{r}
+#| echo: true
+#| message: false
+#| warning: false
+
+gad_results <- cs_combined(
+  data          = gad_long,
+  id            = id,
+  time          = time,
+  outcome       = gad7,
+  pre           = "pre",
+  post          = "post",
+  reliability   = 0.85,
+  m_functional  = 4.8,
+  sd_functional = 3.2,
+  cutoff_type   = "c",
+  better_is     = "lower"
+)
+
+summary(gad_results)
+```
+
+## Visualising the Jacobson–Truax plot
+
+```{r}
+#| echo: true
+#| fig-align: center
+#| fig-width: 8
+#| fig-height: 4.5
+
+plot(gad_results)
+```
+
+## Reading the plot & scoring direction  
+
+-   **Diagonal band:** Reliable Change Index boundaries. Points inside the diagonal corridor represent change within measurement error (**Unchanged**).
+-   **Horizontal / vertical dashed lines:** Clinical significance cutoff ($C$).
+-   **Direction matters:**
+    -   When **lower scores are better** (e.g., GAD-7, PHQ-9), improvement is in the **bottom-right** quadrant (`better_is = "lower"`).
+    -   When **higher scores are better** (e.g., WEMWBS wellbeing), improvement is in the **top-left** quadrant (`better_is = "higher"`).
+
+# Break & Part 1 Practice
+
+# Part 2: Advanced concepts
+
+## Three criteria for clinically significant change 
+
+Jacobson & Truax (1991) defined three ways to set the clinical cutoff:
+
+::: {.fragment .fade-in-then-semi-out}
+1.  **Criterion A (`cutoff_type = "a"`):**
+    -   Post-score is $> 2\text{ SD}$ away from the **clinical mean** (in the functional direction).
+    -   *Uses clinical data only—no non-clinical norms required.*
+:::
+
+::: {.fragment .fade-in-then-semi-out}
+2.  **Criterion B (`cutoff_type = "b"`):**
+    -   Post-score falls within $2\text{ SD}$ of the **non-clinical mean**.
+    -   *Uses non-clinical norms only.*
+:::
+
+::: {.fragment .fade-in-then-semi-out}
+3.  **Criterion C (`cutoff_type = "c"`):**
+    -   Post-score is closer to the non-clinical mean than the clinical mean, weighted by both SDs.
+:::
+
+## Comparing Criteria A, B, and C 
+
+| Criterion | Formula | Plain-English Meaning | Best Used When... |
+| :--- | :--- | :--- | :--- |
+| **A** | $M_{\text{clin}} \pm 2SD_{\text{clin}}$ | *"No longer clearly clinical"* | Non-clinical norms are unavailable or inappropriate; improvement is the goal. |
+| **B** | $M_{\text{func}} \pm 2SD_{\text{func}}$ | *"Looks like the general population"* | High-stakes decisions or research where minimising false recovery claims is vital. |
+| **C** | $\frac{SD_{\text{clin}}M_{\text{func}} + SD_{\text{func}}M_{\text{clin}}}{SD_{\text{clin}} + SD_{\text{func}}}$ | *"Closer to non-clinical than clinical"* | **Default choice** when both distributions are well-characterised. |
+
+## Multiple norms: Pool or pick?
+
+-   What if a measure has several conflicting sets of published norms?
+-   **Option 1: Synthesise (meta-analytic pooling)**
+    -   *Pros:* Smooths out single-study sampling quirks; creates a broader "panorama" rather than a single "snapshot".
+    -   *Cons:* Averaging across diverse groups can erase meaningful cultural differences and imply a false universal standard.
+-   **Option 2: Context-matched norms**
+    -   If culturally or clinically specific norms exist for your service population, prefer them over a generic pooled average—and justify your choice explicitly.
+
+## Single cases ($N = 1$) and small samples
+
+-   Standard RCI/CSC in <func>cs_combined()</func> estimates $M_{\text{clin}}$ and $SD_{\text{clin}}$ from your sample's pre-treatment scores.
+-   With $N = 1$ (or very small service audits), you cannot estimate a distribution from the sample itself.
+-   **Workaround:** Supply published pre-treatment baseline $M_{\text{clin}}$ and $SD_{\text{clin}}$ from a comparable trial/service and calculate RCI and Criterion C directly.
+-   **Caveat:** This assumes your client matches the reference sample in severity, demographics, culture, and service setting.
+
+## Long-term conditions: When "normal" isn't the goal
+
+-   In chronic pain, psychosis, or neurodegenerative conditions, symptom elimination is rarely realistic; therapy targets **adaptation, stability, or quality of life**.
+-   Four practical strategies:
+    1.  **Restraint:** Don't force CSC if symptom normalisation misrepresents the clinical aim.
+    2.  **Humility:** Run CSC, but explicitly note that failing to cross a non-clinical cutoff does not equal treatment failure.
+    3.  **Criterion A only:** Measure movement *out* of the clinical baseline without requiring entry into general-population norms.
+    4.  **Benchmark a "new normal" (or use `cs_anchor()`):** Compare outcomes against post-treatment trial benchmarks—or evaluate against a **Minimal Important Difference (MID)**.
+
+## Benchmarking a "new normal" in R 
+
+-   Example: Pain Management Programme (PMP) evaluating wellbeing (WEMWBS, **higher = better**, `better_is = "higher"`).
+-   Instead of general population norms, we benchmark against post-intervention outcomes from a high-quality PMP trial ($M = 51.70, SD = 8.71, r_{xx} = 0.91$).
+
+```{r}
+#| echo: true
+#| eval: false
+
+pmp_cs <- cs_combined(
+  data          = pmp_long,
+  id            = id,
+  time          = time,
+  outcome       = wemwbs,
+  pre           = "pre",
+  post          = "post",
+  reliability   = 0.91,
+  m_functional  = 51.70,
+  sd_functional = 8.71,
+  cutoff_type   = "c",
+  better_is     = "higher"  # Higher scores = improved wellbeing
+)
+```
+
+## Take-home points
+
+::: {.fragment .fade-in-then-semi-out}
+1.  **Start with the clinical question, not the statistic:** Don't let the methodological tail wag the dog.
+:::
+
+::: {.fragment .fade-in-then-semi-out}
+2.  **RCI and CSC answer complementary questions:** *Is it real?* (reliability) vs. *Is it meaningful?* (reference frame).
+:::
+
+::: {.fragment .fade-in-then-semi-out}
+3.  **Norms are assumptions, not neutral facts:** Always state and justify whose "normal" you are using.
+:::
+
+## Further Reading {.smaller}
+
+-   Atkins, D. C., Bedics, J. D., McGlinchey, J. B., & Beauchaine, T. P. (2005). Assessing clinical significance: Does it matter which method we use? *Journal of Consulting and Clinical Psychology*, *73*, 982–989.
+-   Bauer, S., Lambert, M. J., & Nielsen, S. L. (2004). Clinical significance methods: A comparison of statistical techniques. *Journal of Personality Assessment*, *82*, 60–70.
+-   Blampied, N. M. (2022). Reliable change and the reliable change index: Still useful after all these years? *The Cognitive Behaviour Therapist*, *15*, e50.
+-   Claus, B. B., Wager, J., & Bonnet, U. (2024). clinicalsignificance: Clinical significance analyses of intervention studies in R. *Journal of Statistical Software*, *111*(1), 1–39.
+-   Crosby, R. D., Kolotkin, R. L., & Williams, G. R. (2003). Defining clinically meaningful change in health-related quality of life. *Journal of Clinical Epidemiology*, *56*, 395–407.
+-   Hagspiel, M. (2023). *rciplot: Plot Jacobson-Truax Reliable Change Indices*. R package.
+-   Jacobson, N. S., & Truax, P. (1992). Clinical significance: A statistical approach to defining meaningful change in psychotherapy research. In A. E. Kazdin (Ed.), *Methodological issues & strategies in clinical research* (pp. 631–648). American Psychological Association.
+-   Kendall, P. C., Marrs-Garcia, A., Nath, S. R., & Sheldrick, R. C. (1999). Normative comparisons for the evaluation of clinical significance. *Journal of Consulting and Clinical Psychology*, *67*, 285–299.
+-   Morley, S. (2018). *Single-case methods in clinical psychology: A practical guide*. Routledge.
+-   Payne, R. W., & Jones, H. G. (1957). Statistics for the investigation of individual cases. *Journal of Clinical Psychology*, *13*(2), 115–121.
+-   Wise, E. A. (2004). Methods for analyzing psychotherapy outcomes: A review of clinical significance, reliable change, and recommendations for future directions. *Journal of Personality Assessment*, *82*, 50–59.

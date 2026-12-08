@@ -6,6 +6,7 @@ project:
     - "*.csv"
   render:
   - practical1.qmd
+  - csc.qmd
   - practical2.qmd
   - practical3.qmd
   - multiplePredictors.qmd

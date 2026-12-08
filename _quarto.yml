@@ -6,7 +6,9 @@ project:
   render:
     - "!slides/"
     - "!practicals/"
-
+  post-render:
+    - "quarto render slides"
+    - "quarto render practicals"
 
 book:
   title: "Introduction to R for Clinical Psychology"
