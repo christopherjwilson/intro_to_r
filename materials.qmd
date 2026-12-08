@@ -1,0 +1,59 @@
+---
+title: "Slides & Practical Exercises"
+---
+
+```{r}
+#| echo: false
+#| results: asis
+
+build_table <- function(folder, include_pdf = FALSE) {
+  target_dir <- if (dir.exists(folder)) folder else file.path("..", folder)
+  files <- sort(list.files(target_dir, pattern = "\\.qmd$", full.names = TRUE))
+  files <- files[basename(files) != "index.qmd"]
+
+  rows <- lapply(files, function(f) {
+    meta <- tryCatch(rmarkdown::yaml_front_matter(f), error = function(e) list())
+    if (isTRUE(meta$unlisted)) return(NULL)
+
+    stem  <- tools::file_path_sans_ext(basename(f))
+    title <- if (!is.null(meta$title)) meta$title else stem
+    html_link <- sprintf("[View HTML](%s/%s.html)", folder, stem)
+
+    if (include_pdf) {
+      pdf_link <- sprintf("[Download PDF](%s/%s.pdf)", folder, stem)
+      sprintf("| %s | %s | %s |", title, html_link, pdf_link)
+    } else {
+      sprintf("| %s | %s |", title, html_link)
+    }
+  })
+
+  rows <- unlist(rows)
+  if (length(rows) == 0) {
+    cat("No materials available yet.\n\n")
+    return(invisible(NULL))
+  }
+
+  if (include_pdf) {
+    cat("| Topic | Slides (Web) | Slides (PDF) |\n| :--- | :--- | :--- |\n")
+  } else {
+    cat("| Practical | Worksheet |\n| :--- | :--- |\n")
+  }
+  cat(paste(rows, collapse = "\n"), "\n\n")
+}
+```
+
+## Lecture Slides
+
+```{r}
+#| echo: false
+#| results: asis
+build_table("slides", include_pdf = TRUE)
+```
+
+## Practical Exercises
+
+```{r}
+#| echo: false
+#| results: asis
+build_table("practicals", include_pdf = FALSE)
+```

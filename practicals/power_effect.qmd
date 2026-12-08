@@ -1,4 +1,5 @@
 ---
+unlisted: true
 title: "Practical 2 - Effect size and power"
 author: "Dr. Christopher Wilson"
 Subtitle: "PSY4179 Research Methods 1"
