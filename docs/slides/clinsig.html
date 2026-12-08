@@ -365,13 +365,22 @@ Dr Christopher Wilson (based on materials by Dr Alan Bowman)
 <section id="modern-r-packages-for-csc-rci" class="slide level2">
 <h2>Modern R packages for CSC &amp; RCI</h2>
 <ul>
-<li>Historically, R users relied on the <pkg>clinsig</pkg> package, which required extracting separate vectors and lacked modern plotting/reporting features.</li>
-<li>Two modern CRAN packages streamline this workflow:
-<ol type="1">
-<li><pkg>clinicalsignificance</pkg> <em>(Claus et al., 2024)</em>: Tidyverse workflow supporting combined, distribution, statistical, percentage, and anchor-based methods.</li>
-<li><pkg>rciplot</pkg> <em>(Hagspiel, 2023)</em>: Rapid, publication-ready <pkg>ggplot2</pkg> Jacobson–Truax scatterplots directly from wide pre/post data.</li>
-</ol></li>
+<li><p>Historically, R users used the <pkg>clinsig</pkg> package, which required extracting separate data vectors and lacked modern plotting/reporting features.</p></li>
+<li><p>The <pkg>clinicalsignificance</pkg> <em>(Claus et al., 2024)</em>: Has a simpler workflow supporting combined, distribution, statistical, percentage, and anchor-based methods. Includes plotting.</p></li>
 </ul>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Note</strong></p>
+</div>
+<div class="callout-content">
+<p>The clinicalsignificance package requires long-format data (one row per participant per timepoint). Use <func>pivot_longer()</func> from <pkg>tidyverse</pkg> to reshape wide pre/post data into long format.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="worked-example-gad-7-anxiety-scores" class="slide level2">
 <h2>Worked example: GAD-7 anxiety scores</h2>
@@ -720,7 +729,7 @@ Harmed       |  1 |   3.33%</code></pre>
 'jumpToSlide': true,
 'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\">\u003ckbd>b\u003c/kbd> Toggle Chalkboard\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"6\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\">\u003ckbd>c\u003c/kbd> Toggle Notes Canvas\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"7\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\">\u003ckbd>d\u003c/kbd> Download Drawings\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"8\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
 'chalkboard': {"buttons":true},
-'multiplex': {"secret":null,"id":"477746b21f10554bd10467a9fa2279010f5d7fd14f2463adc5119563ea859b5e","url":"https://multiplex.up.railway.app/"},
+'multiplex': {"secret":null,"id":"5e04000cb676cdcac2393c6f7b058f4c3ba3d806d6f72a4b7f499727e3f78d1b","url":"https://multiplex.up.railway.app/"},
 'drop': {"button":true,"shortcut":"]","engine":"webr","webr":{"packages":["tidyverse"]},"pyodide":{"packages":[]}},
 'smaller': false,
  

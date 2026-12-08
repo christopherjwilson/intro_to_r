@@ -138,10 +138,14 @@ ggplot(df_dist, aes(x = x, y = density, linetype = group)) +
 
 ## Modern R packages for CSC & RCI
 
--   Historically, R users relied on the <pkg>clinsig</pkg> package, which required extracting separate vectors and lacked modern plotting/reporting features.
--   Two modern CRAN packages streamline this workflow:
-    1.  <pkg>clinicalsignificance</pkg> *(Claus et al., 2024)*: Tidyverse workflow supporting combined, distribution, statistical, percentage, and anchor-based methods.
-    2.  <pkg>rciplot</pkg> *(Hagspiel, 2023)*: Rapid, publication-ready <pkg>ggplot2</pkg> Jacobson–Truax scatterplots directly from wide pre/post data.
+-   Historically, R users used the <pkg>clinsig</pkg> package, which required extracting separate data vectors and lacked modern plotting/reporting features.
+
+- The <pkg>clinicalsignificance</pkg> *(Claus et al., 2024)*: Has a simpler workflow supporting combined, distribution, statistical, percentage, and anchor-based methods. Includes plotting. 
+
+    
+:::{.callout-note}
+The clinicalsignificance package requires long-format data (one row per participant per timepoint). Use <func>pivot_longer()</func> from <pkg>tidyverse</pkg> to reshape wide pre/post data into long format.
+:::
 
 ## Worked example: GAD-7 anxiety scores 
 
