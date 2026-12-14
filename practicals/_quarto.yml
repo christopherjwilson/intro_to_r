@@ -4,6 +4,7 @@ project:
   resources:
     - "*.pdf"
     - "*.csv"
+    - "*.r"
   render:
   - practical1.qmd
   - csc.qmd
