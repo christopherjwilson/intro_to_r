@@ -1,0 +1,386 @@
+---
+title: "Creating Plots with ggplot2 in R"
+subtitle: "Research Methods 1: Doctorate in Clinical Psychology"
+author: "Dr Christopher Wilson"
+institute: "Teesside University"
+format:
+  revealjs:
+    view-distance: 20
+    width: 1920
+    height: 1080
+    css: "include/style.css"
+    chalkboard: true
+    multiplex: false
+    slide-number: c/t
+    gfm:
+      mermaid-format: pdf
+    drop:
+      shortcut: "]"
+      engine: webr
+      webr:
+        packages:
+          - tidyverse
+    mermaid:
+      theme: neutral
+revealjs-plugins:
+  - drop
+execute:
+  echo: true
+  eval: true
+  warning: false
+  message: false
+---
+
+## Learning Objectives
+
+By the end of this session, you will be able to:
+
+- Describe the `ggplot2` **"grammar of visualisation"**: datasets, coordinates, and geoms
+- Translate clinical research questions into scatter plots and bar charts
+- Map additional variables to **colour**, **size**, **shape**, and **facets**
+- Customise **titles, subtitles, legends, and themes**
+- Build and export **publication-ready psychology plots** using `ggsave()`
+
+```{r}
+#| echo: false
+library(ggplot2)
+library(dplyr)
+pain_data <- read.csv("practical_ggplot_data.csv")
+```
+
+## The Dataset: Chronic Pain Management Evaluation
+
+Our examples use **`pain_data`** (`practical_ggplot_data.csv`), evaluating psychological and physiotherapy interventions across **$N = 360$** adults with persistent pain:
+
+| Variable | Type | Description |
+| :--- | :--- | :--- |
+| `participant_id` | Integer | Unique participant identifier (`1`–`360`) |
+| `age` | Integer | Participant age in years (`21`–`76`) |
+| `service_setting` | Categorical | Care pathway (`Primary Care`, `Specialist Clinic`) |
+| `intervention` | Categorical | Treatment condition (`Physio_Only`, `CBT`, `ACT`) |
+| `pain_catastrophizing` | Continuous | Baseline Pain Catastrophizing Scale score |
+| `self_efficacy` | Continuous | Baseline Pain Self-Efficacy score |
+| `pain_interference_change` | Continuous | Reduction in pain interference (higher = greater improvement) |
+
+## Inspecting the Dataset in R
+
+Before plotting, we inspect the structure and first few rows of `pain_data`:
+
+```{r}
+head(pain_data)
+```
+
+## The "Grammar of Visualisation"
+
+In `ggplot2`, every graph is built from **three core components**:
+
+1. **A dataset** (`data = ...`)
+2. **A coordinate system / aesthetic mappings** (`aes(x = ..., y = ...)`)
+3. **Visual marks** that represent the data (**geoms**, e.g., `geom_point()`)
+
+::: {.callout-important}
+## Remember the `+` operator
+Layers in a `ggplot` are connected using the **`+`** operator (not the `%>%` pipe).
+:::
+
+## Research Question 1: Catastrophizing and Pain Interference
+
+**What is the researcher trying to do?**
+
+- The researcher wants to examine whether clients with **higher baseline pain catastrophizing** show **smaller reductions in pain interference** after treatment.
+- Because both `pain_catastrophizing` and `pain_interference_change` are continuous variables, a **scatter plot** (`geom_point()`) is the ideal starting point.
+
+## Building a Basic Scatter Plot
+
+- Load `ggplot2`, map `pain_catastrophizing` to `x` and `pain_interference_change` to `y` inside `aes()`, and add `+ geom_point()`:
+
+```{r}
+library(ggplot2)
+
+ggplot(data = pain_data, aes(x = pain_catastrophizing, y = pain_interference_change)) +
+  geom_point()
+```
+
+## Research Question 2: Accounting for Intervention & Client Factors
+
+**What is the researcher trying to do?**
+
+- A two-variable scatter plot hides whether clinical outcomes differ across **interventions** (`Physio_Only`, `CBT`, `ACT`) or client characteristics (**`self_efficacy`** and **`service_setting`**).
+- By mapping these extra variables to visual **aesthetics** (`color`, `size`, `shape`), the researcher can inspect multivariate patterns in a single figure.
+
+## Mapping `color`: Approach 1 (Global)
+
+Mapping `color = intervention` inside `ggplot()` applies it across the whole plot:
+
+```{r}
+ggplot(data = pain_data, aes(x = pain_catastrophizing, y = pain_interference_change, color = intervention)) +
+  geom_point()
+```
+
+## Mapping `color`: Approach 2 (Geom-Specific)
+
+Mapping `aes(color = intervention)` inside `geom_point()` applies it only to that layer:
+
+```{r}
+ggplot(data = pain_data, aes(x = pain_catastrophizing, y = pain_interference_change)) +
+  geom_point(aes(color = intervention))
+```
+
+## Mapping `size` to a Continuous Variable
+
+We can map `self_efficacy` to `size` alongside `color = intervention`:
+
+```{r}
+ggplot(data = pain_data, aes(x = pain_catastrophizing, y = pain_interference_change, size = self_efficacy, color = intervention)) +
+  geom_point()
+```
+
+## Mapping `shape` to a Categorical Variable
+
+We can also map a categorical variable such as `service_setting` to `shape`:
+
+```{r}
+ggplot(data = pain_data, aes(x = pain_catastrophizing, y = pain_interference_change, size = self_efficacy, color = intervention, shape = service_setting)) +
+  geom_point()
+```
+
+::: {.callout-note}
+Mapping too many aesthetics onto a single scatter plot can cause visual clutter—later we will see how **facets** separate subgroups cleanly.
+:::
+
+## Research Question 3: Comparing Average Outcomes Across Interventions
+
+**What is the researcher trying to do?**
+
+- Rather than inspecting individual observations, the researcher now wants to **compare average reductions in pain interference** across the three interventions (`Physio_Only`, `CBT`, `ACT`).
+- A **bar chart** (`geom_col()`) displaying group means gives a clear comparison of clinical effectiveness.
+
+## Different Types of Geoms: Bar Charts
+
+`geom_col()` is used to create bar charts displaying summary values (such as group means).
+
+There are **two ways** to create a bar chart of group means in `ggplot2`:
+
+1. **Summarise the data first** using `dplyr` (`group_by()` + `summarise()`), then plot with `geom_col()`
+2. **Let `ggplot2` summarise for you** using `stat_summary(fun = mean, geom = "col")`
+
+## Bar Charts: Approach 1 (Summarise First)
+
+Pipe the summarised data frame directly into `ggplot()`:
+
+```{r}
+library(dplyr)
+
+pain_data %>%
+  group_by(intervention) %>%
+  summarise(mean_change = mean(pain_interference_change)) %>%
+  ggplot(aes(x = intervention, y = mean_change)) +
+  geom_col()
+```
+
+::: {.callout-important}
+Remember to pass the **new summarised variable name** (`mean_change`) to `y =` inside `ggplot()`, not the raw variable name.
+:::
+
+## Bar Charts: Approach 2 (`stat_summary()`)
+
+Alternatively, pass the raw data directly to `ggplot()` and use `stat_summary()`:
+
+```{r}
+ggplot(data = pain_data, aes(x = intervention, y = pain_interference_change)) +
+  stat_summary(fun = mean, geom = "col")
+```
+
+- `fun = mean` tells `ggplot2` which summary statistic to compute
+- `geom = "col"` tells `ggplot2` to draw bars for those means
+
+## Refinements: Titles, Subtitles, and Axis Labels
+
+Raw variable names (like `intervention` or `mean_change`) should be replaced for readers. Use `labs()` to add a **title**, **subtitle**, **axis labels**, and **caption**:
+
+```{r}
+pain_data %>%
+  group_by(intervention) %>%
+  summarise(mean_change = mean(pain_interference_change)) %>%
+  ggplot(aes(x = intervention, y = mean_change, fill = intervention)) +
+  geom_col() +
+  labs(
+    title    = "Mean Reduction in Pain Interference by Intervention",
+    subtitle = "Comparison of Physiotherapy Only, CBT, and ACT",
+    x        = "Intervention Condition",
+    y        = "Mean Pain Interference Change",
+    caption  = "Source: Chronic pain service evaluation (N = 360)"
+  )
+```
+
+## Customising Legends
+
+Rename legend titles inside `labs()` (matching the aesthetic name, such as `fill =` or `color =`), and control legend placement or visibility with `theme()`:
+
+```{r}
+pain_data %>%
+  group_by(intervention) %>%
+  summarise(mean_change = mean(pain_interference_change)) %>%
+  ggplot(aes(x = intervention, y = mean_change, fill = intervention)) +
+  geom_col() +
+  labs(
+    title = "Mean Reduction in Pain Interference by Intervention",
+    x     = "Intervention Condition",
+    y     = "Mean Pain Interference Change",
+    fill  = "Treatment Arm"
+  ) +
+  theme(legend.position = "top")
+```
+
+::: {.callout-tip}
+When the x-axis already labels each bar (`ACT`, `CBT`, `Physio_Only`), `theme(legend.position = "none")` removes redundant legends altogether.
+:::
+
+## Faceting: Splitting Plots into Small Multiples
+
+**Facets** split a single plot into separate panels for each subgroup—ideal when overlapping colours or shapes become crowded:
+
+- `facet_wrap(~ variable)` wraps panels for a single grouping variable
+- `facet_grid(row_var ~ col_var)` creates a 2D grid across two categorical variables
+
+```{r}
+ggplot(data = pain_data, aes(x = pain_catastrophizing, y = pain_interference_change, color = intervention)) +
+  geom_point() +
+  facet_wrap(~ intervention) +
+  theme(legend.position = "none")
+```
+
+## Two-Dimensional Faceting with `facet_grid()`
+
+Use `facet_grid(service_setting ~ intervention)` to examine the relationship across both `service_setting` and `intervention` simultaneously:
+
+```{r}
+ggplot(data = pain_data, aes(x = pain_catastrophizing, y = pain_interference_change, color = intervention)) +
+  geom_point() +
+  facet_grid(service_setting ~ intervention) +
+  theme(legend.position = "none")
+```
+
+## Themes in `ggplot2`
+
+Built-in **themes** restyle the background, gridlines, and axes in a single layer:
+
+- `theme_minimal()` — clean white background with subtle gridlines
+- `theme_classic()` — traditional publication axes with no gridlines
+- `theme_bw()` — crisp white background with a black panel border
+- `theme_light()` — light grey gridlines and axes
+
+## Publication-Ready Plots: Design Principles
+
+To take a plot from exploratory analysis to a **psychology journal or clinical report**:
+
+1. **Show uncertainty and distributions:** Pair means with error bars (`mean_se` / `mean_cl_normal`), or show full distributions using violin and box plots.
+2. **Use colourblind-friendly palettes:** Replace default colours with `scale_fill_brewer(palette = "Set2")` or `scale_color_viridis_d()`.
+3. **Ensure readable typography:** Increase base font size (`theme_classic(base_size = 16)`) so labels remain legible when scaled down in a manuscript.
+4. **Remove visual clutter:** Strip redundant legends, grey backgrounds, and raw variable names.
+
+## Publication Example 1: Group Means with Error Bars
+
+Bar charts in psychology papers should always display error bars (such as $\pm 1\text{ SE}$ or $95\%\text{ CI}$):
+
+```{r}
+ggplot(data = pain_data, aes(x = intervention, y = pain_interference_change, fill = intervention)) +
+  stat_summary(fun = mean, geom = "col", width = 0.6, color = "black") +
+  stat_summary(fun.data = mean_se, geom = "errorbar", width = 0.2) +
+  scale_fill_brewer(palette = "Set2") +
+  labs(
+    title    = "Reduction in Pain Interference Across Clinical Interventions",
+    subtitle = "Error bars represent +/- 1 standard error of the mean",
+    x        = "Intervention Condition",
+    y        = "Mean Pain Interference Change",
+    caption  = "Note. ACT = Acceptance and Commitment Therapy; CBT = Cognitive Behavioural Therapy."
+  ) +
+  theme_classic(base_size = 16) +
+  theme(legend.position = "none")
+```
+
+## Publication Example 2: Violin + Boxplot with Raw Data
+
+Journals increasingly recommend showing **both summary statistics and individual data distributions** (often called a raincloud or violin-boxplot):
+
+```{r}
+ggplot(data = pain_data, aes(x = intervention, y = pain_interference_change, fill = intervention)) +
+  geom_violin(alpha = 0.4, trim = FALSE) +
+  geom_boxplot(width = 0.15, fill = "white", outlier.shape = NA) +
+  geom_jitter(width = 0.1, alpha = 0.35, size = 1.8) +
+  scale_fill_brewer(palette = "Set2") +
+  labs(
+    title    = "Distribution of Pain Interference Change by Intervention",
+    subtitle = "Violin density, median/IQR boxplot, and individual participant scores (N = 360)",
+    x        = "Intervention Condition",
+    y        = "Pain Interference Change (Post - Pre)"
+  ) +
+  theme_classic(base_size = 16) +
+  theme(legend.position = "none")
+```
+
+## Publication Example 3: Regression Slopes with 95% CIs
+
+When reporting **correlation, regression, or moderation**, combine `geom_point()` with `geom_smooth(method = "lm")` to display best-fit lines and $95\%$ confidence bands:
+
+```{r}
+ggplot(data = pain_data, aes(x = pain_catastrophizing, y = pain_interference_change, color = intervention, fill = intervention)) +
+  geom_point(alpha = 0.45, size = 2.2) +
+  geom_smooth(method = "lm", se = TRUE) +
+  scale_color_brewer(palette = "Dark2") +
+  scale_fill_brewer(palette = "Dark2") +
+  labs(
+    title    = "Baseline Pain Catastrophizing Predicts Treatment Outcome",
+    subtitle = "Linear regression slopes with 95% confidence intervals by intervention",
+    x        = "Baseline Pain Catastrophizing Score",
+    y        = "Pain Interference Change",
+    color    = "Intervention",
+    fill     = "Intervention"
+  ) +
+  theme_classic(base_size = 16) +
+  theme(legend.position = "top")
+```
+
+## Publication Example 4: Factorial / Subgroup Point-Range Plot
+
+For **ANOVA or factorial designs** (e.g., `intervention` $\times$ `service_setting`), `position_dodge()` places subgroup means and error bars side-by-side:
+
+```{r}
+ggplot(data = pain_data, aes(x = intervention, y = pain_interference_change, color = service_setting, group = service_setting)) +
+  stat_summary(fun = mean, geom = "point", size = 4, position = position_dodge(width = 0.3)) +
+  stat_summary(fun.data = mean_cl_normal, geom = "errorbar", width = 0.18, position = position_dodge(width = 0.3)) +
+  stat_summary(fun = mean, geom = "line", linewidth = 0.8, position = position_dodge(width = 0.3)) +
+  scale_color_brewer(palette = "Set1") +
+  labs(
+    title    = "Pain Interference Reduction by Intervention and Care Pathway",
+    subtitle = "Points represent group means with 95% confidence intervals",
+    x        = "Intervention Condition",
+    y        = "Mean Pain Interference Change",
+    color    = "Care Pathway"
+  ) +
+  theme_classic(base_size = 16) +
+  theme(legend.position = "top")
+```
+
+## Exporting Publication-Ready Plots with `ggsave()`
+
+Use `ggsave()` to save your figure directly into your **working directory**:
+
+```{r}
+#| eval: false
+# Vector PDF (ideal for journal submissions — scales infinitely without pixelation)
+ggsave("pain_publication.pdf", width = 7, height = 5)
+
+# High-resolution PNG (ideal for Word documents and presentations)
+ggsave("pain_publication.png", width = 7, height = 5, dpi = 300)
+```
+
+- **Dimensions:** `width` and `height` default to **inches** (`7 x 5` or `6 x 4` works well for standard figures).
+- **Resolution:** Always use `dpi = 300` (or higher) when exporting raster formats like `.png` or `.tiff`.
+
+## Summary
+
+- Always start with a clear **research question** before choosing your `geom_*()`
+- `ggplot2` builds plots in layers joined by **`+`**: `data` + `aes()` + `geom_*()`
+- Map extra variables to **`color`**, **`size`**, **`shape`**, or split panels with **`facet_wrap()` / `facet_grid()`**
+- For **publication-ready figures**, combine `labs()`, colourblind-safe `scale_*()` palettes, `theme_classic()`, uncertainty/distribution layers (`geom_errorbar()`, `geom_violin()`, `geom_smooth()`), and `ggsave()`

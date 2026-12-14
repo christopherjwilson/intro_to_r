@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Formative Exercise (Statistics with R) — Answers and Example Code</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="exam_2627_answers_ghjk_files/libs/clipboard/clipboard.min.js"></script>
+<script src="exam_2627_answers_ghjk_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="exam_2627_answers_ghjk_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="exam_2627_answers_ghjk_files/libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="exam_2627_answers_ghjk_files/libs/quarto-html/popper.min.js"></script>
+<script src="exam_2627_answers_ghjk_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="exam_2627_answers_ghjk_files/libs/quarto-html/anchor.min.js"></script>
+<link href="exam_2627_answers_ghjk_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="exam_2627_answers_ghjk_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="exam_2627_answers_ghjk_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="exam_2627_answers_ghjk_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="exam_2627_answers_ghjk_files/libs/bootstrap/bootstrap-943e08653f4bd8ac7ab9292bfc489267.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../include/style.css">
+<link rel="stylesheet" href="../include/glossary.css">
+<link rel="stylesheet" href="../include/booktem.css">
+<link rel="stylesheet" href="../include/webex.css">
+<link rel="stylesheet" href="../include/rstudio_default_code.css">
+</head>
+
+<body class="fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Formative Exercise (Statistics with R) — Answers and Example Code</h1>
+<p class="subtitle lead">Research Methods 1: Doctorate in Clinical Psychology</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Download the data for this exercise
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<p>For this exercise you will need to download the following dataset: <a href="data_formative27.csv">data_formative27.csv</a></p>
+<p>Right click and select <if>Save link as…</if> to download the file. Save it in the same folder as your script, and set your working directory in RStudio (<if>Session -&gt; Set Working Directory -&gt; To Source File Location</if>).</p>
+</div>
+</div>
+</div>
+<p><em>Tip: Hover your mouse over any question title below for a hint on which practical session covered that topic.</em></p>
+<section id="research-overview" class="level1">
+<h1>Research Overview</h1>
+<p>A clinical research team is evaluating the effectiveness of third-wave psychological therapies within an adult community mental health service. Four hundred and fifty participants were randomly assigned to one of three conditions: <strong>Treatment as Usual (<code>TAU</code>)</strong>, <strong>Compassion-Focused Therapy (<code>CFT</code>)</strong>, or <strong>Mindfulness-Based Cognitive Therapy (<code>MBCT</code>)</strong>.</p>
+<p>The primary outcome is <strong><code>wellbeing_change</code></strong> (post-treatment minus pre-treatment scores on a psychometric wellbeing measure, where higher positive values indicate greater clinical improvement). At baseline, the team also recorded <strong><code>age</code></strong>, <strong><code>gender</code></strong>, <strong><code>rumination</code></strong> (tendency toward repetitive negative thinking), and <strong><code>social_support</code></strong> (perceived interpersonal support).</p>
+<p>Previous clinical research suggests that high baseline rumination tends to impede recovery, but strong perceived social support may act as a protective buffer that moderates the negative impact of rumination on therapeutic outcomes. The team wants you to analyse the dataset to examine how treatment condition, rumination, and social support predict wellbeing improvement.</p>
+</section>
+<section id="part-1-importing-and-organising-the-data" class="level1">
+<h1>Part 1: Importing and Organising the Data</h1>
+<ol type="1">
+<li><span title="Hint: Covered in Practical 1 (importing and inspecting data) and Practical 2 (counting groups with dplyr)." style="border-bottom: 1px dotted; cursor: help;"><strong>Importing &amp; Inspecting Data:</strong></span> Import <code>data_formative27.csv</code> into R and inspect the basic structure of the dataset (number of participants, variable names, data types, and breakdown of participants by <code>gender</code> and <code>treatment_group</code>).</li>
+</ol>
+<p><strong>Answer:</strong> We use <code>read.csv()</code> to import the dataset, <code>glimpse()</code> (from <code>dplyr</code>) and <code>summary()</code> to inspect the number of rows, columns, and variable types, and <code>group_by()</code> with <code>summarize(n = n())</code> to count how many participants belong to each <code>gender</code> and <code>treatment_group</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Import the CSV dataset into an object called 'formative_data'</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>formative_data <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data_formative27.csv"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Load dplyr for data inspection and manipulation</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Inspect the dimensions (450 rows, 7 columns), variable names, and data types</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(formative_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 450
+Columns: 7
+$ pid              &lt;int&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16…
+$ age              &lt;int&gt; 47, 45, 27, 42, 35, 49, 53, 37, 68, 18, 61, 41, 40, 4…
+$ gender           &lt;chr&gt; "female", "male", "male", "female", "female", "female…
+$ treatment_group  &lt;chr&gt; "MBCT", "MBCT", "TAU", "MBCT", "TAU", "MBCT", "TAU", …
+$ rumination       &lt;dbl&gt; 67.0, 34.0, 57.7, 35.8, 51.0, 67.1, 38.6, 68.7, 44.5,…
+$ social_support   &lt;dbl&gt; 36.8, 59.0, 59.3, 78.3, 76.7, 60.0, 54.7, 34.2, 61.9,…
+$ wellbeing_change &lt;dbl&gt; 4.04, 8.32, 0.56, 17.29, 20.91, 14.28, 6.18, -3.42, 5…</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(formative_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      pid             age              gender     treatment_group
+ Min.   :  1.0   Min.   :18.00   Length   :450   Length   :450   
+ 1st Qu.:113.2   1st Qu.:32.00   N.unique :  3   N.unique :  3   
+ Median :225.5   Median :41.00   N.blank  :  0   N.blank  :  0   
+ Mean   :225.5   Mean   :41.26   Min.nchar:  4   Min.nchar:  3   
+ 3rd Qu.:337.8   3rd Qu.:50.00   Max.nchar: 10   Max.nchar:  4   
+ Max.   :450.0   Max.   :78.00                                   
+   rumination    social_support  wellbeing_change 
+ Min.   :25.50   Min.   :20.20   Min.   :-19.710  
+ 1st Qu.:45.80   1st Qu.:45.80   1st Qu.:  1.772  
+ Median :52.10   Median :53.00   Median :  5.945  
+ Mean   :52.40   Mean   :53.45   Mean   :  5.885  
+ 3rd Qu.:58.88   3rd Qu.:60.60   3rd Qu.: 10.277  
+ Max.   :79.30   Max.   :84.00   Max.   : 27.070  </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Count the number of participants in each gender category and treatment condition</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>formative_data <span class="sc">%&gt;%</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(gender) <span class="sc">%&gt;%</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">n =</span> <span class="fu">n</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  gender         n
+  &lt;chr&gt;      &lt;int&gt;
+1 female       264
+2 male         167
+3 non-binary    19</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>formative_data <span class="sc">%&gt;%</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(treatment_group) <span class="sc">%&gt;%</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">n =</span> <span class="fu">n</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  treatment_group     n
+  &lt;chr&gt;           &lt;int&gt;
+1 CFT               158
+2 MBCT              141
+3 TAU               151</code></pre>
+</div>
+</div>
+<p>The dataset contains <strong><span class="math inline">\(N = 450\)</span></strong> participants across 7 variables (<code>pid</code>, <code>age</code>, <code>gender</code>, <code>treatment_group</code>, <code>rumination</code>, <code>social_support</code>, and <code>wellbeing_change</code>).</p>
+<ul>
+<li><strong>By gender:</strong> 264 female, 167 male, and 19 non-binary participants.</li>
+<li><strong>By condition:</strong> 151 participants were allocated to <code>TAU</code>, 158 to <code>CFT</code>, and 141 to <code>MBCT</code>.</li>
+</ul>
+</section>
+<section id="part-2-summarising-and-filtering-the-data" class="level1">
+<h1>Part 2: Summarising and Filtering the Data</h1>
+<ol start="2" type="1">
+<li><span title="Hint: Covered in Practical 2 (descriptive statistics using dplyr and psych)." style="border-bottom: 1px dotted; cursor: help;"><strong>Descriptive Statistics:</strong></span> Calculate and report the mean and standard deviation of <code>wellbeing_change</code> for each of the three treatment groups (<code>TAU</code>, <code>CFT</code>, <code>MBCT</code>) across the full sample.</li>
+</ol>
+<p><strong>Answer:</strong> We can use <code>group_by()</code> together with <code>summarize()</code> from <code>dplyr</code> to compute the mean and standard deviation for each treatment group, or use <code>describeBy()</code> from the <code>psych</code> package.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Option A: Using dplyr</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Group the data by treatment_group and calculate the count, mean, and SD of wellbeing_change</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>summary_stats <span class="ot">&lt;-</span> formative_data <span class="sc">%&gt;%</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(treatment_group) <span class="sc">%&gt;%</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">n              =</span> <span class="fu">n</span>(),</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_wellbeing =</span> <span class="fu">mean</span>(wellbeing_change, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_wellbeing   =</span> <span class="fu">sd</span>(wellbeing_change, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Print the summary table</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>summary_stats</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 4
+  treatment_group     n mean_wellbeing sd_wellbeing
+  &lt;chr&gt;           &lt;int&gt;          &lt;dbl&gt;        &lt;dbl&gt;
+1 CFT               158           7.16         5.62
+2 MBCT              141           9.08         5.63
+3 TAU               151           1.57         6.26</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Option B: Using psych</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Load psych and use describeBy() to get full descriptive statistics split by group</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(psych)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">describeBy</span>(formative_data<span class="sc">$</span>wellbeing_change, <span class="at">group =</span> formative_data<span class="sc">$</span>treatment_group)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+ Descriptive statistics by group 
+group: CFT
+   vars   n mean   sd median trimmed  mad   min   max range skew kurtosis   se
+X1    1 158 7.16 5.62    7.2    7.19 5.46 -8.96 22.69 31.65 0.01    -0.03 0.45
+------------------------------------------------------------ 
+group: MBCT
+   vars   n mean   sd median trimmed  mad  min   max range skew kurtosis   se
+X1    1 141 9.08 5.63   8.66    8.87 5.86 -5.3 27.07 32.37 0.35     0.09 0.47
+------------------------------------------------------------ 
+group: TAU
+   vars   n mean   sd median trimmed  mad    min   max range  skew kurtosis
+X1    1 151 1.57 6.26   1.79    1.77 5.83 -19.71 20.91 40.62 -0.35     0.94
+     se
+X1 0.51</code></pre>
+</div>
+</div>
+<p>Across the full sample (<span class="math inline">\(N = 450\)</span>), the mean and standard deviation of wellbeing change scores for each condition are:</p>
+<ul>
+<li><strong><code>TAU</code> (<span class="math inline">\(n = 151\)</span>):</strong> <span class="math inline">\(M = 1.57\)</span>, <span class="math inline">\(SD = 6.26\)</span></li>
+<li><strong><code>CFT</code> (<span class="math inline">\(n = 158\)</span>):</strong> <span class="math inline">\(M = 7.16\)</span>, <span class="math inline">\(SD = 5.62\)</span></li>
+<li><strong><code>MBCT</code> (<span class="math inline">\(n = 141\)</span>):</strong> <span class="math inline">\(M = 9.08\)</span>, <span class="math inline">\(SD = 5.63\)</span></li>
+</ul>
+<ol start="3" type="1">
+<li><span title="Hint: Covered in Practical 2 (summary statistics) and Practical 3 (t-tests using t.test())." style="border-bottom: 1px dotted; cursor: help;"><strong>Sample Characteristics:</strong></span> Published normative data indicate a general population average of <strong>60</strong> on the <code>social_support</code> measure. Calculate the sample mean and standard deviation for <code>social_support</code> and run an appropriate statistical test to determine whether this clinical sample differs significantly from the general population average.</li>
+</ol>
+<p><strong>Answer:</strong> We calculate the sample mean and standard deviation for <code>social_support</code>, and then run a one-sample <em>t</em>-test using <code>t.test()</code> with <code>mu = 60</code> to test whether our clinical sample’s mean differs significantly from the population norm.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate the overall sample mean and SD for social_support</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>support_stats <span class="ot">&lt;-</span> formative_data <span class="sc">%&gt;%</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_support =</span> <span class="fu">mean</span>(social_support, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_support   =</span> <span class="fu">sd</span>(social_support, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Print the results</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>support_stats</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  mean_support sd_support
+1     53.44956   10.98728</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run a one-sample t-test comparing the sample mean against the population norm (mu = 60)</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>t_test_result <span class="ot">&lt;-</span> <span class="fu">t.test</span>(formative_data<span class="sc">$</span>social_support, <span class="at">mu =</span> <span class="dv">60</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Print the t-test output (t-statistic, degrees of freedom, p-value, and 95% CI)</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>t_test_result</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    One Sample t-test
+
+data:  formative_data$social_support
+t = -12.647, df = 449, p-value &lt; 2.2e-16
+alternative hypothesis: true mean is not equal to 60
+95 percent confidence interval:
+ 52.43166 54.46745
+sample estimates:
+mean of x 
+ 53.44956 </code></pre>
+</div>
+</div>
+<p>The clinical sample has a mean social support score of <strong><span class="math inline">\(M = 53.45\)</span> (<span class="math inline">\(SD = 10.99\)</span>)</strong>, which is 6.55 points lower than the general population average of 60.</p>
+<p>A one-sample <em>t</em>-test confirms that this difference is statistically significant, <strong><span class="math inline">\(t(449) = -12.65, p &lt; .001, 95\%\text{ CI } [52.43, 54.47]\)</span></strong>, indicating that participants entering this service report significantly lower perceived social support than the general population.</p>
+<ol start="4" type="1">
+<li><span title="Hint: Covered in Practical 2 (filtering rows with dplyr::filter() and summarising groups)." style="border-bottom: 1px dotted; cursor: help;"><strong>Data Filtering:</strong></span> The service evaluation is specifically focused on working-age adults (<strong>aged 18 to 65 inclusive</strong>). Filter the dataset to retain only participants aged 18–65, check how many participants remain, and report the updated mean and standard deviation of <code>wellbeing_change</code> for each treatment group.</li>
+</ol>
+<p><strong>Answer:</strong> We use <code>filter()</code> from <code>dplyr</code> to keep only rows where <code>age</code> is between 18 and 65 inclusive (<code>age &gt;= 18 &amp; age &lt;= 65</code>), inspect the filtered dataset with <code>glimpse()</code>, and recalculate the group counts, means, and standard deviations.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Keep only participants aged 18 to 65 inclusive and save to a new data frame</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>filtered_data <span class="ot">&lt;-</span> formative_data <span class="sc">%&gt;%</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(age <span class="sc">&gt;=</span> <span class="dv">18</span> <span class="sc">&amp;</span> age <span class="sc">&lt;=</span> <span class="dv">65</span>)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Inspect the filtered dataset to confirm how many participants remain (n = 430; 20 excluded)</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(filtered_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 430
+Columns: 7
+$ pid              &lt;int&gt; 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 1…
+$ age              &lt;int&gt; 47, 45, 27, 42, 35, 49, 53, 37, 18, 61, 41, 40, 46, 4…
+$ gender           &lt;chr&gt; "female", "male", "male", "female", "female", "female…
+$ treatment_group  &lt;chr&gt; "MBCT", "MBCT", "TAU", "MBCT", "TAU", "MBCT", "TAU", …
+$ rumination       &lt;dbl&gt; 67.0, 34.0, 57.7, 35.8, 51.0, 67.1, 38.6, 68.7, 41.5,…
+$ social_support   &lt;dbl&gt; 36.8, 59.0, 59.3, 78.3, 76.7, 60.0, 54.7, 34.2, 58.2,…
+$ wellbeing_change &lt;dbl&gt; 4.04, 8.32, 0.56, 17.29, 20.91, 14.28, 6.18, -3.42, 1…</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Recalculate the count, mean, and SD of wellbeing_change by treatment_group</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>filtered_summary_stats <span class="ot">&lt;-</span> filtered_data <span class="sc">%&gt;%</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(treatment_group) <span class="sc">%&gt;%</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">n              =</span> <span class="fu">n</span>(),</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_wellbeing =</span> <span class="fu">mean</span>(wellbeing_change, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_wellbeing   =</span> <span class="fu">sd</span>(wellbeing_change, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Print the updated summary table</span></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>filtered_summary_stats</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 4
+  treatment_group     n mean_wellbeing sd_wellbeing
+  &lt;chr&gt;           &lt;int&gt;          &lt;dbl&gt;        &lt;dbl&gt;
+1 CFT               150           7.06         5.61
+2 MBCT              136           9.05         5.67
+3 TAU               144           1.48         6.28</code></pre>
+</div>
+</div>
+<p>After filtering to working-age adults (18–65), <strong><span class="math inline">\(n = 430\)</span></strong> participants remain (20 older adults aged 66–78 were excluded).</p>
+<p>The updated wellbeing change descriptive statistics for each group are:</p>
+<ul>
+<li><strong><code>TAU</code> (<span class="math inline">\(n = 144\)</span>):</strong> <span class="math inline">\(M = 1.48\)</span>, <span class="math inline">\(SD = 6.28\)</span></li>
+<li><strong><code>CFT</code> (<span class="math inline">\(n = 150\)</span>):</strong> <span class="math inline">\(M = 7.06\)</span>, <span class="math inline">\(SD = 5.61\)</span></li>
+<li><strong><code>MBCT</code> (<span class="math inline">\(n = 136\)</span>):</strong> <span class="math inline">\(M = 9.05\)</span>, <span class="math inline">\(SD = 5.67\)</span></li>
+</ul>
+</section>
+<section id="part-3-regression-and-moderation-analysis" class="level1">
+<h1>Part 3: Regression and Moderation Analysis</h1>
+<ol start="5" type="1">
+<li><p><span title="Hint: Covered in Practical 4 (hierarchical regression with lm(), anova(), and AIC())." style="border-bottom: 1px dotted; cursor: help;"><strong>Hierarchical Multiple Regression (Model Building):</strong></span> Using your filtered working-age dataset (with <code>TAU</code> set as the reference group), conduct a hierarchical multiple regression predicting <code>wellbeing_change</code> across the following sequence of models:</p>
+<ul>
+<li><strong>Model 0:</strong> Null model (intercept only)</li>
+<li><strong>Model 1:</strong> <code>treatment_group</code> only</li>
+<li><strong>Model 2:</strong> <code>treatment_group</code> + <code>rumination</code></li>
+<li><strong>Model 3:</strong> <code>treatment_group</code> + <code>rumination</code> + <code>social_support</code></li>
+<li><strong>Model 4:</strong> Full model including the interaction between <code>rumination</code> and <code>social_support</code> (<code>treatment_group + rumination * social_support</code>)</li>
+</ul>
+<p>Compare the models using <code>anova()</code> and <code>AIC()</code> to determine which model provides the best fit to the data.</p></li>
+</ol>
+<p><strong>Answer:</strong> First we convert <code>treatment_group</code> to a factor and use <code>relevel()</code> to set <code>"TAU"</code> as the reference group, then fit all five nested models with <code>lm()</code> and compare them using <code>anova()</code> and <code>AIC()</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert treatment_group to a factor and set "TAU" as the reference category</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="co"># so that CFT and MBCT are both compared directly against TAU</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>filtered_data<span class="sc">$</span>treatment_group <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(filtered_data<span class="sc">$</span>treatment_group)</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>filtered_data<span class="sc">$</span>treatment_group <span class="ot">&lt;-</span> <span class="fu">relevel</span>(filtered_data<span class="sc">$</span>treatment_group, <span class="at">ref =</span> <span class="st">"TAU"</span>)</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Model 0: Null model (intercept only, no predictors)</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>model0 <span class="ot">&lt;-</span> <span class="fu">lm</span>(wellbeing_change <span class="sc">~</span> <span class="dv">1</span>, <span class="at">data =</span> filtered_data)</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Model 1: Add treatment_group</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>model1 <span class="ot">&lt;-</span> <span class="fu">lm</span>(wellbeing_change <span class="sc">~</span> treatment_group, <span class="at">data =</span> filtered_data)</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Model 2: Add baseline rumination</span></span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>model2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(wellbeing_change <span class="sc">~</span> treatment_group <span class="sc">+</span> rumination, <span class="at">data =</span> filtered_data)</span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Model 3: Add social_support (main effects model)</span></span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>model3 <span class="ot">&lt;-</span> <span class="fu">lm</span>(wellbeing_change <span class="sc">~</span> treatment_group <span class="sc">+</span> rumination <span class="sc">+</span> social_support, <span class="at">data =</span> filtered_data)</span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Model 4: Add the interaction term between rumination and social_support</span></span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a><span class="co"># (rumination * social_support automatically includes both main effects plus the interaction)</span></span>
+<span id="cb21-20"><a href="#cb21-20" aria-hidden="true" tabindex="-1"></a>model4 <span class="ot">&lt;-</span> <span class="fu">lm</span>(wellbeing_change <span class="sc">~</span> treatment_group <span class="sc">+</span> rumination <span class="sc">*</span> social_support, <span class="at">data =</span> filtered_data)</span>
+<span id="cb21-21"><a href="#cb21-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-22"><a href="#cb21-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare the nested models using F-tests (anova) and Akaike Information Criterion (AIC)</span></span>
+<span id="cb21-23"><a href="#cb21-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Significant p-values in anova() and lower AIC values indicate improved model fit</span></span>
+<span id="cb21-24"><a href="#cb21-24" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(model0, model1, model2, model3, model4)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Analysis of Variance Table
+
+Model 1: wellbeing_change ~ 1
+Model 2: wellbeing_change ~ treatment_group
+Model 3: wellbeing_change ~ treatment_group + rumination
+Model 4: wellbeing_change ~ treatment_group + rumination + social_support
+Model 5: wellbeing_change ~ treatment_group + rumination * social_support
+  Res.Df   RSS Df Sum of Sq       F    Pr(&gt;F)    
+1    429 19040                                   
+2    427 14671  2    4368.9  95.632 &lt; 2.2e-16 ***
+3    426 13666  1    1004.2  43.962 1.021e-10 ***
+4    425 10521  1    3145.3 137.698 &lt; 2.2e-16 ***
+5    424  9685  1     836.2  36.608 3.178e-09 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">AIC</span>(model0, model1, model2, model3, model4)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       df      AIC
+model0  2 2854.199
+model1  4 2746.112
+model2  5 2717.623
+model3  6 2607.154
+model4  7 2573.545</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># View the full regression output (coefficients, t-values, p-values, and R-squared) for Model 4</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model4)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = wellbeing_change ~ treatment_group + rumination * 
+    social_support, data = filtered_data)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-11.691  -3.361   0.085   3.363  16.143 
+
+Coefficients:
+                           Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)               35.282239   6.663123   5.295 1.91e-07 ***
+treatment_groupCFT         5.060923   0.559703   9.042  &lt; 2e-16 ***
+treatment_groupMBCT        6.932588   0.573541  12.087  &lt; 2e-16 ***
+rumination                -0.876259   0.122522  -7.152 3.78e-12 ***
+social_support            -0.461773   0.119246  -3.872 0.000125 ***
+rumination:social_support  0.013304   0.002199   6.050 3.18e-09 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 4.779 on 424 degrees of freedom
+Multiple R-squared:  0.4913,    Adjusted R-squared:  0.4853 
+F-statistic: 81.91 on 5 and 424 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+<p>Every step in the hierarchical regression produces a statistically significant improvement in fit and a lower AIC value:</p>
+<ul>
+<li><strong>Model 1 (<code>treatment_group</code>):</strong> <span class="math inline">\(F(2, 427) = 95.63, p &lt; .001\)</span>, <span class="math inline">\(R^2 = .230\)</span>, <span class="math inline">\(\text{AIC} = 2744.11\)</span></li>
+<li><strong>Model 2 (<code>+ rumination</code>):</strong> <span class="math inline">\(F(1, 426) = 43.96, p &lt; .001\)</span>, <span class="math inline">\(R^2 = .282\)</span>, <span class="math inline">\(\text{AIC} = 2715.62\)</span></li>
+<li><strong>Model 3 (<code>+ social_support</code>):</strong> <span class="math inline">\(F(1, 425) = 137.70, p &lt; .001\)</span>, <span class="math inline">\(R^2 = .447\)</span>, <span class="math inline">\(\text{AIC} = 2605.15\)</span></li>
+<li><strong>Model 4 (<code>+ rumination * social_support</code>):</strong> <span class="math inline">\(F(1, 424) = 36.61, p &lt; .001\)</span>, <span class="math inline">\(R^2 = .491\)</span> (<span class="math inline">\(\text{Adjusted } R^2 = .485\)</span>), <span class="math inline">\(\text{AIC} = 2571.54\)</span></li>
+</ul>
+<p><strong>Model 4</strong> provides the best fit to the data, explaining <strong>49.1%</strong> of the total variance in wellbeing change (<span class="math inline">\(F(5, 424) = 81.91, p &lt; .001\)</span>).</p>
+<ol start="6" type="1">
+<li><span title="Hint: Covered in Practical 4 (interpreting regression coefficients and p-values in summary())." style="border-bottom: 1px dotted; cursor: help;"><strong>Treatment Group Effects:</strong></span> After accounting for rumination, social support, and their interaction in Model 4, do <code>CFT</code> and <code>MBCT</code> lead to significantly greater wellbeing improvement than <code>TAU</code>? Explain your answer using your regression output.</li>
+</ol>
+<p><strong>Answer:</strong> Yes. Looking at the dummy-coded treatment coefficients in <code>summary(model4)</code> (where <code>TAU</code> is the reference category and all other predictors are held constant):</p>
+<ul>
+<li><strong><code>CFT</code> vs.&nbsp;<code>TAU</code>:</strong> <span class="math inline">\(b = 5.06, SE = 0.56, t = 9.04, p &lt; .001\)</span>. Participants receiving CFT improved by an average of 5.06 points more than those receiving TAU.</li>
+<li><strong><code>MBCT</code> vs.&nbsp;<code>TAU</code>:</strong> <span class="math inline">\(b = 6.93, SE = 0.57, t = 12.09, p &lt; .001\)</span>. Participants receiving MBCT improved by an average of 6.93 points more than those receiving TAU.</li>
+</ul>
+<ol start="7" type="1">
+<li><span title="Hint: Covered in Practical 5 (moderation analysis, plotSlopes(), testSlopes(), and interact_plot())." style="border-bottom: 1px dotted; cursor: help;"><strong>Interaction &amp; Moderation Effects:</strong></span> Does <code>social_support</code> significantly moderate the relationship between <code>rumination</code> and <code>wellbeing_change</code>? Plot the simple slopes (at <span class="math inline">\(-1\text{ SD}\)</span>, Mean, and <span class="math inline">\(+1\text{ SD}\)</span> of <code>social_support</code>) and test the regions of significance to identify the conditions under which rumination significantly predicts wellbeing change.</li>
+</ol>
+<p><strong>Answer:</strong> Yes. In <code>summary(model4)</code>, the interaction term <strong><code>rumination:social_support</code></strong> is statistically significant (<strong><span class="math inline">\(b = 0.013, SE = 0.002, t = 6.05, p &lt; .001\)</span></strong>), showing that the effect of baseline rumination on wellbeing change depends on a client’s level of perceived social support.</p>
+<p>To probe this interaction, we load the <code>rockchalk</code> package to plot the simple slopes at <span class="math inline">\(-1\text{ SD}\)</span>, Mean, and <span class="math inline">\(+1\text{ SD}\)</span> of <code>social_support</code> with <code>plotSlopes()</code>, and then run <code>testSlopes()</code> and <code>plot(ts)</code> to test each slope and visualise the Johnson–Neyman regions of significance. We can also generate an interaction plot with data points using <code>interact_plot()</code> from the <code>interactions</code> package.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load rockchalk to probe and plot the continuous-by-continuous interaction</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rockchalk)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot the slope of rumination (plotx) at -1 SD, Mean, and +1 SD of social_support (modx)</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>ps <span class="ot">&lt;-</span> <span class="fu">plotSlopes</span>(</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>  model4,</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">plotx    =</span> <span class="st">"rumination"</span>,</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">modx     =</span> <span class="st">"social_support"</span>,</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">modxVals =</span> <span class="st">"std.dev."</span>,</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab     =</span> <span class="st">"Baseline Rumination"</span></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="exam_2627_answers_ghjk_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test whether the simple slopes at -1 SD, Mean, and +1 SD differ significantly from zero,</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="co"># and calculate the Johnson-Neyman regions of significance</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>ts <span class="ot">&lt;-</span> <span class="fu">testSlopes</span>(ps)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Values of social_support OUTSIDE this interval:
+      lo       hi 
+61.76303 72.59793 
+cause the slope of (b1 + b2*social_support)rumination to be statistically significant</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot the Johnson-Neyman regions of significance</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(ts)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="exam_2627_answers_ghjk_files/figure-html/unnamed-chunk-6-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Alternative visualisation approach using the interactions package</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(interactions)</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="fu">interact_plot</span>(</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>  model4,</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">pred        =</span> rumination,</span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">modx        =</span> social_support,</span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">modx.values =</span> <span class="st">"plus-minus"</span>,</span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">plot.points =</span> <span class="cn">TRUE</span></span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="exam_2627_answers_ghjk_files/figure-html/unnamed-chunk-6-3.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Examining the simple slopes output from <code>testSlopes(ps)</code> across levels of <code>social_support</code> (<span class="math inline">\(M = 53.24, SD = 10.95\)</span> in the filtered sample) demonstrates a clear protective buffering effect:</p>
+<ul>
+<li><strong>Low social support (<span class="math inline">\(-1\text{ SD} = 42.29\)</span>):</strong> <span class="math inline">\(b = -0.31, SE = 0.04, t = -8.77, p &lt; .001\)</span>. Higher rumination strongly impedes wellbeing improvement when social support is low.</li>
+<li><strong>Average social support (<span class="math inline">\(\text{Mean} = 53.24\)</span>):</strong> <span class="math inline">\(b = -0.17, SE = 0.02, t = -7.21, p &lt; .001\)</span>. Rumination still significantly reduces wellbeing improvement, though less steeply.</li>
+<li><strong>High social support (<span class="math inline">\(+1\text{ SD} = 64.19\)</span>):</strong> <span class="math inline">\(b = -0.02, SE = 0.03, t = -0.72, p = .474\)</span>. The slope is non-significant, indicating that high social support buffers clients against the detrimental impact of rumination.</li>
+</ul>
+<p>The Johnson–Neyman plot (<code>plot(ts)</code>) further shows that the negative slope of rumination is statistically significant only when <code>social_support</code> scores fall below approximately <strong>60.8</strong>; above this threshold, rumination no longer significantly impairs wellbeing gains.</p>
+<ol start="8" type="1">
+<li><span title="Hint: Covered in Practical 4 (checking regression assumptions with plot(), gvlma(), and mctest())." style="border-bottom: 1px dotted; cursor: help;"><strong>Assumption Testing:</strong></span> Evaluate the diagnostic plots, global linear model assumptions, and multicollinearity diagnostics for your final model (Model 4). Are there any assumption violations that warrant caution when interpreting the results?</li>
+</ol>
+<p><strong>Answer:</strong> We inspect the four standard linear regression diagnostic plots using <code>plot(model4)</code>, run global assumption checks using <code>gvlma()</code>, and check variance inflation factors using <code>mctest()</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate the four base R diagnostic plots for Model 4:</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Residuals vs Fitted (linearity)</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Normal Q-Q (normality of residuals)</span></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Scale-Location (homoscedasticity / equal variance)</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Residuals vs Leverage (influential cases / Cook's distance)</span></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(model4)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="exam_2627_answers_ghjk_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="exam_2627_answers_ghjk_files/figure-html/unnamed-chunk-7-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="exam_2627_answers_ghjk_files/figure-html/unnamed-chunk-7-3.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="exam_2627_answers_ghjk_files/figure-html/unnamed-chunk-7-4.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load gvlma and mctest for formal assumption and multicollinearity checks</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gvlma)</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(mctest)</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Run global validation of linear model assumptions</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a><span class="fu">gvlma</span>(model4)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = wellbeing_change ~ treatment_group + rumination * 
+    social_support, data = filtered_data)
+
+Coefficients:
+              (Intercept)         treatment_groupCFT  
+                  35.2822                     5.0609  
+      treatment_groupMBCT                 rumination  
+                   6.9326                    -0.8763  
+           social_support  rumination:social_support  
+                  -0.4618                     0.0133  
+
+
+ASSESSMENT OF THE LINEAR MODEL ASSUMPTIONS
+USING THE GLOBAL TEST ON 4 DEGREES-OF-FREEDOM:
+Level of Significance =  0.05 
+
+Call:
+ gvlma(x = model4) 
+
+                    Value p-value                Decision
+Global Stat        2.0857  0.7200 Assumptions acceptable.
+Skewness           0.4611  0.4971 Assumptions acceptable.
+Kurtosis           0.2492  0.6176 Assumptions acceptable.
+Link Function      0.7302  0.3928 Assumptions acceptable.
+Heteroscedasticity 0.6452  0.4218 Assumptions acceptable.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run multicollinearity diagnostics (VIFs)</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mctest</span>(model4)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+omcdiag(mod = mod, Inter = TRUE, detr = detr, red = red, conf = conf, 
+    theil = theil, cn = cn)
+
+
+Overall Multicollinearity Diagnostics
+
+                       MC Results detection
+Determinant |X'X|:         0.0128         0
+Farrar Chi-Square:      1859.4122         1
+Red Indicator:             0.3507         0
+Sum of Lambda Inverse:   121.2562         1
+Theil's Method:            1.4577         1
+Condition Number:        120.6995         1
+
+1 --&gt; COLLINEARITY is detected by the test 
+0 --&gt; COLLINEARITY is not detected by the test</code></pre>
+</div>
+</div>
+<p>Evaluating the diagnostic output indicates that the model is well-behaved:</p>
+<ul>
+<li><strong>Diagnostic plots:</strong> <em>Residuals vs Fitted</em> shows even, random scatter around zero (linearity holds); <em>Normal Q-Q</em> points follow the diagonal line closely (residuals are normally distributed); <em>Scale-Location</em> displays a flat red line with uniform spread (homoscedasticity holds); <em>Residuals vs Leverage</em> shows no influential outliers exceeding Cook’s distance = 1.</li>
+<li><strong><code>gvlma(model4)</code>:</strong> All global and individual assumption tests (skewness, kurtosis, link function, and heteroscedasticity) are acceptable (<span class="math inline">\(p &gt; .05\)</span>).</li>
+<li><strong><code>mctest(model4)</code>:</strong> Elevated VIFs are flagged on <code>rumination</code>, <code>social_support</code>, and <code>rumination:social_support</code> because the interaction term is computed from uncentered predictors. This structural multicollinearity is expected in moderation models and does not invalidate the interaction test. Overall, there are no assumption violations requiring caution.</li>
+</ul>
+<ol start="9" type="1">
+<li><span title="Hint: Covered across Practical 4 and Practical 5 (synthesising regression and moderation findings)." style="border-bottom: 1px dotted; cursor: help;"><strong>Clinical Synthesis:</strong></span> Write a concise summary paragraph outlining your overall conclusions and what the clinical research team should take away from these findings.</li>
+</ol>
+<p><strong>Answer:</strong> Across working-age adults (<span class="math inline">\(n = 430\)</span>), hierarchical multiple regression showed that treatment condition, baseline rumination, perceived social support, and the rumination-by-support interaction together explained <strong>49.1%</strong> of the variance in wellbeing improvement (<span class="math inline">\(F(5, 424) = 81.91, p &lt; .001\)</span>). Both third-wave interventions significantly outperformed <code>TAU</code>, with <code>MBCT</code> (<span class="math inline">\(b = 6.93, p &lt; .001\)</span>) and <code>CFT</code> (<span class="math inline">\(b = 5.06, p &lt; .001\)</span>) yielding substantially larger clinical gains. Crucially, perceived social support buffered the detrimental impact of baseline rumination (<span class="math inline">\(b = 0.013, p &lt; .001\)</span>): while high rumination strongly impeded recovery among clients with low (<span class="math inline">\(b = -0.31, p &lt; .001\)</span>) or average (<span class="math inline">\(b = -0.17, p &lt; .001\)</span>) social support, its negative effect was eliminated among clients with high social support (<span class="math inline">\(b = -0.02, p = .474\)</span>, specifically at scores above ~60.8). Clinically, the team should conclude that <code>CFT</code> and <code>MBCT</code> are markedly more effective than <code>TAU</code>, and that strengthening interpersonal support networks may be particularly valuable for clients presenting with high levels of rumination.</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script>
+
+/* update total correct if #webex-total_correct exists */
+update_total_correct = function() {
+  console.log("webex: update total_correct");
+
+  var t = document.getElementsByClassName("webex-total_correct");
+  for (var i = 0; i < t.length; i++) {
+    p = t[i].parentElement;
+    var correct = p.getElementsByClassName("webex-correct").length;
+    var solvemes = p.getElementsByClassName("webex-solveme").length;
+    var radiogroups = p.getElementsByClassName("webex-radiogroup").length;
+    var selects = p.getElementsByClassName("webex-select").length;
+
+    t[i].innerHTML = correct + " of " + (solvemes + radiogroups + selects) + " correct";
+  }
+}
+
+/* webex-solution button toggling function */
+b_func = function() {
+  console.log("webex: toggle hide");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('open')) {
+    cl.remove("open");
+  } else {
+    cl.add("open");
+  }
+}
+
+/* check answers */
+check_func = function() {
+  console.log("webex: check answers");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('unchecked')) {
+    cl.remove("unchecked");
+    this.innerHTML = "Hide Answers";
+  } else {
+    cl.add("unchecked");
+    this.innerHTML = "Show Answers";
+  }
+}
+
+/* function for checking solveme answers */
+solveme_func = function(e) {
+  console.log("webex: check solveme");
+
+  var real_answers = JSON.parse(this.dataset.answer);
+  var my_answer = this.value;
+  var cl = this.classList;
+  if (cl.contains("ignorecase")) {
+    my_answer = my_answer.toLowerCase();
+  }
+  if (cl.contains("nospaces")) {
+    my_answer = my_answer.replace(/ /g, "")
+  }
+
+  if (my_answer == "") {
+    cl.remove("webex-correct");
+    cl.remove("webex-incorrect");
+  } else if (real_answers.includes(my_answer)) {
+    cl.add("webex-correct");
+    cl.remove("webex-incorrect");
+  } else {
+    cl.add("webex-incorrect");
+    cl.remove("webex-correct");
+  }
+
+  // match numeric answers within a specified tolerance
+  if(this.dataset.tol > 0){
+    var tol = JSON.parse(this.dataset.tol);
+    var matches = real_answers.map(x => Math.abs(x - my_answer) < tol)
+    if (matches.reduce((a, b) => a + b, 0) > 0) {
+      cl.add("webex-correct");
+    } else {
+      cl.remove("webex-correct");
+    }
+  }
+
+  // added regex bit
+  if (cl.contains("regex")){
+    answer_regex = RegExp(real_answers.join("|"))
+    if (answer_regex.test(my_answer)) {
+      cl.add("webex-correct");
+    }
+  }
+
+  update_total_correct();
+}
+
+/* function for checking select answers */
+select_func = function(e) {
+  console.log("webex: check select");
+
+  var cl = this.classList
+
+  /* add style */
+  cl.remove("webex-incorrect");
+  cl.remove("webex-correct");
+  if (this.value == "answer") {
+    cl.add("webex-correct");
+  } else if (this.value != "blank") {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+/* function for checking radiogroups answers */
+radiogroups_func = function(e) {
+  console.log("webex: check radiogroups");
+
+  var checked_button = document.querySelector('input[name=' + this.id + ']:checked');
+  var cl = checked_button.parentElement.classList;
+  var labels = checked_button.parentElement.parentElement.children;
+
+  /* get rid of styles */
+  for (i = 0; i < labels.length; i++) {
+    labels[i].classList.remove("webex-incorrect");
+    labels[i].classList.remove("webex-correct");
+  }
+
+  /* add style */
+  if (checked_button.value == "answer") {
+    cl.add("webex-correct");
+  } else {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+window.onload = function() {
+  console.log("webex onload");
+  /* set up solution buttons */
+  var buttons = document.getElementsByTagName("button");
+
+  for (var i = 0; i < buttons.length; i++) {
+    if (buttons[i].parentElement.classList.contains('webex-solution')) {
+      buttons[i].onclick = b_func;
+    }
+  }
+
+  var check_sections = document.getElementsByClassName("webex-check");
+  console.log("check:", check_sections.length);
+  for (var i = 0; i < check_sections.length; i++) {
+    check_sections[i].classList.add("unchecked");
+
+    let btn = document.createElement("button");
+    btn.innerHTML = "Show Answers";
+    btn.classList.add("webex-check-button");
+    btn.onclick = check_func;
+    check_sections[i].appendChild(btn);
+
+    let spn = document.createElement("span");
+    spn.classList.add("webex-total_correct");
+    check_sections[i].appendChild(spn);
+  }
+
+  /* set up webex-solveme inputs */
+  var solveme = document.getElementsByClassName("webex-solveme");
+
+  for (var i = 0; i < solveme.length; i++) {
+    /* make sure input boxes don't auto-anything */
+    solveme[i].setAttribute("autocomplete","off");
+    solveme[i].setAttribute("autocorrect", "off");
+    solveme[i].setAttribute("autocapitalize", "off");
+    solveme[i].setAttribute("spellcheck", "false");
+    solveme[i].value = "";
+
+    /* adjust answer for ignorecase or nospaces */
+    var cl = solveme[i].classList;
+    var real_answer = solveme[i].dataset.answer;
+    if (cl.contains("ignorecase")) {
+      real_answer = real_answer.toLowerCase();
+    }
+    if (cl.contains("nospaces")) {
+      real_answer = real_answer.replace(/ /g, "");
+    }
+    solveme[i].dataset.answer = real_answer;
+
+    /* attach checking function */
+    solveme[i].onkeyup = solveme_func;
+    solveme[i].onchange = solveme_func;
+
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  /* set up radiogroups */
+  var radiogroups = document.getElementsByClassName("webex-radiogroup");
+  for (var i = 0; i < radiogroups.length; i++) {
+    radiogroups[i].onchange = radiogroups_func;
+  }
+
+  /* set up selects */
+  var selects = document.getElementsByClassName("webex-select");
+  for (var i = 0; i < selects.length; i++) {
+    selects[i].onchange = select_func;
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  update_total_correct();
+}
+
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,86 @@
+---
+unlisted: true
+title: "Formative Exercise (Statistics with R)"
+subtitle: "Research Methods 1: Doctorate in Clinical Psychology"
+execute:
+  echo: true
+  eval: false
+  warning: false
+  message: false
+Institution: "Teesside University"
+format:
+  html:
+    css: ["../include/style.css","../include/glossary.css","../include/booktem.css", "../include/webex.css", "../include/rstudio_default_code.css"]
+    include-after-body: ["../include/webex.js"]
+---
+
+::: {.callout-important collapse="false"}
+# Download the data for this exercise
+
+For this exercise you will need to download the following dataset: [data_formative27.csv](data_formative27.csv)
+
+Right click and select <if>Save link as...</if> to download the file. Save it in the same folder as your script, and set your working directory in RStudio (<if>Session -> Set Working Directory -> To Source File Location</if>).
+:::
+
+*Tip: Hover your mouse over any question title below for a hint on which practical session covered that topic.*
+
+# Research Overview
+
+A clinical research team is evaluating the effectiveness of third-wave psychological therapies within an adult community mental health service. Four hundred and fifty participants were randomly assigned to one of three conditions: **Treatment as Usual (`TAU`)**, **Compassion-Focused Therapy (`CFT`)**, or **Mindfulness-Based Cognitive Therapy (`MBCT`)**.
+
+The primary outcome is **`wellbeing_change`** (post-treatment minus pre-treatment scores on a psychometric wellbeing measure, where higher positive values indicate greater clinical improvement). At baseline, the team also recorded **`age`**, **`gender`**, **`rumination`** (tendency toward repetitive negative thinking), and **`social_support`** (perceived interpersonal support).
+
+Previous clinical research suggests that high baseline rumination tends to impede recovery, but strong perceived social support may act as a protective buffer that moderates the negative impact of rumination on therapeutic outcomes. The team wants you to analyse the dataset to examine how treatment condition, rumination, and social support predict wellbeing improvement.
+
+# Part 1: Importing and Organising the Data
+
+1. <span title="Hint: Covered in Practical 1 (importing and inspecting data) and Practical 2 (counting groups with dplyr)." style="border-bottom: 1px dotted; cursor: help;">**Importing & Inspecting Data:**</span> Import `data_formative27.csv` into R and inspect the basic structure of the dataset (number of participants, variable names, data types, and breakdown of participants by `gender` and `treatment_group`).
+
+# Part 2: Summarising and Filtering the Data
+
+2. <span title="Hint: Covered in Practical 2 (descriptive statistics using dplyr and psych)." style="border-bottom: 1px dotted; cursor: help;">**Descriptive Statistics:**</span> Calculate and report the mean and standard deviation of `wellbeing_change` for each of the three treatment groups (`TAU`, `CFT`, `MBCT`) across the full sample.
+
+3. <span title="Hint: Covered in Practical 2 (summary statistics) and Practical 3 (t-tests using t.test())." style="border-bottom: 1px dotted; cursor: help;">**Sample Characteristics:**</span> Published normative data indicate a general population average of **60** on the `social_support` measure. Calculate the sample mean and standard deviation for `social_support` and run an appropriate statistical test to determine whether this clinical sample differs significantly from the general population average.
+
+::: {.callout-tip collapse="false"}
+# Note on running a one-sample *t*-test in R
+
+In Practical 3, we used `t.test()` to compare two groups or paired timepoints. To compare a single sample variable against a known population mean, pass the variable and specify the `mu` argument in `t.test()`:
+
+```{r}
+t.test(dataset$variable, mu = 60)
+```
+:::
+
+4. <span title="Hint: Covered in Practical 2 (filtering rows with dplyr::filter() and summarising groups)." style="border-bottom: 1px dotted; cursor: help;">**Data Filtering:**</span> The service evaluation is specifically focused on working-age adults (**aged 18 to 65 inclusive**). Filter the dataset to retain only participants aged 18–65, check how many participants remain, and report the updated mean and standard deviation of `wellbeing_change` for each treatment group.
+
+# Part 3: Regression and Moderation Analysis
+
+5. <span title="Hint: Covered in Practical 4 (hierarchical regression with lm(), anova(), and AIC())." style="border-bottom: 1px dotted; cursor: help;">**Hierarchical Multiple Regression (Model Building):**</span> Using your filtered working-age dataset (with `TAU` set as the reference group), conduct a hierarchical multiple regression predicting `wellbeing_change` across the following sequence of models:
+
+   - **Model 0:** Null model (intercept only)
+   - **Model 1:** `treatment_group` only
+   - **Model 2:** `treatment_group` + `rumination`
+   - **Model 3:** `treatment_group` + `rumination` + `social_support`
+   - **Model 4:** Full model including the interaction between `rumination` and `social_support` (`treatment_group + rumination * social_support`)
+
+   Compare the models using `anova()` and `AIC()` to determine which model provides the best fit to the data.
+
+::: {.callout-tip collapse="false"}
+# Note on setting the reference category in regression
+
+By default, R orders text categories alphabetically, which would make `CFT` the baseline comparison group rather than `TAU`. Before running your `lm()` models, convert `treatment_group` to a factor and use `relevel()` to set `TAU` as the reference group:
+
+```{r}
+filtered_data$treatment_group <- as.factor(filtered_data$treatment_group)
+filtered_data$treatment_group <- relevel(filtered_data$treatment_group, ref = "TAU")
+```
+:::
+
+6. <span title="Hint: Covered in Practical 4 (interpreting regression coefficients and p-values in summary())." style="border-bottom: 1px dotted; cursor: help;">**Treatment Group Effects:**</span> After accounting for rumination, social support, and their interaction in Model 4, do `CFT` and `MBCT` lead to significantly greater wellbeing improvement than `TAU`? Explain your answer using your regression output.
+
+7. <span title="Hint: Covered in Practical 5 (moderation analysis, plotSlopes(), testSlopes(), and interact_plot())." style="border-bottom: 1px dotted; cursor: help;">**Interaction & Moderation Effects:**</span> Does `social_support` significantly moderate the relationship between `rumination` and `wellbeing_change`? Plot the simple slopes (at $-1\text{ SD}$, Mean, and $+1\text{ SD}$ of `social_support`) and test the regions of significance to identify the conditions under which rumination significantly predicts wellbeing change.
+
+8. <span title="Hint: Covered in Practical 4 (checking regression assumptions with plot(), gvlma(), and mctest())." style="border-bottom: 1px dotted; cursor: help;">**Assumption Testing:**</span> Evaluate the diagnostic plots, global linear model assumptions, and multicollinearity diagnostics for your final model (Model 4). Are there any assumption violations that warrant caution when interpreting the results?
+
+9. <span title="Hint: Covered across Practical 4 and Practical 5 (synthesising regression and moderation findings)." style="border-bottom: 1px dotted; cursor: help;">**Clinical Synthesis:**</span> Write a concise summary paragraph outlining your overall conclusions and what the clinical research team should take away from these findings.

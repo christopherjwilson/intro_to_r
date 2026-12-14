@@ -3,10 +3,11 @@
 ::: callout-tip
 ## At the end of this chapter, you will be able to:
 
-- Describe the ggplot "grammar of visualisation": coordinates and geoms
-- Write a graph function to display multiple variables on a plot
-- Amend the titles and legends of a plot
-- Save plots in PDF or image formats
+- Describe the ggplot "grammar of visualisation": coordinates, aesthetics, and geoms
+- Write a graph function to display multiple variables on a plot using colour, size, shape, and facets
+- Amend the titles, subtitles, legends, and themes of a plot
+- Build publication-ready plots displaying error bars, distributions, and regression slopes
+- Save plots in PDF or image formats using `ggsave()`
 :::
 
 <iframe src="https://teesside.cloud.panopto.eu/Panopto/Pages/Embed.aspx?id=be7697ca-97d7-40d1-8a58-af4100ff0c16&amp;autoplay=false&amp;offerviewer=true&amp;showtitle=true&amp;showbrand=true&amp;captions=false&amp;interactivity=all" height="338" width="600" style="border: 1px solid #464646;" allowfullscreen allow="autoplay" aria-label="Panopto Embedded Video Player" aria-description="Plots with GGPlot in R">
@@ -18,9 +19,31 @@ library(readr)
 studentData <- as.data.frame(read_csv("datasets/studentData.csv"))
 ```
 
+## The dataset used in this chapter
+
+The examples in this chapter use **`studentData`**, which contains information on students across different study routes, study habits, and grades:
+
+| Variable | Type | Description |
+| :--- | :--- | :--- |
+| `grades` | Continuous | Student assessment grade |
+| `hoursOfStudy` | Continuous | Weekly hours spent studying |
+| `route` | Categorical | Programme pathway / study route |
+| `satisfactionLevel` | Continuous | Self-reported course satisfaction score |
+| `hasDepdendants` | Categorical | Whether the student has dependants |
+
+Before building any plots, it is good practice to inspect the first few rows of the dataset using `head()`:
+
+```{r}
+head(studentData)
+```
+
 ## The "grammar of visualisation" with ggplot
 
-With ggplot, graphs are made up of 3 components: - A dataset - A coordinate system (e.g., the X and Y axes) - Visual marks to represent data **(geoms)**
+With ggplot, graphs are made up of 3 components:
+
+- A dataset
+- A coordinate system (e.g., the X and Y axes)
+- Visual marks to represent data **(geoms)**
 
 ```{r  out.width = "100%", echo=F}
 
@@ -71,7 +94,6 @@ ggplot(data=studentData, aes(x=grades,y=hoursOfStudy, color = route)) + #<1>
 ```
 
 1.  The `color` aesthetic is mapped to the `route` variable in the main `ggplot()` function.
-
 2.  The `geom_point()` function is used to represent the data points visually and it takes its colour from the main `ggplot()` function.
 
 ```{r echo=T}
@@ -94,7 +116,6 @@ ggplot(data=studentData, aes(x=grades,y=hoursOfStudy, size = satisfactionLevel, 
 ```
 
 1.  The `size` aesthetic is mapped to the `satisfactionLevel` variable in the main `ggplot()` function.
-
 2.  The `geom_point()` function is used to represent the data points visually and it takes its size from the main `ggplot()` function.
 
 ### Example: assigning a variable to shape
@@ -107,8 +128,13 @@ ggplot(data=studentData, aes(x=grades,y=hoursOfStudy, size = satisfactionLevel, 
 ```
 
 1.  The `shape` aesthetic is mapped to the `hasDepdendants` variable in the main `ggplot()` function.
-
 2.  The `geom_point()` function is used to represent the data points visually and it takes its shape from the main `ggplot()` function.
+
+::: callout-note
+## Avoiding visual clutter
+
+Mapping too many aesthetics onto a single scatter plot can make points overlap and become difficult to read. Later in this chapter, we will see how **facets** allow you to split subgroups into clean, separate panels.
+:::
 
 ## Different types of geoms: bar charts
 
@@ -154,24 +180,74 @@ ggplot(data=studentData, aes(x = route, y = hoursOfStudy)) +
 
 In the above code, we use the `stat_summary()` function to calculate the mean number of hours of study for each route. We specify that we want to calculate the mean using the `fun = mean` argument, and we specify that we want to create a bar chart using the `geom = "col"` argument.
 
-## Changing the titles and legends of a plot
+## Changing the titles, subtitles, and legends of a plot
 
-You can change the titles and legends of a plot using the `labs()` function. This function allows you to change the title of the plot, the titles of the X and Y axes, and the legend title.
+Raw variable names (such as `route` or `meanHours`) are rarely suitable for readers. You can change the titles, subtitles, axis labels, captions, and legend titles of a plot using the `labs()` function.
 
 ```{r}
 studentData %>%
   group_by(route) %>%
   summarise(meanHours = mean(hoursOfStudy)) %>%
-  ggplot(aes(x = route, y = meanHours)) +
+  ggplot(aes(x = route, y = meanHours, fill = route)) +
   geom_col() +
   labs(title = "Mean hours of study by route",
+       subtitle = "Comparison across student programme pathways",
        x = "Route",
        y = "Mean hours of study",
+       fill = "Study Route",
        caption = "Source: Student data")
 
 ```
 
-In the above code, we use the `labs()` function to change the title of the plot to "Mean hours of study by route", the title of the X axis to "Route", the title of the Y axis to "Mean hours of study", and the caption to "Source: Student data".
+In the above code, we map `fill = route` inside `aes()` so each bar is coloured by route, and use `labs()` to set the `title`, `subtitle`, `x` and `y` axis titles, legend title (`fill = "Study Route"`), and `caption`.
+
+### Customising legend position and visibility
+
+You can move or remove a legend using the `theme()` function and the `legend.position` argument (e.g., `"top"`, `"bottom"`, `"left"`, `"right"`, or `"none"`):
+
+```{r}
+studentData %>%
+  group_by(route) %>%
+  summarise(meanHours = mean(hoursOfStudy)) %>%
+  ggplot(aes(x = route, y = meanHours, fill = route)) +
+  geom_col() +
+  labs(title = "Mean hours of study by route",
+       x = "Route",
+       y = "Mean hours of study",
+       fill = "Study Route") +
+  theme(legend.position = "top")
+```
+
+::: callout-tip
+## Removing redundant legends
+
+When the X axis already labels each bar clearly, setting `theme(legend.position = "none")` removes duplicate legend information and gives the plot more breathing room.
+:::
+
+## Faceting: splitting plots into small multiples
+
+**Facets** allow you to split a single plot into separate panels (small multiples) for each level of a categorical variable. This is especially helpful when overlapping colours or shapes make a scatter plot crowded.
+
+- `facet_wrap(~ variable)` wraps panels for a single grouping variable
+- `facet_grid(row_variable ~ column_variable)` creates a two-dimensional grid across two categorical variables
+
+### Example: splitting by one variable with `facet_wrap()`
+
+```{r}
+ggplot(data = studentData, aes(x = grades, y = hoursOfStudy, color = route)) +
+  geom_point() +
+  facet_wrap(~ route) +
+  theme(legend.position = "none")
+```
+
+### Example: creating a 2D grid with `facet_grid()`
+
+```{r}
+ggplot(data = studentData, aes(x = grades, y = hoursOfStudy, color = route)) +
+  geom_point() +
+  facet_grid(hasDepdendants ~ route) +
+  theme(legend.position = "none")
+```
 
 ## Themes in ggplot
 
@@ -192,7 +268,101 @@ studentData %>%
 
 ```
 
-In the above code, we use the `theme_minimal()` function to change the appearance of the plot to a minimal theme. There are many other themes that you can use, such as `theme_light()`, `theme_dark()`, and `theme_bw()`.
+In the above code, we use the `theme_minimal()` function to change the appearance of the plot to a minimal theme. There are many other themes that you can use, such as `theme_classic()`, `theme_bw()`, and `theme_light()`. You can also pass `base_size` inside a theme function (for example, `theme_classic(base_size = 14)`) to increase text readability for reports and presentations.
+
+## Creating publication-ready plots
+
+When preparing figures for a psychology journal, dissertation, or clinical report, default exploratory plots usually need a few refinements:
+
+1.  **Show uncertainty and distributions, not just means:** Pair group means with error bars (`mean_se` or `mean_cl_normal`), or show full distributions using violin and box plots.
+2.  **Use colourblind-friendly palettes:** Replace default colours with `scale_fill_brewer(palette = "Set2")` or `scale_color_brewer(palette = "Dark2")`.
+3.  **Ensure readable typography:** Use `theme_classic(base_size = 14)` so axis titles and tick labels remain legible when scaled down in a document.
+4.  **Remove visual clutter:** Strip redundant legends, grey backgrounds, and raw variable names.
+
+Below are four common publication-ready plot formats used in psychology research.
+
+### Example 1: Bar chart of group means with error bars
+
+In psychology papers, bar charts of group means should always include error bars (such as $\pm 1\text{ SE}$ or $95\%\text{ CI}$) so readers can judge precision and overlap:
+
+```{r}
+ggplot(data = studentData, aes(x = route, y = hoursOfStudy, fill = route)) +
+  stat_summary(fun = mean, geom = "col", width = 0.6, color = "black") +
+  stat_summary(fun.data = mean_se, geom = "errorbar", width = 0.2) +
+  scale_fill_brewer(palette = "Set2") +
+  labs(
+    title    = "Mean Weekly Study Hours Across Programme Routes",
+    subtitle = "Error bars represent +/- 1 standard error of the mean",
+    x        = "Programme Route",
+    y        = "Mean Hours of Study per Week",
+    caption  = "Source: Student survey dataset"
+  ) +
+  theme_classic(base_size = 14) +
+  theme(legend.position = "none")
+```
+
+### Example 2: Violin and boxplot with individual data points
+
+Psychology journals increasingly recommend displaying **both summary statistics and raw score distributions** by layering `geom_violin()`, `geom_boxplot()`, and `geom_jitter()`:
+
+```{r}
+ggplot(data = studentData, aes(x = route, y = hoursOfStudy, fill = route)) +
+  geom_violin(alpha = 0.4, trim = FALSE) +
+  geom_boxplot(width = 0.15, fill = "white", outlier.shape = NA) +
+  geom_jitter(width = 0.1, alpha = 0.4, size = 1.8) +
+  scale_fill_brewer(palette = "Set2") +
+  labs(
+    title    = "Distribution of Study Hours by Programme Route",
+    subtitle = "Violin density, median/IQR boxplot, and individual student scores",
+    x        = "Programme Route",
+    y        = "Hours of Study per Week"
+  ) +
+  theme_classic(base_size = 14) +
+  theme(legend.position = "none")
+```
+
+### Example 3: Scatter plot with linear regression slopes and 95% CIs
+
+When reporting **correlation, regression, or moderation**, combine `geom_point()` with `geom_smooth(method = "lm", se = TRUE)` to display best-fit lines and $95\%$ confidence intervals:
+
+```{r}
+ggplot(data = studentData, aes(x = hoursOfStudy, y = grades, color = route, fill = route)) +
+  geom_point(alpha = 0.5, size = 2.2) +
+  geom_smooth(method = "lm", se = TRUE) +
+  scale_color_brewer(palette = "Dark2") +
+  scale_fill_brewer(palette = "Dark2") +
+  labs(
+    title    = "Weekly Study Hours Predict Assessment Grades Across Routes",
+    subtitle = "Linear regression lines with 95% confidence intervals",
+    x        = "Hours of Study per Week",
+    y        = "Assessment Grade",
+    color    = "Programme Route",
+    fill     = "Programme Route"
+  ) +
+  theme_classic(base_size = 14) +
+  theme(legend.position = "top")
+```
+
+### Example 4: Factorial / subgroup point-range plot
+
+For **ANOVA or factorial designs** (e.g., comparing `route` across `hasDepdendants`), `position_dodge()` places subgroup means and $95\%$ confidence intervals side-by-side without overlapping:
+
+```{r}
+ggplot(data = studentData, aes(x = route, y = hoursOfStudy, color = hasDepdendants, group = hasDepdendants)) +
+  stat_summary(fun = mean, geom = "point", size = 3.5, position = position_dodge(width = 0.3)) +
+  stat_summary(fun.data = mean_cl_normal, geom = "errorbar", width = 0.18, position = position_dodge(width = 0.3)) +
+  stat_summary(fun = mean, geom = "line", linewidth = 0.8, position = position_dodge(width = 0.3)) +
+  scale_color_brewer(palette = "Set1") +
+  labs(
+    title    = "Mean Study Hours by Programme Route and Dependant Status",
+    subtitle = "Points represent group means with 95% confidence intervals",
+    x        = "Programme Route",
+    y        = "Mean Hours of Study per Week",
+    color    = "Has Dependants"
+  ) +
+  theme_classic(base_size = 14) +
+  theme(legend.position = "top")
+```
 
 ## Saving plots in ggplot
 
@@ -231,4 +401,4 @@ It's easier just to set the working directory to the folder where you want to sa
 
 ## Summary
 
-In this chapter, you have learned how to create plots with ggplot in R. You have learned about the "grammar of visualisation" with ggplot, including the dataset, the coordinate system, and the visual marks that represent the data. You have learned how to write a graph function to display multiple variables on a plot, how to amend the titles and legends of a plot, and how to save plots in PDF or image formats.
+In this chapter, you have learned how to create plots with ggplot in R. You have learned about the "grammar of visualisation" with ggplot, including the dataset, the coordinate system, and the visual marks that represent the data. You have learned how to display multiple variables using aesthetics (`color`, `size`, `shape`) and facets (`facet_wrap()` and `facet_grid()`), how to customise titles, subtitles, legends, and themes, how to build publication-ready plots with error bars, distributions, and regression lines, and how to save plots in PDF or image formats using `ggsave()`.

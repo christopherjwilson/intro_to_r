@@ -1,5 +1,5 @@
 project:
-  type: book
+  type: website
   output-dir: docs
   resources:
     - "include/"
@@ -9,6 +9,7 @@ project:
   post-render:
     - "quarto render slides"
     - "quarto render practicals"
+    - "bash render_pdf.sh"
 
 book:
   title: "Introduction to R for Clinical Psychology"
@@ -27,6 +28,7 @@ book:
     - moderation.qmd
     - mediation.qmd
     - ggplot.qmd
+    - materials.qmd
 
 bibliography: references.bib
 

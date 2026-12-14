@@ -1,12 +1,30 @@
 #!/usr/bin/env bash
 set -e
 
-PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PORT=8080
+# Skip during single-chapter renders unless specific files were passed manually
+if [ "${QUARTO_PROJECT_RENDER_ALL:-1}" != "1" ] && [ "$#" -eq 0 ]; then
+  exit 0
+fi
 
-# 1. Start background static server from the docs directory
-echo "Starting local static server..."
-npx serve "$PROJECT_ROOT/docs" -l $PORT > /dev/null 2>&1 &
+# Ensure Node/npx is on PATH when triggered from RStudio or non-interactive shells
+if ! command -v npx >/dev/null 2>&1; then
+  export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+  export PATH="$HOME/.local/bin:/usr/local/bin:$PATH"
+fi
+
+if ! command -v npx >/dev/null 2>&1; then
+  echo "Error: npx not found on PATH ($PATH)." >&2
+  exit 1
+fi
+
+PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Pick a guaranteed-free port so leftover servers never cause 404s
+PORT=$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1]); s.close()')
+
+echo "Starting local static server on 127.0.0.1:$PORT..."
+python3 -m http.server "$PORT" --bind 127.0.0.1 --directory "$PROJECT_ROOT/docs" >/dev/null 2>&1 &
 SERVER_PID=$!
 
 cleanup() {
@@ -15,7 +33,17 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-sleep 1.5
+# Wait until the server is accepting connections and verify it stayed alive
+for _ in {1..20}; do
+  if ! kill -0 "$SERVER_PID" 2>/dev/null; then
+    echo "Error: Local HTTP server exited unexpectedly." >&2
+    exit 1
+  fi
+  if curl -s "http://127.0.0.1:$PORT" >/dev/null 2>&1; then
+    break
+  fi
+  sleep 0.25
+done
 
 export_pdf() {
   local html_file="$1"
@@ -30,15 +58,18 @@ export_pdf() {
     return 0
   fi
 
+  local encoded_subpath
+  encoded_subpath=$(python3 -c 'import urllib.parse, sys; print(urllib.parse.quote(sys.argv[1]))' "$html_subpath")
+
   echo "Exporting PDF: $output_pdf"
-  if npx decktape reveal --size 1920x1080 "http://localhost:$PORT/$html_subpath" "$output_pdf"; then
+  if npx decktape reveal --size 1920x1080 "http://127.0.0.1:$PORT/$encoded_subpath" "$output_pdf"; then
     echo "Done: $base_name"
   else
     echo "Warning: Failed to export $html_subpath — skipping."
   fi
 }
 
-# 2. If specific .qmd files were passed, render them first; otherwise export all HTMLs in docs/slides
+# Render specific .qmd arguments if passed; otherwise export all decks in docs/slides/
 if [ "$#" -gt 0 ]; then
   for input_path in "$@"; do
     rel_path="${input_path#$PROJECT_ROOT/}"
@@ -52,7 +83,12 @@ if [ "$#" -gt 0 ]; then
     export_pdf "$PROJECT_ROOT/docs/$dir_name/$base_name.html"
   done
 else
-  echo "No specific files passed — exporting all RevealJS decks in docs/slides/..."
+  if [ ! -d "$PROJECT_ROOT/docs/slides" ]; then
+    echo "No docs/slides directory found — nothing to export."
+    exit 0
+  fi
+
+  echo "Exporting all RevealJS decks in docs/slides/..."
   while IFS= read -r -d '' html_file; do
     echo "----------------------------------------------------"
     export_pdf "$html_file"

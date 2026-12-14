@@ -19,7 +19,6 @@ format:
     mermaid:
       theme: neutral
 revealjs-plugins:
-  - studio-ui
   - drop
 title: "Clinically significant and reliable change"
 subtitle: DClin Research Methods 1
@@ -28,24 +27,6 @@ institute: Teesside University
 logo: "logo.jpg"
 csl: apa.csl
 ---
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ## Overview
 
@@ -63,30 +44,7 @@ csl: apa.csl
   - Single-case ($N = 1$) and long-term conditions
 :::
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 # Part 1: Introductory concepts
-
-
-
-
-
 
 ## Measuring therapeutic progress
 
@@ -99,24 +57,6 @@ csl: apa.csl
 - **The limitation:** Group averages can be statistically significant ($p < .05$) while hiding individual variation—some clients recover, some stay unchanged, and some deteriorate.
 - **The clinical question:** Did *this specific person* experience a change that is both **real** and **meaningful**?
 :::
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ## Clinically significant change: Conceptual assumptions
 
@@ -131,8 +71,6 @@ csl: apa.csl
 ::: {.fragment .fade-in-then-semi-out}
 3.  Post-therapy, successful treatment shifts the client into a **non-clinical ("functional") population** distribution.
 :::
-
-![](assets/Screenshot From 2026-12-11 08-23-54.png){.absolute top="270" left="528" width="864"}
 
 ## Visualising clinical vs. non-clinical distributions
 
@@ -161,47 +99,11 @@ ggplot(df_dist, aes(x = x, y = density, linetype = group)) +
   theme(legend.position = "none")
 ```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## Caveats and cautions
 
 - **"Normal" is statistical, not moral:** Defining recovery as a return to a "non-clinical" distribution can be reductionist and value-laden.
 - **Norms are culturally loaded:** Many psychometric norms were established on Western, educated, predominantly white samples—applying them uncritically risks universalism.
 - **Chronic / long-term conditions:** In conditions like chronic pain, psychosis, or brain injury, complete symptom elimination may not be the clinical goal.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ## Combining RCI and CSC: Four outcomes
 
@@ -212,24 +114,6 @@ ggplot(df_dist, aes(x = x, y = density, linetype = group)) +
 
 - Reliable change in the worsening direction is classified as **Deteriorated**.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## Modern R packages for CSC & RCI
 
 - Historically, R users used the <pkg>clinsig</pkg> package, which required extracting separate data vectors and lacked modern plotting/reporting features.
@@ -239,24 +123,6 @@ ggplot(df_dist, aes(x = x, y = density, linetype = group)) +
 ::: callout-note
 The clinicalsignificance package requires long-format data (one row per participant per timepoint). Use <func>pivot_longer()</func> from <pkg>tidyverse</pkg> to reshape wide pre/post data into long format.
 :::
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ## Modern R packages for CSC & RCI
 
@@ -322,24 +188,6 @@ gad_long <- gad_wide |>
   pivot_longer(cols = c(pre, post), names_to = "time", values_to = "gad7")
 ```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## Running `cs_combined()` {.scrollable}
 
 ```{r}
@@ -366,24 +214,6 @@ gad_results <- cs_combined(
 3.  Jacobson–Truax Criterion C (weighted midpoint between distributions).
 4.  `"lower"` indicates lower scores are better (`"higher"` if higher scores are better).
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ##  {.scrollable}
 
 ```{r}
@@ -408,24 +238,6 @@ gad_results <- cs_combined(
 summary(gad_results)
 ```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## Visualising the Jacobson–Truax plot
 
 ```{r}
@@ -437,24 +249,6 @@ summary(gad_results)
 plot(gad_results)
 ```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## Reading the plot & scoring direction
 
 - **Diagonal band:** Reliable Change Index boundaries. Points inside the diagonal corridor represent change within measurement error (**Unchanged**).
@@ -463,63 +257,9 @@ plot(gad_results)
   - When **lower scores are better** (e.g., GAD-7, PHQ-9), improvement is in the **bottom-right** quadrant (`better_is = "lower"`).
   - When **higher scores are better** (e.g., WEMWBS wellbeing), improvement is in the **top-left** quadrant (`better_is = "higher"`).
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 # Break & Part 1 Practice
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 # Part 2: Advanced concepts
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ## Three criteria for clinically significant change
 
@@ -542,24 +282,6 @@ Jacobson & Truax (1991) defined three ways to set the clinical cutoff:
     - Post-score is closer to the non-clinical mean than the clinical mean, weighted by both SDs.
 :::
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## Comparing Criteria A, B, and C
 
 | Criterion | Formula | Plain-English Meaning | Best Used When... |
@@ -567,24 +289,6 @@ Jacobson & Truax (1991) defined three ways to set the clinical cutoff:
 | **A** | $M_{\text{clin}} \pm 2SD_{\text{clin}}$ | *"No longer clearly clinical"* | Non-clinical norms are unavailable or inappropriate; improvement is the goal. |
 | **B** | $M_{\text{func}} \pm 2SD_{\text{func}}$ | *"Looks like the general population"* | High-stakes decisions or research where minimising false recovery claims is vital. |
 | **C** | $\frac{SD_{\text{clin}}M_{\text{func}} + SD_{\text{func}}M_{\text{clin}}}{SD_{\text{clin}} + SD_{\text{func}}}$ | *"Closer to non-clinical than clinical"* | **Default choice** when both distributions are well-characterised. |
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ## Multiple norms: Pool or pick?
 
@@ -595,48 +299,12 @@ Jacobson & Truax (1991) defined three ways to set the clinical cutoff:
 - **Option 2: Context-matched norms**
   - If culturally or clinically specific norms exist for your service population, prefer them over a generic pooled average—and justify your choice explicitly.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## Single cases ($N = 1$) and small samples
 
 - Standard RCI/CSC in <func>cs_combined()</func> estimates $M_{\text{clin}}$ and $SD_{\text{clin}}$ from your sample's pre-treatment scores.
 - With $N = 1$ (or very small service audits), you cannot estimate a distribution from the sample itself.
 - **Workaround:** Supply published pre-treatment baseline $M_{\text{clin}}$ and $SD_{\text{clin}}$ from a comparable trial/service and calculate RCI and Criterion C directly.
 - **Caveat:** This assumes your client matches the reference sample in severity, demographics, culture, and service setting.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ## Long-term conditions: When "normal" isn't the goal
 
@@ -646,24 +314,6 @@ Jacobson & Truax (1991) defined three ways to set the clinical cutoff:
   2.  **Humility:** Run CSC, but explicitly note that failing to cross a non-clinical cutoff does not equal treatment failure.
   3.  **Criterion A only:** Measure movement *out* of the clinical baseline without requiring entry into general-population norms.
   4.  **Benchmark a "new normal" (or use `cs_anchor()`):** Compare outcomes against post-treatment trial benchmarks—or evaluate against a **Minimal Important Difference (MID)**.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ## Benchmarking a "new normal" in R
 
@@ -689,24 +339,6 @@ pmp_cs <- cs_combined(
 )
 ```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## Take-home points
 
 ::: {.fragment .fade-in-then-semi-out}
@@ -721,24 +353,6 @@ pmp_cs <- cs_combined(
 3.  **Norms are assumptions, not neutral facts:** Always state and justify whose "normal" you are using.
 :::
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## Further Reading {.smaller}
 
 - Atkins, D. C., Bedics, J. D., McGlinchey, J. B., & Beauchaine, T. P. (2005). Assessing clinical significance: Does it matter which method we use? *Journal of Consulting and Clinical Psychology*, *73*, 982–989.
@@ -752,17 +366,3 @@ pmp_cs <- cs_combined(
 - Morley, S. (2018). *Single-case methods in clinical psychology: A practical guide*. Routledge.
 - Payne, R. W., & Jones, H. G. (1957). Statistics for the investigation of individual cases. *Journal of Clinical Psychology*, *13*(2), 115–121.
 - Wise, E. A. (2004). Methods for analyzing psychotherapy outcomes: A review of clinical significance, reliable change, and recommendations for future directions. *Journal of Personality Assessment*, *82*, 50–59.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
