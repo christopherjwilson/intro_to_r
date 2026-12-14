@@ -8,10 +8,10 @@ title: "Slides & Practical Exercises"
 
 build_table <- function(folder, include_pdf = FALSE) {
   target_dir <- if (dir.exists(folder)) folder else file.path("..", folder)
-  files <- sort(list.files(target_dir, pattern = "\\.qmd$", full.names = TRUE))
+  files <- list.files(target_dir, pattern = "\\.qmd$", full.names = TRUE)
   files <- files[basename(files) != "index.qmd"]
 
-  rows <- lapply(files, function(f) {
+  items <- lapply(files, function(f) {
     meta <- tryCatch(rmarkdown::yaml_front_matter(f), error = function(e) list())
     if (isTRUE(meta$unlisted)) return(NULL)
 
@@ -19,25 +19,60 @@ build_table <- function(folder, include_pdf = FALSE) {
     title <- if (!is.null(meta$title)) meta$title else stem
     html_link <- sprintf("[View HTML](%s/%s.html)", folder, stem)
 
-    if (include_pdf) {
+    row <- if (include_pdf) {
       pdf_link <- sprintf("[Download PDF](%s/%s.pdf)", folder, stem)
       sprintf("| %s | %s | %s |", title, html_link, pdf_link)
     } else {
       sprintf("| %s | %s |", title, html_link)
     }
+
+    list(title = title, row = row)
   })
 
-  rows <- unlist(rows)
-  if (length(rows) == 0) {
+  items <- Filter(Negate(is.null), items)
+  if (length(items) == 0) {
     cat("No materials available yet.\n\n")
     return(invisible(NULL))
   }
+
+  titles <- vapply(items, `[[`, character(1), "title")
+  rows   <- vapply(items, `[[`, character(1), "row")[order(tolower(titles))]
 
   if (include_pdf) {
     cat("| Topic | Slides (Web) | Slides (PDF) |\n| :--- | :--- | :--- |\n")
   } else {
     cat("| Practical | Worksheet |\n| :--- | :--- |\n")
   }
+  cat(paste(rows, collapse = "\n"), "\n\n")
+}
+
+build_scripts_table <- function(folder = "practicals/practical_scripts") {
+  target_dir <- if (dir.exists(folder)) folder else file.path("..", folder)
+  files <- list.files(target_dir, pattern = "\\.[Rr]$", full.names = TRUE)
+  files <- files[!startsWith(basename(files), "_")]
+
+  items <- lapply(files, function(f) {
+    fname <- basename(f)
+    first_line <- readLines(f, n = 1, warn = FALSE)
+    title <- if (length(first_line) > 0 && startsWith(trimws(first_line), "#")) {
+      sub("^#+\\s*", "", trimws(first_line))
+    } else {
+      tools::file_path_sans_ext(fname)
+    }
+
+    script_link <- sprintf("[Download Script](%s/%s)", folder, fname)
+    list(title = title, row = sprintf("| %s | %s |", title, script_link))
+  })
+
+  if (length(items) == 0) {
+    cat("No scripts available yet.\n\n")
+    return(invisible(NULL))
+  }
+
+  titles <- vapply(items, `[[`, character(1), "title")
+  rows   <- vapply(items, `[[`, character(1), "row")[order(tolower(titles))]
+
+  cat("| Session | R Script |\n| :--- | :--- |\n")
   cat(paste(rows, collapse = "\n"), "\n\n")
 }
 ```
@@ -56,4 +91,12 @@ build_table("slides", include_pdf = TRUE)
 #| echo: false
 #| results: asis
 build_table("practicals", include_pdf = FALSE)
+```
+
+## Practical Scripts
+
+```{r}
+#| echo: false
+#| results: asis
+build_scripts_table("practicals/practical_scripts")
 ```

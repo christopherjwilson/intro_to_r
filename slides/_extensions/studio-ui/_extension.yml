@@ -1,0 +1,8 @@
+title: Studio UI
+author: Local Studio
+version: 1.0.0
+contributes:
+  revealjs-plugins:
+    - name: StudioUI
+      script:
+        - studio-ui.js

@@ -1,5 +1,5 @@
 ---
-unlisted: true
+unlisted: false
 title: "Formative Exercise (Statistics with R)"
 subtitle: "Research Methods 1: Doctorate in Clinical Psychology"
 execute:
