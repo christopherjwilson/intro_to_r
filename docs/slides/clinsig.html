@@ -226,7 +226,7 @@ Dr Christopher Wilson (based on materials by Dr Alan Bowman)
 <ul>
 <li>Why move beyond <em>p</em>-values and group means?</li>
 <li>Reliable Change Index (RCI) vs.&nbsp;Clinically Significant Change (CSC)</li>
-<li>Running CSC/RCI in R with <pkg>clinicalsignificance</pkg> and <pkg>rciplot</pkg></li>
+<li>Running CSC/RCI in R with <pkg>clinicalsignificance</pkg></li>
 </ul></li>
 </ul>
 </div>
@@ -263,7 +263,7 @@ Dr Christopher Wilson (based on materials by Dr Alan Bowman)
 </div>
 <div class="callout-content">
 <ul>
-<li><strong>The limitation:</strong> Group averages can be statistically significant (<span class="math inline">\(p &lt; .05\)</span>) while hiding individual variation—some clients recover, some stay unchanged, and some deteriorate.</li>
+<li><strong>The limitation:</strong> Group averages can be statistically significant (p&lt;.05p&lt;.05p &lt; .05) while hiding individual variation—some clients recover, some stay unchanged, and some deteriorate.</li>
 <li><strong>The clinical question:</strong> Did <em>this specific person</em> experience a change that is both <strong>real</strong> and <strong>meaningful</strong>?</li>
 </ul>
 </div>
@@ -336,7 +336,7 @@ Dr Christopher Wilson (based on materials by Dr Alan Bowman)
 <h2>Modern R packages for CSC &amp; RCI</h2>
 <ul>
 <li><p>Historically, R users used the <pkg>clinsig</pkg> package, which required extracting separate data vectors and lacked modern plotting/reporting features.</p></li>
-<li><p>The <pkg>clinicalsignificance</pkg> <em>(Claus et al., 2024)</em>: Has a simpler workflow supporting combined, distribution, statistical, percentage, and anchor-based methods. Includes plotting.</p></li>
+<li><p>The <pkg>clinicalsignificance</pkg> package <em>(Claus et al., 2024)</em> has a simpler workflow supporting combined, distribution, statistical, percentage, and anchor-based methods, and includes built-in plotting.</p></li>
 </ul>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
@@ -347,13 +347,13 @@ Dr Christopher Wilson (based on materials by Dr Alan Bowman)
 <p><strong>Note</strong></p>
 </div>
 <div class="callout-content">
-<p>The clinicalsignificance package requires long-format data (one row per participant per timepoint). Use <func>pivot_longer()</func> from <pkg>tidyverse</pkg> to reshape wide pre/post data into long format.</p>
+<p>The <pkg>clinicalsignificance</pkg> package requires long-format data (one row per participant per timepoint). Use <func>pivot_longer()</func> from <pkg>tidyverse</pkg> to reshape wide pre/post data into long format.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="modern-r-packages-for-csc-rci-1" class="slide level2">
-<h2>Modern R packages for CSC &amp; RCI</h2>
+<section id="worked-example-gad-7-anxiety-scores" class="slide level2">
+<h2>Worked example: GAD-7 anxiety scores</h2>
 <ul>
 <li>Suppose we have pre- and post-therapy GAD-7 scores (<span class="math inline">\(N = 30\)</span>), where <strong>lower scores indicate better outcomes</strong> (<code>better_is = "lower"</code>).</li>
 <li>Published non-clinical norms: <span class="math inline">\(\text{Mean} = 4.8\)</span>, <span class="math inline">\(\text{SD} = 3.2\)</span>, reliability <span class="math inline">\(r_{xx} = 0.85\)</span>.</li>
@@ -362,55 +362,17 @@ Dr Christopher Wilson (based on materials by Dr Alan Bowman)
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="" aria-label="1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-2"><a href="" aria-label="2"></a><span class="fu">library</span>(clinicalsignificance)</span>
 <span id="cb1-3"><a href="" aria-label="3"></a></span>
-<span id="cb1-4"><a href="" aria-label="4"></a></span>
-<span id="cb1-5"><a href="" aria-label="5"></a></span>
-<span id="cb1-6"><a href="" aria-label="6"></a></span>
-<span id="cb1-7"><a href="" aria-label="7"></a></span>
-<span id="cb1-8"><a href="" aria-label="8"></a></span>
-<span id="cb1-9"><a href="" aria-label="9"></a></span>
-<span id="cb1-10"><a href="" aria-label="10"></a></span>
+<span id="cb1-4"><a href="" aria-label="4"></a><span class="co"># Simulate example pre/post GAD-7 data</span></span>
+<span id="cb1-5"><a href="" aria-label="5"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb1-6"><a href="" aria-label="6"></a>gad_wide <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb1-7"><a href="" aria-label="7"></a>  <span class="at">id   =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>,</span>
+<span id="cb1-8"><a href="" aria-label="8"></a>  <span class="at">pre  =</span> <span class="fu">round</span>(<span class="fu">pmin</span>(<span class="dv">21</span>, <span class="fu">pmax</span>(<span class="dv">10</span>, <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="at">mean =</span> <span class="fl">16.5</span>, <span class="at">sd =</span> <span class="fl">2.8</span>)))),</span>
+<span id="cb1-9"><a href="" aria-label="9"></a>  <span class="at">post =</span> <span class="fu">round</span>(<span class="fu">pmin</span>(<span class="dv">21</span>, <span class="fu">pmax</span>(<span class="dv">0</span>,  <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="at">mean =</span> <span class="fl">9.5</span>,  <span class="at">sd =</span> <span class="fl">4.2</span>))))</span>
+<span id="cb1-10"><a href="" aria-label="10"></a>)</span>
 <span id="cb1-11"><a href="" aria-label="11"></a></span>
-<span id="cb1-12"><a href="" aria-label="12"></a></span>
-<span id="cb1-13"><a href="" aria-label="13"></a></span>
-<span id="cb1-14"><a href="" aria-label="14"></a></span>
-<span id="cb1-15"><a href="" aria-label="15"></a></span>
-<span id="cb1-16"><a href="" aria-label="16"></a></span>
-<span id="cb1-17"><a href="" aria-label="17"></a></span>
-<span id="cb1-18"><a href="" aria-label="18"></a></span>
-<span id="cb1-19"><a href="" aria-label="19"></a></span>
-<span id="cb1-20"><a href="" aria-label="20"></a></span>
-<span id="cb1-21"><a href="" aria-label="21"></a></span>
-<span id="cb1-22"><a href="" aria-label="22"></a></span>
-<span id="cb1-23"><a href="" aria-label="23"></a><span class="co"># Simulate example pre/post GAD-7 data</span></span>
-<span id="cb1-24"><a href="" aria-label="24"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
-<span id="cb1-25"><a href="" aria-label="25"></a>gad_wide <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb1-26"><a href="" aria-label="26"></a>  <span class="at">id   =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>,</span>
-<span id="cb1-27"><a href="" aria-label="27"></a>  <span class="at">pre  =</span> <span class="fu">round</span>(<span class="fu">pmin</span>(<span class="dv">21</span>, <span class="fu">pmax</span>(<span class="dv">10</span>, <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="at">mean =</span> <span class="fl">16.5</span>, <span class="at">sd =</span> <span class="fl">2.8</span>)))),</span>
-<span id="cb1-28"><a href="" aria-label="28"></a>  <span class="at">post =</span> <span class="fu">round</span>(<span class="fu">pmin</span>(<span class="dv">21</span>, <span class="fu">pmax</span>(<span class="dv">0</span>,  <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="at">mean =</span> <span class="fl">9.5</span>,  <span class="at">sd =</span> <span class="fl">4.2</span>))))</span>
-<span id="cb1-29"><a href="" aria-label="29"></a>)</span>
-<span id="cb1-30"><a href="" aria-label="30"></a></span>
-<span id="cb1-31"><a href="" aria-label="31"></a></span>
-<span id="cb1-32"><a href="" aria-label="32"></a></span>
-<span id="cb1-33"><a href="" aria-label="33"></a></span>
-<span id="cb1-34"><a href="" aria-label="34"></a></span>
-<span id="cb1-35"><a href="" aria-label="35"></a></span>
-<span id="cb1-36"><a href="" aria-label="36"></a></span>
-<span id="cb1-37"><a href="" aria-label="37"></a></span>
-<span id="cb1-38"><a href="" aria-label="38"></a></span>
-<span id="cb1-39"><a href="" aria-label="39"></a></span>
-<span id="cb1-40"><a href="" aria-label="40"></a></span>
-<span id="cb1-41"><a href="" aria-label="41"></a></span>
-<span id="cb1-42"><a href="" aria-label="42"></a></span>
-<span id="cb1-43"><a href="" aria-label="43"></a></span>
-<span id="cb1-44"><a href="" aria-label="44"></a></span>
-<span id="cb1-45"><a href="" aria-label="45"></a></span>
-<span id="cb1-46"><a href="" aria-label="46"></a></span>
-<span id="cb1-47"><a href="" aria-label="47"></a></span>
-<span id="cb1-48"><a href="" aria-label="48"></a></span>
-<span id="cb1-49"><a href="" aria-label="49"></a></span>
-<span id="cb1-50"><a href="" aria-label="50"></a><span class="co"># Reshape from wide to long format for clinicalsignificance</span></span>
-<span id="cb1-51"><a href="" aria-label="51"></a>gad_long <span class="ot">&lt;-</span> gad_wide <span class="sc">|&gt;</span></span>
-<span id="cb1-52"><a href="" aria-label="52"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="fu">c</span>(pre, post), <span class="at">names_to =</span> <span class="st">"time"</span>, <span class="at">values_to =</span> <span class="st">"gad7"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-12"><a href="" aria-label="12"></a><span class="co"># Reshape from wide to long format for clinicalsignificance</span></span>
+<span id="cb1-13"><a href="" aria-label="13"></a>gad_long <span class="ot">&lt;-</span> gad_wide <span class="sc">|&gt;</span></span>
+<span id="cb1-14"><a href="" aria-label="14"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="fu">c</span>(pre, post), <span class="at">names_to =</span> <span class="st">"time"</span>, <span class="at">values_to =</span> <span class="st">"gad7"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="running-cs_combined" class="slide level2 scrollable">
@@ -424,7 +386,7 @@ Dr Christopher Wilson (based on materials by Dr Alan Bowman)
 <span id="annotated-cell-2-6"><a href="#annotated-cell-2-6" aria-label="6"></a>  <span class="at">pre           =</span> <span class="st">"pre"</span>,</span>
 <span id="annotated-cell-2-7"><a href="#annotated-cell-2-7" aria-label="7"></a>  <span class="at">post          =</span> <span class="st">"post"</span>,</span>
 <a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1" onclick="event.preventDefault();" href="">1</a><span id="annotated-cell-2-8" class="code-annotation-target"><a href="#annotated-cell-2-8" aria-label="8"></a>  <span class="at">reliability   =</span> <span class="fl">0.85</span>,</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="2" onclick="event.preventDefault();" href="">2</a><span id="annotated-cell-2-9" class="code-annotation-target"><a href="#annotated-cell-2-9" aria-label="9"></a>  <span class="at">m_functional  =</span> <span class="fl">4.8</span>,</span>
+<span id="annotated-cell-2-9"><a href="#annotated-cell-2-9" aria-label="9"></a>  <span class="at">m_functional  =</span> <span class="fl">4.8</span>,     <span class="co">#</span></span>
 <span id="annotated-cell-2-10"><a href="#annotated-cell-2-10" aria-label="10"></a>  <span class="at">sd_functional =</span> <span class="fl">3.2</span>,</span>
 <a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="3" onclick="event.preventDefault();" href="">3</a><span id="annotated-cell-2-11" class="code-annotation-target"><a href="#annotated-cell-2-11" aria-label="11"></a>  <span class="at">cutoff_type   =</span> <span class="st">"c"</span>,</span>
 <a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="4" onclick="event.preventDefault();" href="">4</a><span id="annotated-cell-2-12" class="code-annotation-target"><a href="#annotated-cell-2-12" aria-label="12"></a>  <span class="at">better_is     =</span> <span class="st">"lower"</span></span>
@@ -434,10 +396,6 @@ Dr Christopher Wilson (based on materials by Dr Alan Bowman)
 <dt data-target-cell="annotated-cell-2" data-target-annotation="1">1</dt>
 <dd>
 <span data-code-cell="annotated-cell-2" data-code-lines="8" data-code-annotation="1">Instrument test–retest or internal consistency reliability (<span class="math inline">\(r_{xx}\)</span>).</span>
-</dd>
-<dt data-target-cell="annotated-cell-2" data-target-annotation="2">2</dt>
-<dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="9" data-code-annotation="2">Non-clinical (“functional”) population mean and standard deviation.</span>
 </dd>
 <dt data-target-cell="annotated-cell-2" data-target-annotation="3">3</dt>
 <dd>
@@ -535,32 +493,22 @@ Harmed       |  1 |   3.33%</code></pre>
 <section id="three-criteria-for-clinically-significant-change" class="slide level2">
 <h2>Three criteria for clinically significant change</h2>
 <p>Jacobson &amp; Truax (1991) defined three ways to set the clinical cutoff:</p>
-<div class="fragment fade-in-then-semi-out">
 <ol type="1">
 <li><strong>Criterion A (<code>cutoff_type = "a"</code>):</strong>
 <ul>
-<li>Post-score is <span class="math inline">\(&gt; 2\text{ SD}\)</span> away from the <strong>clinical mean</strong> (in the functional direction).</li>
+<li>Post-score is <span class="math inline">\(&gt; 2\,\text{SD}\)</span> away from the <strong>clinical mean</strong> (in the functional direction).</li>
 <li><em>Uses clinical data only—no non-clinical norms required.</em></li>
 </ul></li>
-</ol>
-</div>
-<div class="fragment fade-in-then-semi-out">
-<ol start="2" type="1">
 <li><strong>Criterion B (<code>cutoff_type = "b"</code>):</strong>
 <ul>
-<li>Post-score falls within <span class="math inline">\(2\text{ SD}\)</span> of the <strong>non-clinical mean</strong>.</li>
+<li>Post-score falls within <span class="math inline">\(2\,\text{SD}\)</span> of the <strong>non-clinical mean</strong>.</li>
 <li><em>Uses non-clinical norms only.</em></li>
 </ul></li>
-</ol>
-</div>
-<div class="fragment fade-in-then-semi-out">
-<ol start="3" type="1">
 <li><strong>Criterion C (<code>cutoff_type = "c"</code>):</strong>
 <ul>
 <li>Post-score is closer to the non-clinical mean than the clinical mean, weighted by both SDs.</li>
 </ul></li>
 </ol>
-</div>
 </section>
 <section id="comparing-criteria-a-b-and-c" class="slide level2">
 <h2>Comparing Criteria A, B, and C</h2>
@@ -619,7 +567,7 @@ Harmed       |  1 |   3.33%</code></pre>
 <section id="single-cases-n-1-and-small-samples" class="slide level2">
 <h2>Single cases (<span class="math inline">\(N = 1\)</span>) and small samples</h2>
 <ul>
-<li>Standard RCI/CSC in <func>cs_combined()</func> estimates <span class="math inline">\(M_{\text{clin}}\)</span> and <span class="math inline">\(SD_{\text{clin}}\)</span> from your sample’s pre-treatment scores.</li>
+<li>Standard RCI/CSC in <code>cs_combined()</code> estimates <span class="math inline">\(M_{\text{clin}}\)</span> and <span class="math inline">\(SD_{\text{clin}}\)</span> from your sample’s pre-treatment scores.</li>
 <li>With <span class="math inline">\(N = 1\)</span> (or very small service audits), you cannot estimate a distribution from the sample itself.</li>
 <li><strong>Workaround:</strong> Supply published pre-treatment baseline <span class="math inline">\(M_{\text{clin}}\)</span> and <span class="math inline">\(SD_{\text{clin}}\)</span> from a comparable trial/service and calculate RCI and Criterion C directly.</li>
 <li><strong>Caveat:</strong> This assumes your client matches the reference sample in severity, demographics, culture, and service setting.</li>
@@ -641,7 +589,7 @@ Harmed       |  1 |   3.33%</code></pre>
 <section id="benchmarking-a-new-normal-in-r" class="slide level2">
 <h2>Benchmarking a “new normal” in R</h2>
 <ul>
-<li>Example: Pain Management Programme (PMP) evaluating wellbeing (WEMWBS, <strong>higher = better</strong>, <code>better_is = "higher"</code>).</li>
+<li>Example: Pain Management Programme (PMP) evaluating wellbeing (WEMWBS, <code>better_is = "higher"</code>).</li>
 <li>Instead of general population norms, we benchmark against post-intervention outcomes from a high-quality PMP trial (<span class="math inline">\(M = 51.70, SD = 8.71, r_{xx} = 0.91\)</span>).</li>
 </ul>
 <div class="cell">
@@ -684,7 +632,7 @@ Harmed       |  1 |   3.33%</code></pre>
 <li>Atkins, D. C., Bedics, J. D., McGlinchey, J. B., &amp; Beauchaine, T. P. (2005). Assessing clinical significance: Does it matter which method we use? <em>Journal of Consulting and Clinical Psychology</em>, <em>73</em>, 982–989.</li>
 <li>Bauer, S., Lambert, M. J., &amp; Nielsen, S. L. (2004). Clinical significance methods: A comparison of statistical techniques. <em>Journal of Personality Assessment</em>, <em>82</em>, 60–70.</li>
 <li>Blampied, N. M. (2022). Reliable change and the reliable change index: Still useful after all these years? <em>The Cognitive Behaviour Therapist</em>, <em>15</em>, e50.</li>
-<li>Claus, B. B., Wager, J., &amp; Bonnet, U. (2024). clinicalsignificance: Clinical significance analyses of intervention studies in R. <em>Journal of Statistical Software</em>, <em>111</em>(1), 1–39.</li>
+<li>Claus, B. B., Wager, J., &amp; Bonnet, U. (2024). <em>clinicalsignificance</em>: Clinical significance analyses of intervention studies in R. <em>Journal of Statistical Software</em>, <em>111</em>(1), 1–39.</li>
 <li>Crosby, R. D., Kolotkin, R. L., &amp; Williams, G. R. (2003). Defining clinically meaningful change in health-related quality of life. <em>Journal of Clinical Epidemiology</em>, <em>56</em>, 395–407.</li>
 <li>Hagspiel, M. (2023). <em>rciplot: Plot Jacobson-Truax Reliable Change Indices</em>. R package.</li>
 <li>Jacobson, N. S., &amp; Truax, P. (1992). Clinical significance: A statistical approach to defining meaningful change in psychotherapy research. In A. E. Kazdin (Ed.), <em>Methodological issues &amp; strategies in clinical research</em> (pp.&nbsp;631–648). American Psychological Association.</li>

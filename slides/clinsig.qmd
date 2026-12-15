@@ -34,7 +34,7 @@ csl: apa.csl
 - **Part 1 (Pre-break): Introductory concepts**
   - Why move beyond *p*-values and group means?
   - Reliable Change Index (RCI) vs. Clinically Significant Change (CSC)
-  - Running CSC/RCI in R with <pkg>clinicalsignificance</pkg> and <pkg>rciplot</pkg>
+  - Running CSC/RCI in R with <pkg>clinicalsignificance</pkg>
 :::
 
 ::: {.fragment .fade-in-then-semi-out}
@@ -51,10 +51,10 @@ csl: apa.csl
 - How do we know if an intervention works?
   - Qualitative self-report?
   - Comparison of group means ($t$-tests, ANOVA, regression)?
-  - Standardised effect sizes (Cohen's $d$)?
+  - Standardised effect sizes (Cohen’s $d$)?
 
 ::: {.callout-note icon="false"}
-- **The limitation:** Group averages can be statistically significant ($p < .05$) while hiding individual variation—some clients recover, some stay unchanged, and some deteriorate.
+- **The limitation:** Group averages can be statistically significant (p<.05p<.05p < .05) while hiding individual variation—some clients recover, some stay unchanged, and some deteriorate.
 - **The clinical question:** Did *this specific person* experience a change that is both **real** and **meaningful**?
 :::
 
@@ -118,13 +118,13 @@ ggplot(df_dist, aes(x = x, y = density, linetype = group)) +
 
 - Historically, R users used the <pkg>clinsig</pkg> package, which required extracting separate data vectors and lacked modern plotting/reporting features.
 
-- The <pkg>clinicalsignificance</pkg> *(Claus et al., 2024)*: Has a simpler workflow supporting combined, distribution, statistical, percentage, and anchor-based methods. Includes plotting.
+- The <pkg>clinicalsignificance</pkg> package *(Claus et al., 2024)* has a simpler workflow supporting combined, distribution, statistical, percentage, and anchor-based methods, and includes built-in plotting.
 
 ::: callout-note
-The clinicalsignificance package requires long-format data (one row per participant per timepoint). Use <func>pivot_longer()</func> from <pkg>tidyverse</pkg> to reshape wide pre/post data into long format.
+The <pkg>clinicalsignificance</pkg> package requires long-format data (one row per participant per timepoint). Use <func>pivot_longer()</func> from <pkg>tidyverse</pkg> to reshape wide pre/post data into long format.
 :::
 
-## Modern R packages for CSC & RCI
+## Worked example: GAD-7 anxiety scores
 
 - Suppose we have pre- and post-therapy GAD-7 scores ($N = 30$), where **lower scores indicate better outcomes** (`better_is = "lower"`).
 - Published non-clinical norms: $\text{Mean} = 4.8$, $\text{SD} = 3.2$, reliability $r_{xx} = 0.85$.
@@ -137,25 +137,6 @@ The clinicalsignificance package requires long-format data (one row per particip
 library(tidyverse)
 library(clinicalsignificance)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 # Simulate example pre/post GAD-7 data
 set.seed(42)
 gad_wide <- tibble(
@@ -163,25 +144,6 @@ gad_wide <- tibble(
   pre  = round(pmin(21, pmax(10, rnorm(30, mean = 16.5, sd = 2.8)))),
   post = round(pmin(21, pmax(0,  rnorm(30, mean = 9.5,  sd = 4.2))))
 )
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 # Reshape from wide to long format for clinicalsignificance
 gad_long <- gad_wide |>
@@ -202,7 +164,7 @@ gad_results <- cs_combined(
   pre           = "pre",
   post          = "post",
   reliability   = 0.85,    #<1>
-  m_functional  = 4.8,     #<2>
+  m_functional  = 4.8,     #
   sd_functional = 3.2,
   cutoff_type   = "c",     #<3>
   better_is     = "lower"  #<4>
@@ -265,22 +227,16 @@ plot(gad_results)
 
 Jacobson & Truax (1991) defined three ways to set the clinical cutoff:
 
-::: {.fragment .fade-in-then-semi-out}
 1.  **Criterion A (`cutoff_type = "a"`):**
-    - Post-score is $> 2\text{ SD}$ away from the **clinical mean** (in the functional direction).
+    - Post-score is $> 2\,\text{SD}$ away from the **clinical mean** (in the functional direction).
     - *Uses clinical data only—no non-clinical norms required.*
-:::
 
-::: {.fragment .fade-in-then-semi-out}
 2.  **Criterion B (`cutoff_type = "b"`):**
-    - Post-score falls within $2\text{ SD}$ of the **non-clinical mean**.
+    - Post-score falls within $2\,\text{SD}$ of the **non-clinical mean**.
     - *Uses non-clinical norms only.*
-:::
 
-::: {.fragment .fade-in-then-semi-out}
 3.  **Criterion C (`cutoff_type = "c"`):**
     - Post-score is closer to the non-clinical mean than the clinical mean, weighted by both SDs.
-:::
 
 ## Comparing Criteria A, B, and C
 
@@ -301,7 +257,7 @@ Jacobson & Truax (1991) defined three ways to set the clinical cutoff:
 
 ## Single cases ($N = 1$) and small samples
 
-- Standard RCI/CSC in <func>cs_combined()</func> estimates $M_{\text{clin}}$ and $SD_{\text{clin}}$ from your sample's pre-treatment scores.
+- Standard RCI/CSC in `cs_combined()` estimates $M_{\text{clin}}$ and $SD_{\text{clin}}$ from your sample’s pre-treatment scores.
 - With $N = 1$ (or very small service audits), you cannot estimate a distribution from the sample itself.
 - **Workaround:** Supply published pre-treatment baseline $M_{\text{clin}}$ and $SD_{\text{clin}}$ from a comparable trial/service and calculate RCI and Criterion C directly.
 - **Caveat:** This assumes your client matches the reference sample in severity, demographics, culture, and service setting.
@@ -317,7 +273,7 @@ Jacobson & Truax (1991) defined three ways to set the clinical cutoff:
 
 ## Benchmarking a "new normal" in R
 
-- Example: Pain Management Programme (PMP) evaluating wellbeing (WEMWBS, **higher = better**, `better_is = "higher"`).
+- Example: Pain Management Programme (PMP) evaluating wellbeing (WEMWBS, `better_is = "higher"`).
 - Instead of general population norms, we benchmark against post-intervention outcomes from a high-quality PMP trial ($M = 51.70, SD = 8.71, r_{xx} = 0.91$).
 
 ```{r}
@@ -358,7 +314,7 @@ pmp_cs <- cs_combined(
 - Atkins, D. C., Bedics, J. D., McGlinchey, J. B., & Beauchaine, T. P. (2005). Assessing clinical significance: Does it matter which method we use? *Journal of Consulting and Clinical Psychology*, *73*, 982–989.
 - Bauer, S., Lambert, M. J., & Nielsen, S. L. (2004). Clinical significance methods: A comparison of statistical techniques. *Journal of Personality Assessment*, *82*, 60–70.
 - Blampied, N. M. (2022). Reliable change and the reliable change index: Still useful after all these years? *The Cognitive Behaviour Therapist*, *15*, e50.
-- Claus, B. B., Wager, J., & Bonnet, U. (2024). clinicalsignificance: Clinical significance analyses of intervention studies in R. *Journal of Statistical Software*, *111*(1), 1–39.
+- Claus, B. B., Wager, J., & Bonnet, U. (2024). *clinicalsignificance*: Clinical significance analyses of intervention studies in R. *Journal of Statistical Software*, *111*(1), 1–39.
 - Crosby, R. D., Kolotkin, R. L., & Williams, G. R. (2003). Defining clinically meaningful change in health-related quality of life. *Journal of Clinical Epidemiology*, *56*, 395–407.
 - Hagspiel, M. (2023). *rciplot: Plot Jacobson-Truax Reliable Change Indices*. R package.
 - Jacobson, N. S., & Truax, P. (1992). Clinical significance: A statistical approach to defining meaningful change in psychotherapy research. In A. E. Kazdin (Ed.), *Methodological issues & strategies in clinical research* (pp. 631–648). American Psychological Association.

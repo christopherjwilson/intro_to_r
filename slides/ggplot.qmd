@@ -50,10 +50,10 @@ pain_data <- read.csv("practical_ggplot_data.csv")
 
 ## The Dataset: Chronic Pain Management Evaluation
 
-Our examples use **`pain_data`** (`practical_ggplot_data.csv`), evaluating psychological and physiotherapy interventions across **$N = 360$** adults with persistent pain:
+Our examples use **`pain_data`** (`practical_ggplot_data.csv`), evaluating psychological and physiotherapy interventions across $N = 360$ adults with persistent pain:
 
 | Variable | Type | Description |
-| :--- | :--- | :--- |
+|:-----------------------|:-----------------------|:-----------------------|
 | `participant_id` | Integer | Unique participant identifier (`1`–`360`) |
 | `age` | Integer | Participant age in years (`21`–`76`) |
 | `service_setting` | Categorical | Care pathway (`Primary Care`, `Specialist Clinic`) |
@@ -74,12 +74,13 @@ head(pain_data)
 
 In `ggplot2`, every graph is built from **three core components**:
 
-1. **A dataset** (`data = ...`)
-2. **A coordinate system / aesthetic mappings** (`aes(x = ..., y = ...)`)
-3. **Visual marks** that represent the data (**geoms**, e.g., `geom_point()`)
+1.  **A dataset** (`data = ...`)
+2.  **A coordinate system / aesthetic mappings** (`aes(x = ..., y = ...)`)
+3.  **Visual marks** that represent the data (**geoms**, e.g., `geom_point()`)
 
-::: {.callout-important}
+::: callout-important
 ## Remember the `+` operator
+
 Layers in a `ggplot` are connected using the **`+`** operator (not the `%>%` pipe).
 :::
 
@@ -144,7 +145,7 @@ ggplot(data = pain_data, aes(x = pain_catastrophizing, y = pain_interference_cha
   geom_point()
 ```
 
-::: {.callout-note}
+::: callout-note
 Mapping too many aesthetics onto a single scatter plot can cause visual clutter—later we will see how **facets** separate subgroups cleanly.
 :::
 
@@ -161,8 +162,8 @@ Mapping too many aesthetics onto a single scatter plot can cause visual clutter�
 
 There are **two ways** to create a bar chart of group means in `ggplot2`:
 
-1. **Summarise the data first** using `dplyr` (`group_by()` + `summarise()`), then plot with `geom_col()`
-2. **Let `ggplot2` summarise for you** using `stat_summary(fun = mean, geom = "col")`
+1.  **Summarise the data first** using `dplyr` (`group_by()` + `summarise()`), then plot with `geom_col()`
+2.  **Let `ggplot2` summarise for you** using `stat_summary(fun = mean, geom = "col")`
 
 ## Bar Charts: Approach 1 (Summarise First)
 
@@ -178,7 +179,7 @@ pain_data %>%
   geom_col()
 ```
 
-::: {.callout-important}
+::: callout-important
 Remember to pass the **new summarised variable name** (`mean_change`) to `y =` inside `ggplot()`, not the raw variable name.
 :::
 
@@ -232,7 +233,7 @@ pain_data %>%
   theme(legend.position = "top")
 ```
 
-::: {.callout-tip}
+::: callout-tip
 When the x-axis already labels each bar (`ACT`, `CBT`, `Physio_Only`), `theme(legend.position = "none")` removes redundant legends altogether.
 :::
 
@@ -274,10 +275,10 @@ Built-in **themes** restyle the background, gridlines, and axes in a single laye
 
 To take a plot from exploratory analysis to a **psychology journal or clinical report**:
 
-1. **Show uncertainty and distributions:** Pair means with error bars (`mean_se` / `mean_cl_normal`), or show full distributions using violin and box plots.
-2. **Use colourblind-friendly palettes:** Replace default colours with `scale_fill_brewer(palette = "Set2")` or `scale_color_viridis_d()`.
-3. **Ensure readable typography:** Increase base font size (`theme_classic(base_size = 16)`) so labels remain legible when scaled down in a manuscript.
-4. **Remove visual clutter:** Strip redundant legends, grey backgrounds, and raw variable names.
+1.  **Show uncertainty and distributions:** Pair means with error bars (`mean_se` / `mean_cl_normal`), or show full distributions using violin and box plots.
+2.  **Use colourblind-friendly palettes:** Replace default colours with `scale_fill_brewer(palette = "Set2")` or `scale_color_viridis_d()`.
+3.  **Ensure readable typography:** Increase base font size (`theme_classic(base_size = 16)`) so labels remain legible when scaled down in a manuscript.
+4.  **Remove visual clutter:** Strip redundant legends, grey backgrounds, and raw variable names.
 
 ## Publication Example 1: Group Means with Error Bars
 
